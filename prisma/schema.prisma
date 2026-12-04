@@ -1,0 +1,526 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  COACH
+  PLAYER
+}
+
+enum SeasonStatus {
+  PLANNED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum CompetitionStatus {
+  DRAFT
+  REGISTRATION
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum RegistrationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum CompetitionPlayerStatus {
+  ACTIVE
+  SUSPENDED
+  WITHDRAWN
+}
+
+enum MatchStatus {
+  SCHEDULED
+  IN_PROGRESS
+  PENDING_APPROVAL
+  APPROVED
+  POSTPONED
+  CANCELLED
+}
+
+enum MatchEventType {
+  GOAL
+  OWN_GOAL
+  YELLOW_CARD
+  RED_CARD
+  SUBSTITUTION
+  PENALTY_SCORED
+  PENALTY_MISSED
+}
+
+enum NewsStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum MediaStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AssignmentRole {
+  HEAD_COACH
+  ASSISTANT_COACH
+}
+
+enum PlayerDocumentType {
+  DIPLOMA
+  REPORT_CARD
+  BIRTH_CERTIFICATE
+  FAMILY_CARD
+  NIS_SUPPORT
+}
+
+enum PlayerDocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model users {
+  id           String   @id @default(uuid()) @db.Uuid
+  fullName     String
+  email        String   @unique
+  passwordHash String
+  role         UserRole
+  isActive     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  coachProfile            coach_profiles?
+  playerProfile           player_profiles?
+  createdInvitations      player_invitations[]   @relation("InvitationCreator")
+  authoredNews            news[]                 @relation("NewsAuthor")
+  auditLogs               audit_logs[]
+  approvedMatches         matches[]              @relation("MatchApprover")
+  uploadedMedia           match_media[]          @relation("MediaUploader")
+  uploadedPlayerDocuments player_documents[]     @relation("PlayerDocumentUploader")
+  reviewedPlayerDocuments player_documents[]     @relation("PlayerDocumentAdminReviewer")
+  checkedPlayerDocuments  player_documents[]     @relation("PlayerDocumentCoachChecker")
+  createdAdjustments      standing_adjustments[] @relation("AdjustmentCreator")
+}
+
+model coach_profiles {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @unique @db.Uuid
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user        users               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignments coach_assignments[]
+
+  @@index([userId])
+}
+
+model coach_assignments {
+  id        String         @id @default(uuid()) @db.Uuid
+  coachId   String         @db.Uuid
+  clubId    String         @db.Uuid
+  role      AssignmentRole
+  startedAt DateTime       @default(now())
+  endedAt   DateTime?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  coach coach_profiles @relation(fields: [coachId], references: [id], onDelete: Cascade)
+  club  clubs          @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([coachId, clubId, startedAt])
+  @@index([clubId, endedAt])
+  @@index([coachId, endedAt])
+}
+
+model player_profiles {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String?  @unique @db.Uuid
+  clubId        String   @db.Uuid
+  fullName      String
+  photoUrl      String?
+  birthDate     DateTime @db.Date
+  position      String?
+  jerseyNumber  Int?
+  nis           String?
+  nisn          String?
+  isActive      Boolean  @default(true)
+  school        String?
+  address       String?
+  guardianName  String?
+  guardianPhone String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          users?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  club          clubs                 @relation(fields: [clubId], references: [id], onDelete: Restrict)
+  invitations   player_invitations[]
+  registrations competition_players[]
+  documents     player_documents[]
+
+  @@unique([id, clubId])
+  @@index([clubId, fullName])
+  @@index([birthDate])
+}
+
+model player_documents {
+  id             String               @id @default(uuid()) @db.Uuid
+  playerId       String               @db.Uuid
+  type           PlayerDocumentType
+  storageKey     String               @unique
+  contentType    String
+  sizeBytes      Int
+  uploadedBy     String               @db.Uuid
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  deletedAt      DateTime?
+  status         PlayerDocumentStatus @default(PENDING)
+  reviewNote     String?
+  reviewedAt     DateTime?
+  reviewedBy     String?              @db.Uuid
+  coachCheckedAt DateTime?
+  coachCheckedBy String?              @db.Uuid
+
+  player       player_profiles @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  uploader     users           @relation("PlayerDocumentUploader", fields: [uploadedBy], references: [id], onDelete: Restrict)
+  reviewer     users?          @relation("PlayerDocumentAdminReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
+  coachChecker users?          @relation("PlayerDocumentCoachChecker", fields: [coachCheckedBy], references: [id], onDelete: SetNull)
+
+  @@index([playerId, type, deletedAt, createdAt])
+  @@index([status, deletedAt])
+}
+
+model player_invitations {
+  id         String    @id @default(uuid()) @db.Uuid
+  playerId   String    @db.Uuid
+  createdBy  String    @db.Uuid
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  player  player_profiles @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  creator users           @relation("InvitationCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+
+  @@index([playerId, expiresAt])
+}
+
+model clubs {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  logoUrl     String?
+  city        String?
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assignments coach_assignments[]
+  players     player_profiles[]
+  entries     competition_clubs[]
+}
+
+model age_categories {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  minAge    Int
+  maxAge    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  competitions competitions[]
+
+  @@index([minAge, maxAge])
+}
+
+model seasons {
+  id        String       @id @default(uuid()) @db.Uuid
+  name      String       @unique
+  year      Int
+  startDate DateTime     @db.Date
+  endDate   DateTime     @db.Date
+  status    SeasonStatus @default(PLANNED)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  competitions  competitions[]
+  registrations competition_players[]
+
+  @@index([year, status])
+}
+
+model competitions {
+  id            String            @id @default(uuid()) @db.Uuid
+  seasonId      String            @db.Uuid
+  ageCategoryId String            @db.Uuid
+  name          String
+  status        CompetitionStatus @default(DRAFT)
+  winPoints     Int               @default(3)
+  drawPoints    Int               @default(1)
+  lossPoints    Int               @default(0)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  season      seasons                @relation(fields: [seasonId], references: [id], onDelete: Restrict)
+  ageCategory age_categories         @relation(fields: [ageCategoryId], references: [id], onDelete: Restrict)
+  clubs       competition_clubs[]
+  players     competition_players[]
+  matches     matches[]
+  standings   standings[]
+  adjustments standing_adjustments[]
+
+  @@unique([seasonId, ageCategoryId])
+  @@unique([id, seasonId])
+  @@index([status, seasonId])
+}
+
+model competition_clubs {
+  id            String             @id @default(uuid()) @db.Uuid
+  competitionId String             @db.Uuid
+  clubId        String             @db.Uuid
+  status        RegistrationStatus @default(PENDING)
+  registeredAt  DateTime           @default(now())
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  competition competitions           @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  club        clubs                  @relation(fields: [clubId], references: [id], onDelete: Restrict)
+  players     competition_players[]
+  homeMatches matches[]              @relation("HomeEntry")
+  awayMatches matches[]              @relation("AwayEntry")
+  standings   standings[]
+  adjustments standing_adjustments[]
+
+  @@unique([competitionId, clubId])
+  @@unique([id, competitionId])
+  @@unique([id, competitionId, clubId])
+  @@index([clubId, status])
+}
+
+model competition_players {
+  id                String                  @id @default(uuid()) @db.Uuid
+  competitionId     String                  @db.Uuid
+  competitionClubId String                  @db.Uuid
+  clubId            String                  @db.Uuid
+  playerProfileId   String                  @db.Uuid
+  seasonId          String                  @db.Uuid
+  jerseyNumber      Int?
+  registeredAt      DateTime                @default(now())
+  ageAtRegistration Int
+  status            CompetitionPlayerStatus @default(ACTIVE)
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  competition     competitions      @relation(fields: [competitionId, seasonId], references: [id, seasonId], onDelete: Cascade)
+  competitionClub competition_clubs @relation(fields: [competitionClubId, competitionId, clubId], references: [id, competitionId, clubId], onDelete: Cascade)
+  season          seasons           @relation(fields: [seasonId], references: [id], onDelete: Restrict)
+  playerProfile   player_profiles   @relation(fields: [playerProfileId, clubId], references: [id, clubId], onDelete: Restrict)
+  matchPlayers    match_players[]
+
+  @@unique([playerProfileId, seasonId])
+  @@unique([id, competitionId])
+  @@unique([id, competitionId, competitionClubId])
+  @@index([competitionClubId, status])
+  @@index([competitionId, seasonId])
+}
+
+model matches {
+  id                    String      @id @default(uuid()) @db.Uuid
+  competitionId         String      @db.Uuid
+  homeCompetitionClubId String      @db.Uuid
+  awayCompetitionClubId String      @db.Uuid
+  kickoffAt             DateTime
+  venue                 String?
+  round                 Int?
+  leg                   Int         @default(1)
+  homeScore             Int?
+  awayScore             Int?
+  status                MatchStatus @default(SCHEDULED)
+  approvedBy            String?     @db.Uuid
+  approvedAt            DateTime?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  homeEntry   competition_clubs @relation("HomeEntry", fields: [homeCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
+  awayEntry   competition_clubs @relation("AwayEntry", fields: [awayCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
+  approver    users?            @relation("MatchApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
+  players     match_players[]
+  events      match_events[]
+  mvp         match_mvps?
+  media       match_media[]
+
+  @@unique([id, competitionId])
+  @@unique([competitionId, round, leg, homeCompetitionClubId, awayCompetitionClubId])
+  @@index([competitionId, kickoffAt])
+  @@index([status, kickoffAt])
+}
+
+model match_players {
+  id                  String   @id @default(uuid()) @db.Uuid
+  matchId             String   @db.Uuid
+  competitionId       String   @db.Uuid
+  competitionClubId   String   @db.Uuid
+  competitionPlayerId String   @db.Uuid
+  isStarter           Boolean  @default(false)
+  appeared            Boolean  @default(false)
+  minutesPlayed       Int      @default(0)
+  positionSnapshot    String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  match             matches             @relation(fields: [matchId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  competitionPlayer competition_players @relation(fields: [competitionPlayerId, competitionId, competitionClubId], references: [id, competitionId, competitionClubId], onDelete: Restrict)
+  eventsAsPlayer    match_events[]      @relation("EventPlayer")
+  eventsAsRelated   match_events[]      @relation("EventRelatedPlayer")
+  eventsAsAssist    match_events[]      @relation("EventAssistPlayer")
+  mvp               match_mvps?
+
+  @@unique([matchId, competitionPlayerId])
+  @@unique([id, matchId])
+  @@unique([id, matchId, competitionId])
+  @@index([competitionPlayerId, matchId])
+}
+
+model match_events {
+  id                   String         @id @default(uuid()) @db.Uuid
+  matchId              String         @db.Uuid
+  competitionId        String         @db.Uuid
+  playerMatchId        String?        @db.Uuid
+  relatedPlayerMatchId String?        @db.Uuid
+  assistMatchPlayerId  String?        @db.Uuid
+  eventType            MatchEventType
+  minute               Int
+  addedTime            Int            @default(0)
+  notes                String?
+  createdAt            DateTime       @default(now())
+
+  match         matches        @relation(fields: [matchId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  player        match_players? @relation("EventPlayer", fields: [playerMatchId, matchId, competitionId], references: [id, matchId, competitionId], onDelete: Restrict)
+  relatedPlayer match_players? @relation("EventRelatedPlayer", fields: [relatedPlayerMatchId, matchId, competitionId], references: [id, matchId, competitionId], onDelete: Restrict)
+  assistPlayer  match_players? @relation("EventAssistPlayer", fields: [assistMatchPlayerId, matchId, competitionId], references: [id, matchId, competitionId], onDelete: Restrict)
+
+  @@index([matchId, eventType, minute])
+  @@index([playerMatchId])
+  @@index([relatedPlayerMatchId])
+  @@index([assistMatchPlayerId])
+}
+
+model match_mvps {
+  id            String   @id @default(uuid()) @db.Uuid
+  matchId       String   @unique @db.Uuid
+  competitionId String   @db.Uuid
+  matchPlayerId String   @db.Uuid
+  createdAt     DateTime @default(now())
+
+  match       matches       @relation(fields: [matchId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  matchPlayer match_players @relation(fields: [matchPlayerId, matchId], references: [id, matchId], onDelete: Restrict)
+
+  @@unique([matchId, competitionId])
+  @@unique([matchPlayerId, matchId])
+  @@index([matchPlayerId])
+}
+
+model standings {
+  id                String   @id @default(uuid()) @db.Uuid
+  competitionId     String   @db.Uuid
+  competitionClubId String   @db.Uuid
+  played            Int      @default(0)
+  won               Int      @default(0)
+  drawn             Int      @default(0)
+  lost              Int      @default(0)
+  goalsFor          Int      @default(0)
+  goalsAgainst      Int      @default(0)
+  points            Int      @default(0)
+  updatedAt         DateTime @updatedAt
+
+  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Cascade)
+
+  @@unique([competitionId, competitionClubId])
+  @@index([competitionId, points, goalsFor, goalsAgainst])
+}
+
+model standing_adjustments {
+  id                String   @id @default(uuid()) @db.Uuid
+  competitionId     String   @db.Uuid
+  competitionClubId String   @db.Uuid
+  pointsDelta       Int
+  reason            String
+  createdBy         String   @db.Uuid
+  createdAt         DateTime @default(now())
+
+  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  creator     users             @relation("AdjustmentCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+
+  @@index([competitionId, competitionClubId, createdAt])
+}
+
+model news {
+  id            String     @id @default(uuid()) @db.Uuid
+  authorId      String     @db.Uuid
+  title         String
+  slug          String     @unique
+  body          String     @db.Text
+  coverImageUrl String?
+  status        NewsStatus @default(DRAFT)
+  publishedAt   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  author users @relation("NewsAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([status, publishedAt])
+}
+
+model match_media {
+  id         String      @id @default(uuid()) @db.Uuid
+  matchId    String      @db.Uuid
+  uploadedBy String      @db.Uuid
+  mediaType  MediaType
+  mediaUrl   String
+  caption    String?
+  status     MediaStatus @default(PENDING)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  match    matches @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  uploader users   @relation("MediaUploader", fields: [uploadedBy], references: [id], onDelete: Restrict)
+
+  @@index([matchId, status])
+}
+
+model audit_logs {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  entityType String
+  entityId   String
+  beforeData Json?
+  afterData  Json?
+  createdAt  DateTime @default(now())
+
+  actor users? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+}

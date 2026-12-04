@@ -1,0 +1,409 @@
+import { randomUUID } from "node:crypto";
+import { extname } from "node:path";
+import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { Prisma } from "@/generated/prisma/client";
+import { PlayerDocumentStatus, PlayerDocumentType, UserRole } from "@/generated/prisma/enums";
+import { canDeletePlayerDocuments, canReviewPlayerDocuments, canUploadPlayerDocuments, getPlayerDocumentForAccess } from "@/lib/dal/player-documents";
+import { prisma } from "@/lib/prisma";
+import {
+  createPrivatePlayerDocumentUrl,
+  putPrivatePlayerDocument,
+  removePrivatePlayerDocument,
+} from "@/lib/player-document-storage";
+import { z } from "zod";
+
+const MAX_FILE_SIZE = 3 * 1024 * 1024;
+const MAX_REQUEST_SIZE = MAX_FILE_SIZE + 64 * 1024;
+const typeSchema = z.nativeEnum(PlayerDocumentType);
+const reviewSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("COACH_CHECK") }).strict(),
+  z.object({ action: z.literal("APPROVE"), note: z.string().trim().max(500).optional() }).strict(),
+  z.object({ action: z.literal("REJECT"), note: z.string().trim().min(1, "Alasan penolakan wajib diisi.").max(500) }).strict(),
+]);
+const fileTypes = {
+  ".pdf": "application/pdf",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+} as const;
+
+type RouteContext = { params: Promise<{ playerId: string; type: string }> };
+
+export async function POST(request: Request, { params }: RouteContext) {
+  if (!isSameOriginRequest(request)) return error("Permintaan tidak valid.", 403);
+  const { playerId, type } = await params;
+  let access: Awaited<ReturnType<typeof canUploadPlayerDocuments>>;
+  try { access = await canUploadPlayerDocuments(playerId); } catch (reason) { return authErrorResponse(reason) ?? error("Akses tidak diizinkan.", 500); }
+  if (!access || !typeSchema.safeParse(type).success) return error("Dokumen tidak ditemukan.", 404);
+
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_SIZE) {
+    return error("Ukuran file maksimal 3 MB.", 413);
+  }
+
+  const contentType = request.headers.get("content-type");
+  if (!contentType?.toLowerCase().startsWith("multipart/form-data;")) {
+    return error("Format upload tidak valid.", 400);
+  }
+
+  let formData: FormData;
+  try {
+    const requestBody = await readRequestBodyWithinLimit(request, MAX_REQUEST_SIZE);
+    if (!requestBody) return error("Ukuran file maksimal 3 MB.", 413);
+    const boundedRequest = new Request(request.url, {
+      method: "POST",
+      headers: { "Content-Type": contentType },
+      body: requestBody,
+    });
+    formData = await boundedRequest.formData();
+  } catch {
+    return error("File tidak dapat dibaca.", 400);
+  }
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size < 1 || file.size > MAX_FILE_SIZE) {
+    return error("Pilih file PDF, JPG, atau PNG dengan ukuran maksimal 3 MB.", 400);
+  }
+
+  const extension = extname(file.name).toLowerCase() as keyof typeof fileTypes;
+  const expectedMime = fileTypes[extension];
+  if (!expectedMime || file.type !== expectedMime) {
+    return error("Jenis file dan ekstensi tidak cocok. Gunakan PDF, JPG, atau PNG.", 400);
+  }
+
+  const body = Buffer.from(await file.arrayBuffer());
+  if (!matchesFileSignature(body, expectedMime)) {
+    return error("Isi file tidak sesuai dengan format yang dipilih.", 400);
+  }
+
+  const documentType = type as PlayerDocumentType;
+  const storageKey = `players/${playerId}/documents/${documentType}/${randomUUID()}${extension}`;
+  const previouslyDeleted = await prisma.player_documents.findMany({
+    where: { playerId, type: documentType, deletedAt: { not: null } },
+    select: { storageKey: true },
+  });
+  try {
+    await putPrivatePlayerDocument({ key: storageKey, body, contentType: expectedMime });
+  } catch {
+    const cleaned = await removeObjectWithRetry(storageKey);
+    return error(
+      cleaned
+        ? "Penyimpanan dokumen belum tersedia. Silakan coba lagi."
+        : "Upload gagal dan pembersihan file sementara belum terkonfirmasi. Silakan hubungi Admin.",
+      503,
+    );
+  }
+
+  let currentDocuments: { id: string; storageKey: string }[] = [];
+  try {
+    const document = await prisma.$transaction(async (tx) => {
+      const stillAuthorized = await tx.player_profiles.findFirst({
+        where: {
+          id: playerId,
+          ...(access.actor.role === UserRole.COACH
+            ? { isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: access.actor.id } } } } }
+            : access.actor.role === UserRole.PLAYER ? { isActive: true, userId: access.actor.id } : {}),
+        },
+        select: { id: true },
+      });
+      if (!stillAuthorized) throw new Error("DOCUMENT_ACCESS_REVOKED");
+      currentDocuments = await tx.player_documents.findMany({
+        where: { playerId, type: documentType, deletedAt: null },
+        select: { id: true, storageKey: true },
+      });
+      const now = new Date();
+      if (currentDocuments.length) {
+        await tx.player_documents.updateMany({
+          where: { id: { in: currentDocuments.map((item) => item.id) }, deletedAt: null },
+          data: { deletedAt: now },
+        });
+      }
+      const saved = await tx.player_documents.create({
+        data: {
+          playerId,
+          type: documentType,
+          storageKey,
+          contentType: expectedMime,
+          sizeBytes: body.byteLength,
+          uploadedBy: access.actor.id,
+          status: PlayerDocumentStatus.PENDING,
+          reviewNote: null,
+          reviewedAt: null,
+          reviewedBy: null,
+          coachCheckedAt: null,
+          coachCheckedBy: null,
+        },
+        select: { id: true, type: true, contentType: true, sizeBytes: true, createdAt: true, status: true, reviewNote: true, reviewedAt: true, coachCheckedAt: true },
+      });
+      await tx.audit_logs.create({
+        data: {
+          actorId: access.actor.id,
+          action: currentDocuments.length ? "REPLACE_DOCUMENT" : "UPLOAD_DOCUMENT",
+          entityType: "player_document",
+          entityId: saved.id,
+          beforeData: currentDocuments.length ? { type: documentType, uploaded: true } : Prisma.DbNull,
+          afterData: { type: saved.type, contentType: saved.contentType, sizeBytes: saved.sizeBytes, status: saved.status },
+        },
+      });
+      return saved;
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+    const cleanupKeys = new Set([...currentDocuments.map(({ storageKey: key }) => key), ...previouslyDeleted.map(({ storageKey: key }) => key)]);
+    for (const key of cleanupKeys) {
+      try {
+        await removePrivatePlayerDocument(key);
+      } catch {
+        // The old object remains private and is no longer addressable by the application.
+      }
+    }
+    revalidatePlayerPaths(playerId);
+    return NextResponse.json({ document }, { headers: { "Cache-Control": "no-store" } });
+  } catch {
+    const cleaned = await removeObjectWithRetry(storageKey);
+    return error(
+      cleaned
+        ? "Dokumen belum berhasil dicatat. File sebelumnya tetap dipertahankan."
+        : "Dokumen belum berhasil dicatat dan pembersihan file sementara tertunda. Silakan hubungi Admin.",
+      cleaned ? 500 : 503,
+    );
+  }
+}
+
+export async function GET(_request: Request, { params }: RouteContext) {
+  const { playerId, type } = await params;
+  let document: Awaited<ReturnType<typeof getPlayerDocumentForAccess>>;
+  try {
+    document = await getPlayerDocumentForAccess(playerId, type);
+  } catch (reason) {
+    const authResponse = authErrorResponse(reason);
+    if (authResponse) return authResponse;
+    return error("Dokumen belum dapat dibuka.", 500);
+  }
+  if (!document) return error("Dokumen tidak ditemukan.", 404);
+
+  try {
+    const signedUrl = await createPrivatePlayerDocumentUrl(document.storageKey);
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: signedUrl,
+        "Cache-Control": "private, no-store, max-age=0",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch {
+    return error("Dokumen belum dapat dibuka.", 503);
+  }
+}
+
+export async function PATCH(request: Request, { params }: RouteContext) {
+  if (!isSameOriginRequest(request)) return error("Permintaan tidak valid.", 403);
+  const { playerId, type } = await params;
+  if (!typeSchema.safeParse(type).success) return error("Dokumen tidak ditemukan.", 404);
+
+  let access: Awaited<ReturnType<typeof canReviewPlayerDocuments>>;
+  try { access = await canReviewPlayerDocuments(playerId); } catch (reason) { return authErrorResponse(reason) ?? error("Akses tidak diizinkan.", 500); }
+  if (!access) return error("Dokumen tidak ditemukan.", 404);
+
+  let body: unknown;
+  try { body = await request.json(); } catch { return error("Permintaan tidak valid.", 400); }
+  const parsed = reviewSchema.safeParse(body);
+  if (!parsed.success) return error(parsed.error.issues[0]?.message ?? "Data pemeriksaan tidak valid.", 400);
+  if (parsed.data.action !== "COACH_CHECK" && access.actor.role !== UserRole.ADMIN) {
+    return error("Keputusan verifikasi akhir hanya dapat dilakukan Admin.", 403);
+  }
+  if (parsed.data.action === "COACH_CHECK" && access.actor.role !== UserRole.COACH) {
+    return error("Pemeriksaan Coach hanya tersedia untuk akun Coach.", 403);
+  }
+
+  const documentType = type as PlayerDocumentType;
+  try {
+    const updated = await prisma.$transaction(async (tx) => {
+      if (access.actor.role === UserRole.COACH) {
+        const stillAssigned = await tx.player_profiles.findFirst({
+          where: { id: playerId, isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: access.actor.id } } } } },
+          select: { id: true },
+        });
+        if (!stillAssigned) return false;
+      }
+      const current = await tx.player_documents.findFirst({
+        where: { playerId, type: documentType, deletedAt: null },
+        select: { id: true, status: true, reviewNote: true, coachCheckedAt: true },
+      });
+      if (!current) return false;
+
+      if (parsed.data.action === "COACH_CHECK") {
+        await tx.player_documents.update({ where: { id: current.id }, data: { coachCheckedAt: new Date(), coachCheckedBy: access.actor.id } });
+        await tx.audit_logs.create({
+          data: {
+            actorId: access.actor.id,
+            action: "COACH_CHECK_DOCUMENT",
+            entityType: "player_document",
+            entityId: current.id,
+            beforeData: { coachChecked: Boolean(current.coachCheckedAt) },
+            afterData: { coachChecked: true },
+          },
+        });
+        return true;
+      }
+
+      const status = parsed.data.action === "APPROVE" ? PlayerDocumentStatus.APPROVED : PlayerDocumentStatus.REJECTED;
+      const reviewNote = parsed.data.action === "REJECT" ? parsed.data.note : null;
+      await tx.player_documents.update({
+        where: { id: current.id },
+        data: { status, reviewNote, reviewedAt: new Date(), reviewedBy: access.actor.id },
+      });
+      await tx.audit_logs.create({
+        data: {
+          actorId: access.actor.id,
+          action: parsed.data.action === "APPROVE" ? "APPROVE_DOCUMENT" : "REJECT_DOCUMENT",
+          entityType: "player_document",
+          entityId: current.id,
+          beforeData: { status: current.status, reviewNote: current.reviewNote },
+          afterData: { status, reviewNote },
+        },
+      });
+      return true;
+    });
+    if (!updated) return error("Dokumen tidak ditemukan.", 404);
+  } catch {
+    return error("Pemeriksaan dokumen belum berhasil disimpan.", 500);
+  }
+
+  revalidatePlayerPaths(playerId);
+  return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+}
+
+export async function DELETE(request: Request, { params }: RouteContext) {
+  if (!isSameOriginRequest(request)) return error("Permintaan tidak valid.", 403);
+  const { playerId, type } = await params;
+  let access: Awaited<ReturnType<typeof canDeletePlayerDocuments>>;
+  try { access = await canDeletePlayerDocuments(playerId); } catch (reason) { return authErrorResponse(reason) ?? error("Akses tidak diizinkan.", 500); }
+  if (!access || !typeSchema.safeParse(type).success) return error("Dokumen tidak ditemukan.", 404);
+  let document = await prisma.player_documents.findFirst({
+    where: { playerId, type: type as PlayerDocumentType, deletedAt: null },
+    select: { id: true, storageKey: true, type: true, contentType: true, sizeBytes: true },
+  });
+  if (document) {
+    const activeDocument = document;
+    try {
+      const removed = await prisma.$transaction(async (tx) => {
+      const removed = await tx.player_documents.updateMany({
+        where: { id: activeDocument.id, deletedAt: null },
+        data: { deletedAt: new Date() },
+      });
+      if (removed.count !== 1) return false;
+      await tx.audit_logs.create({
+        data: {
+          actorId: access.actor.id,
+          action: "DELETE_DOCUMENT",
+          entityType: "player_document",
+          entityId: activeDocument.id,
+          beforeData: { type: activeDocument.type, contentType: activeDocument.contentType, sizeBytes: activeDocument.sizeBytes },
+          afterData: { type: activeDocument.type, uploaded: false },
+        },
+      });
+      return true;
+      });
+      if (!removed) document = null;
+    } catch {
+      return error("Status penghapusan belum tersimpan. File tidak diubah.", 500);
+    }
+  }
+
+  // If storage cleanup failed previously, a repeated Admin delete retries the private object removal.
+  if (!document) {
+    document = await prisma.player_documents.findFirst({
+      where: { playerId, type: type as PlayerDocumentType, deletedAt: { not: null } },
+      orderBy: { deletedAt: "desc" },
+      select: { id: true, storageKey: true, type: true, contentType: true, sizeBytes: true },
+    });
+  }
+  if (!document) return error("Dokumen tidak ditemukan.", 404);
+  try {
+    await removePrivatePlayerDocument(document.storageKey);
+  } catch {
+    revalidatePlayerPaths(playerId);
+    return error("Dokumen sudah dikeluarkan dari akses aplikasi, tetapi pembersihan storage privat tertunda. Ulangi Hapus untuk mencoba lagi.", 503);
+  }
+
+  revalidatePlayerPaths(playerId);
+  return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+}
+
+function matchesFileSignature(body: Buffer, contentType: string) {
+  if (contentType === "application/pdf") return body.subarray(0, 5).toString("ascii") === "%PDF-";
+  if (contentType === "image/jpeg") return body[0] === 0xff && body[1] === 0xd8 && body[2] === 0xff;
+  if (contentType === "image/png") return body.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  return false;
+}
+
+async function readRequestBodyWithinLimit(request: Request, maxBytes: number) {
+  if (!request.body) return new Uint8Array();
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return body;
+}
+
+async function removeObjectWithRetry(key: string) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await removePrivatePlayerDocument(key);
+      return true;
+    } catch {
+      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+    }
+  }
+  return false;
+}
+
+function error(message: string, status: number) {
+  return NextResponse.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+function authErrorResponse(reason: unknown) {
+  if (reason instanceof Error && reason.message === "Unauthorized") return error("Silakan login kembali.", 401);
+  if (reason instanceof Error && reason.message === "Forbidden") return error("Akses tidak diizinkan.", 404);
+  return null;
+}
+
+function isSameOriginRequest(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).origin === new URL(request.url).origin;
+  } catch {
+    return false;
+  }
+}
+
+function revalidatePlayerPaths(playerId: string) {
+  revalidatePath(`/admin/players/${playerId}`);
+  revalidatePath(`/admin/players/${playerId}/edit`);
+  revalidatePath(`/coach/players/${playerId}`);
+  revalidatePath(`/coach/players/${playerId}/edit`);
+}

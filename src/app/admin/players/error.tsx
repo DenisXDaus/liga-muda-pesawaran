@@ -1,0 +1,2 @@
+"use client";
+export default function PlayersError({ retry }: { error: Error; retry: () => void }) { return <section className="rounded-2xl border border-rose-200 bg-white p-6"><h2 className="font-semibold text-slate-900">Data pemain belum dapat dimuat</h2><p className="mt-1 text-sm text-slate-600">Coba muat ulang halaman.</p><button className="mt-4 rounded-xl bg-[#123d2e] px-4 py-2.5 text-sm font-semibold text-white" onClick={() => retry()} type="button">Coba lagi</button></section>; }

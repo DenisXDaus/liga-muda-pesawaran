@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f5f7f6;
+  --foreground: #17231e;
+  --primary: #123d2e;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1ed;
+  --secondary-foreground: #1f4938;
+  --accent: #d2f36b;
+  --accent-foreground: #173b2d;
+  --card: #ffffff;
+  --card-foreground: #17231e;
+  --border: #dce5df;
+  --input: #cbd7d0;
+  --ring: #26704f;
+  --muted: #f0f4f1;
+  --muted-foreground: #64736b;
+  --success: #187747;
+  --success-muted: #e9f6ee;
+  --warning: #946200;
+  --warning-muted: #fff6dc;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --destructive-muted: #fff0ee;
+  --ui-font-size-page-title: clamp(1.5rem, 1.2rem + 0.75vw, 1.875rem);
+  --ui-font-size-section-title: 1.125rem;
+  --ui-font-size-body: 0.875rem;
+  --ui-font-size-caption: 0.75rem;
+  --ui-radius-control: 0.75rem;
+  --ui-radius-card: 1rem;
+  --ui-radius-panel: 1.5rem;
+  --ui-shadow-card: 0 1px 3px rgb(15 35 25 / 6%), 0 8px 24px rgb(15 35 25 / 3%);
+  --page-gutter: clamp(1rem, 3vw, 2.5rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-muted: var(--destructive-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --text-page-title: var(--ui-font-size-page-title);
+  --text-page-title--line-height: 1.2;
+  --text-section-title: var(--ui-font-size-section-title);
+  --text-body: var(--ui-font-size-body);
+  --text-caption: var(--ui-font-size-caption);
+  --font-weight-heading: 600;
+  --radius-control: var(--ui-radius-control);
+  --radius-card: var(--ui-radius-card);
+  --radius-panel: var(--ui-radius-panel);
+  --shadow-card: var(--ui-shadow-card);
+  --spacing-page-gutter: var(--page-gutter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  background: var(--background);
 }
 
 body {
+  min-height: 100%;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #d2f36b;
+  color: #173b2d;
 }
