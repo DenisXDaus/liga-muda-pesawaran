@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { getSession } from "@/lib/auth";
 import LoginForm from "./login-form";
@@ -30,6 +31,7 @@ export default function LoginPage() {
 }
 
 async function LoginContent() {
+  await connection();
   const session = await getSession();
   const role = session?.user?.role;
 

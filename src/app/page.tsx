@@ -1,69 +1,59 @@
-import Image from "next/image";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import PublicHomeContent from "@/components/public/public-home-content";
+import PublicNav from "@/components/public/public-nav";
+import { getPublicHomeData } from "@/lib/dal/public-home";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-25"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/6 px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/8">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-39.5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-3.5 w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/8 px-5 transition-colors hover:border-transparent hover:bg-black/4 dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-39.5"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-white">
+      <PublicNav />
+      <Suspense fallback={<HomeLoading />}>
+        <LandingContent />
+      </Suspense>
+      <PublicFooter />
     </div>
+  );
+}
+
+async function LandingContent() {
+  await connection();
+  const data = await getPublicHomeData();
+  return <PublicHomeContent data={data} />;
+}
+
+function HomeLoading() {
+  return (
+    <main aria-busy="true" aria-label="Memuat informasi Liga Muda Pesawaran" className="animate-pulse">
+      <div className="min-h-[32rem] bg-[#08172c] sm:min-h-[38rem]" />
+      <div className="mx-auto -mt-1 grid max-w-[1320px] grid-cols-2 gap-px bg-slate-200 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
+        {Array.from({ length: 4 }, (_, index) => <div className="h-24 bg-white" key={index} />)}
+      </div>
+      <div className="mx-auto max-w-[1320px] space-y-4 px-4 py-16 sm:px-6 lg:px-8"><div className="h-4 w-36 rounded bg-slate-200" /><div className="h-8 w-72 max-w-full rounded bg-slate-200" /><div className="h-4 w-full max-w-lg rounded bg-slate-100" /></div>
+    </main>
+  );
+}
+
+function PublicFooter() {
+  return (
+    <footer className="bg-[#08172c] text-white">
+      <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto] md:items-end lg:px-8">
+        <div>
+          <Link className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#beranda">
+            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-xl bg-sky-400 text-sm font-black text-[#07172c]">LMP</span>
+            <span><span className="block text-xs font-bold tracking-[0.16em]">LIGA MUDA PESAWARAN</span><span className="mt-1 block text-[10px] text-slate-400">Platform kompetisi sepak bola usia muda</span></span>
+          </Link>
+          <p className="mt-4 max-w-xl text-xs leading-5 text-slate-400">Menyediakan informasi kompetisi, klub, jadwal, dan hasil resmi untuk komunitas sepak bola usia muda di Pesawaran.</p>
+        </div>
+        <nav aria-label="Navigasi footer" className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-slate-300">
+          <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#kompetisi">Kompetisi</a>
+          <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#klub">Klub</a>
+          <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#berita">Berita</a>
+          <Link className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="/login">Login</Link>
+        </nav>
+        <p className="border-t border-white/10 pt-5 text-[10px] text-slate-500 md:col-span-2">© Liga Muda Pesawaran</p>
+      </div>
+    </footer>
   );
 }
