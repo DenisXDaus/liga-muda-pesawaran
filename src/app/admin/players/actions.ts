@@ -34,9 +34,9 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
   const actor = await requireRole(UserRole.ADMIN, UserRole.COACH);
   const parsed = createPlayerSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { status: "error", message: "Periksa kembali data pemain.", fieldErrors: parsed.error.flatten().fieldErrors };
-  if (Buffer.byteLength(parsed.data.password, "utf8") > 72) return { ...emptyState, status: "error", message: "Password awal terlalu panjang." };
+  if (parsed.data.password && Buffer.byteLength(parsed.data.password, "utf8") > 72) return { ...emptyState, status: "error", message: "Password awal terlalu panjang." };
   if (!(await assertCanManageClub(parsed.data.clubId, actor.id, actor.role))) return { ...emptyState, status: "error", message: "Klub tidak tersedia atau Anda tidak memiliki akses." };
-  const passwordHash = await hash(parsed.data.password, 12);
+  const passwordHash = parsed.data.password ? await hash(parsed.data.password, 12) : null;
   const basePath = actor.role === UserRole.ADMIN ? "/admin/players" : "/coach/players";
   let playerId: string;
   try {
@@ -44,10 +44,12 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
       const club = await tx.clubs.findFirst({ where: { id: parsed.data.clubId, isActive: true, ...(actor.role === UserRole.COACH ? { assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } : {}) }, select: { id: true } });
       if (!club) throw new Error("CLUB_NOT_AVAILABLE");
       const created = await tx.player_profiles.create({ data: { fullName: parsed.data.fullName, clubId: parsed.data.clubId, birthDate: new Date(`${parsed.data.birthDate}T00:00:00.000Z`), position: parsed.data.position, jerseyNumber: parsed.data.jerseyNumber, school: parsed.data.school, photoUrl: parsed.data.photoUrl, nis: parsed.data.nis, nisn: parsed.data.nisn, address: parsed.data.address, guardianName: parsed.data.guardianName, guardianPhone: parsed.data.guardianPhone }, select: { id: true, fullName: true, clubId: true, birthDate: true, position: true, jerseyNumber: true, school: true, photoUrl: true, nis: true, nisn: true } });
-      const user = await tx.users.create({ data: { fullName: created.fullName, email: parsed.data.email, passwordHash, role: UserRole.PLAYER, isActive: true }, select: { id: true } });
-      await tx.player_profiles.update({ where: { id: created.id }, data: { userId: user.id } });
       await tx.audit_logs.create({ data: { actorId: actor.id, action: "CREATE", entityType: "player", entityId: created.id, beforeData: Prisma.DbNull, afterData: created } });
-      await tx.audit_logs.create({ data: { actorId: actor.id, action: "CREATE_ACCOUNT", entityType: "player", entityId: created.id, beforeData: Prisma.DbNull, afterData: { userId: user.id, role: UserRole.PLAYER, email: parsed.data.email, isActive: true } } });
+      if (parsed.data.email && passwordHash) {
+        const user = await tx.users.create({ data: { fullName: created.fullName, email: parsed.data.email, passwordHash, role: UserRole.PLAYER, isActive: true }, select: { id: true } });
+        await tx.player_profiles.update({ where: { id: created.id }, data: { userId: user.id } });
+        await tx.audit_logs.create({ data: { actorId: actor.id, action: "CREATE_ACCOUNT", entityType: "player", entityId: created.id, beforeData: Prisma.DbNull, afterData: { userId: user.id, role: UserRole.PLAYER, email: parsed.data.email, isActive: true } } });
+      }
       return created.id;
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   } catch (error) {

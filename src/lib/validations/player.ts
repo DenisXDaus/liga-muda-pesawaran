@@ -27,8 +27,23 @@ export const playerSchema = z.object({
 });
 
 export const createPlayerSchema = playerSchema.extend({
-  email: z.string().trim().email("Email tidak valid.").max(254).transform((value) => value.toLowerCase()),
-  password: z.string().min(12, "Password awal minimal 12 karakter.").max(72),
+  email: z.preprocess(
+    (value) => typeof value === "string" && value.trim() === "" ? null : value,
+    z.string().trim().email("Email tidak valid.").max(254).transform((value) => value.toLowerCase()).nullable(),
+  ),
+  password: z.preprocess(
+    (value) => typeof value === "string" && value.trim() === "" ? null : value,
+    z.string().min(12, "Password awal minimal 12 karakter.").max(72).nullable(),
+  ),
+}).superRefine((value, context) => {
+  if (Boolean(value.email) !== Boolean(value.password)) {
+    const missingField = value.email ? "password" : "email";
+    context.addIssue({
+      code: "custom",
+      path: [missingField],
+      message: "Email dan password harus diisi bersama untuk membuat akun sekarang.",
+    });
+  }
 });
 
 export const playerSelfProfileSchema = z.object({
