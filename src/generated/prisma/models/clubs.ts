@@ -28,6 +28,7 @@ export type ClubsMinAggregateOutputType = {
   id: string | null
   name: string | null
   logoUrl: string | null
+  logoPublicId: string | null
   city: string | null
   description: string | null
   isActive: boolean | null
@@ -39,6 +40,7 @@ export type ClubsMaxAggregateOutputType = {
   id: string | null
   name: string | null
   logoUrl: string | null
+  logoPublicId: string | null
   city: string | null
   description: string | null
   isActive: boolean | null
@@ -50,6 +52,7 @@ export type ClubsCountAggregateOutputType = {
   id: number
   name: number
   logoUrl: number
+  logoPublicId: number
   city: number
   description: number
   isActive: number
@@ -63,6 +66,7 @@ export type ClubsMinAggregateInputType = {
   id?: true
   name?: true
   logoUrl?: true
+  logoPublicId?: true
   city?: true
   description?: true
   isActive?: true
@@ -74,6 +78,7 @@ export type ClubsMaxAggregateInputType = {
   id?: true
   name?: true
   logoUrl?: true
+  logoPublicId?: true
   city?: true
   description?: true
   isActive?: true
@@ -85,6 +90,7 @@ export type ClubsCountAggregateInputType = {
   id?: true
   name?: true
   logoUrl?: true
+  logoPublicId?: true
   city?: true
   description?: true
   isActive?: true
@@ -169,6 +175,7 @@ export type ClubsGroupByOutputType = {
   id: string
   name: string
   logoUrl: string | null
+  logoPublicId: string | null
   city: string | null
   description: string | null
   isActive: boolean
@@ -201,6 +208,7 @@ export type clubsWhereInput = {
   id?: Prisma.UuidFilter<"clubs"> | string
   name?: Prisma.StringFilter<"clubs"> | string
   logoUrl?: Prisma.StringNullableFilter<"clubs"> | string | null
+  logoPublicId?: Prisma.StringNullableFilter<"clubs"> | string | null
   city?: Prisma.StringNullableFilter<"clubs"> | string | null
   description?: Prisma.StringNullableFilter<"clubs"> | string | null
   isActive?: Prisma.BoolFilter<"clubs"> | boolean
@@ -215,6 +223,7 @@ export type clubsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -232,6 +241,7 @@ export type clubsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.clubsWhereInput[]
   NOT?: Prisma.clubsWhereInput | Prisma.clubsWhereInput[]
   logoUrl?: Prisma.StringNullableFilter<"clubs"> | string | null
+  logoPublicId?: Prisma.StringNullableFilter<"clubs"> | string | null
   city?: Prisma.StringNullableFilter<"clubs"> | string | null
   description?: Prisma.StringNullableFilter<"clubs"> | string | null
   isActive?: Prisma.BoolFilter<"clubs"> | boolean
@@ -246,6 +256,7 @@ export type clubsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -263,6 +274,7 @@ export type clubsScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"clubs"> | string
   name?: Prisma.StringWithAggregatesFilter<"clubs"> | string
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"clubs"> | string | null
+  logoPublicId?: Prisma.StringNullableWithAggregatesFilter<"clubs"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"clubs"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"clubs"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"clubs"> | boolean
@@ -274,6 +286,7 @@ export type clubsCreateInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -288,6 +301,7 @@ export type clubsUncheckedCreateInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -302,6 +316,7 @@ export type clubsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -316,6 +331,7 @@ export type clubsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -330,6 +346,7 @@ export type clubsCreateManyInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -341,6 +358,7 @@ export type clubsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -352,6 +370,7 @@ export type clubsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -368,6 +387,7 @@ export type clubsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
+  logoPublicId?: Prisma.SortOrder
   city?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -379,6 +399,7 @@ export type clubsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
+  logoPublicId?: Prisma.SortOrder
   city?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -390,6 +411,7 @@ export type clubsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   logoUrl?: Prisma.SortOrder
+  logoPublicId?: Prisma.SortOrder
   city?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -443,6 +465,7 @@ export type clubsCreateWithoutAssignmentsInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -456,6 +479,7 @@ export type clubsUncheckedCreateWithoutAssignmentsInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -485,6 +509,7 @@ export type clubsUpdateWithoutAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -498,6 +523,7 @@ export type clubsUncheckedUpdateWithoutAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -511,6 +537,7 @@ export type clubsCreateWithoutPlayersInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -524,6 +551,7 @@ export type clubsUncheckedCreateWithoutPlayersInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -553,6 +581,7 @@ export type clubsUpdateWithoutPlayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -566,6 +595,7 @@ export type clubsUncheckedUpdateWithoutPlayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -579,6 +609,7 @@ export type clubsCreateWithoutEntriesInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -592,6 +623,7 @@ export type clubsUncheckedCreateWithoutEntriesInput = {
   id?: string
   name: string
   logoUrl?: string | null
+  logoPublicId?: string | null
   city?: string | null
   description?: string | null
   isActive?: boolean
@@ -621,6 +653,7 @@ export type clubsUpdateWithoutEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -634,6 +667,7 @@ export type clubsUncheckedUpdateWithoutEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -696,6 +730,7 @@ export type clubsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   name?: boolean
   logoUrl?: boolean
+  logoPublicId?: boolean
   city?: boolean
   description?: boolean
   isActive?: boolean
@@ -711,6 +746,7 @@ export type clubsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   logoUrl?: boolean
+  logoPublicId?: boolean
   city?: boolean
   description?: boolean
   isActive?: boolean
@@ -722,6 +758,7 @@ export type clubsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   logoUrl?: boolean
+  logoPublicId?: boolean
   city?: boolean
   description?: boolean
   isActive?: boolean
@@ -733,6 +770,7 @@ export type clubsSelectScalar = {
   id?: boolean
   name?: boolean
   logoUrl?: boolean
+  logoPublicId?: boolean
   city?: boolean
   description?: boolean
   isActive?: boolean
@@ -740,7 +778,7 @@ export type clubsSelectScalar = {
   updatedAt?: boolean
 }
 
-export type clubsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "logoUrl" | "city" | "description" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["clubs"]>
+export type clubsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "logoUrl" | "logoPublicId" | "city" | "description" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["clubs"]>
 export type clubsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | Prisma.clubs$assignmentsArgs<ExtArgs>
   players?: boolean | Prisma.clubs$playersArgs<ExtArgs>
@@ -761,6 +799,7 @@ export type $clubsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     name: string
     logoUrl: string | null
+    logoPublicId: string | null
     city: string | null
     description: string | null
     isActive: boolean
@@ -1195,6 +1234,7 @@ export interface clubsFieldRefs {
   readonly id: Prisma.FieldRef<"clubs", 'String'>
   readonly name: Prisma.FieldRef<"clubs", 'String'>
   readonly logoUrl: Prisma.FieldRef<"clubs", 'String'>
+  readonly logoPublicId: Prisma.FieldRef<"clubs", 'String'>
   readonly city: Prisma.FieldRef<"clubs", 'String'>
   readonly description: Prisma.FieldRef<"clubs", 'String'>
   readonly isActive: Prisma.FieldRef<"clubs", 'Boolean'>

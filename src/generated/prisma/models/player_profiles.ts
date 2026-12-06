@@ -40,6 +40,7 @@ export type Player_profilesMinAggregateOutputType = {
   clubId: string | null
   fullName: string | null
   photoUrl: string | null
+  photoPublicId: string | null
   birthDate: Date | null
   position: string | null
   jerseyNumber: number | null
@@ -60,6 +61,7 @@ export type Player_profilesMaxAggregateOutputType = {
   clubId: string | null
   fullName: string | null
   photoUrl: string | null
+  photoPublicId: string | null
   birthDate: Date | null
   position: string | null
   jerseyNumber: number | null
@@ -80,6 +82,7 @@ export type Player_profilesCountAggregateOutputType = {
   clubId: number
   fullName: number
   photoUrl: number
+  photoPublicId: number
   birthDate: number
   position: number
   jerseyNumber: number
@@ -110,6 +113,7 @@ export type Player_profilesMinAggregateInputType = {
   clubId?: true
   fullName?: true
   photoUrl?: true
+  photoPublicId?: true
   birthDate?: true
   position?: true
   jerseyNumber?: true
@@ -130,6 +134,7 @@ export type Player_profilesMaxAggregateInputType = {
   clubId?: true
   fullName?: true
   photoUrl?: true
+  photoPublicId?: true
   birthDate?: true
   position?: true
   jerseyNumber?: true
@@ -150,6 +155,7 @@ export type Player_profilesCountAggregateInputType = {
   clubId?: true
   fullName?: true
   photoUrl?: true
+  photoPublicId?: true
   birthDate?: true
   position?: true
   jerseyNumber?: true
@@ -257,6 +263,7 @@ export type Player_profilesGroupByOutputType = {
   clubId: string
   fullName: string
   photoUrl: string | null
+  photoPublicId: string | null
   birthDate: Date
   position: string | null
   jerseyNumber: number | null
@@ -300,6 +307,7 @@ export type player_profilesWhereInput = {
   clubId?: Prisma.UuidFilter<"player_profiles"> | string
   fullName?: Prisma.StringFilter<"player_profiles"> | string
   photoUrl?: Prisma.StringNullableFilter<"player_profiles"> | string | null
+  photoPublicId?: Prisma.StringNullableFilter<"player_profiles"> | string | null
   birthDate?: Prisma.DateTimeFilter<"player_profiles"> | Date | string
   position?: Prisma.StringNullableFilter<"player_profiles"> | string | null
   jerseyNumber?: Prisma.IntNullableFilter<"player_profiles"> | number | null
@@ -325,6 +333,7 @@ export type player_profilesOrderByWithRelationInput = {
   clubId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  photoPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   position?: Prisma.SortOrderInput | Prisma.SortOrder
   jerseyNumber?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -354,6 +363,7 @@ export type player_profilesWhereUniqueInput = Prisma.AtLeast<{
   clubId?: Prisma.UuidFilter<"player_profiles"> | string
   fullName?: Prisma.StringFilter<"player_profiles"> | string
   photoUrl?: Prisma.StringNullableFilter<"player_profiles"> | string | null
+  photoPublicId?: Prisma.StringNullableFilter<"player_profiles"> | string | null
   birthDate?: Prisma.DateTimeFilter<"player_profiles"> | Date | string
   position?: Prisma.StringNullableFilter<"player_profiles"> | string | null
   jerseyNumber?: Prisma.IntNullableFilter<"player_profiles"> | number | null
@@ -379,6 +389,7 @@ export type player_profilesOrderByWithAggregationInput = {
   clubId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   photoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  photoPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   position?: Prisma.SortOrderInput | Prisma.SortOrder
   jerseyNumber?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -407,6 +418,7 @@ export type player_profilesScalarWhereWithAggregatesInput = {
   clubId?: Prisma.UuidWithAggregatesFilter<"player_profiles"> | string
   fullName?: Prisma.StringWithAggregatesFilter<"player_profiles"> | string
   photoUrl?: Prisma.StringNullableWithAggregatesFilter<"player_profiles"> | string | null
+  photoPublicId?: Prisma.StringNullableWithAggregatesFilter<"player_profiles"> | string | null
   birthDate?: Prisma.DateTimeWithAggregatesFilter<"player_profiles"> | Date | string
   position?: Prisma.StringNullableWithAggregatesFilter<"player_profiles"> | string | null
   jerseyNumber?: Prisma.IntNullableWithAggregatesFilter<"player_profiles"> | number | null
@@ -425,6 +437,7 @@ export type player_profilesCreateInput = {
   id?: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -450,6 +463,7 @@ export type player_profilesUncheckedCreateInput = {
   clubId: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -471,6 +485,7 @@ export type player_profilesUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -496,6 +511,7 @@ export type player_profilesUncheckedUpdateInput = {
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -519,6 +535,7 @@ export type player_profilesCreateManyInput = {
   clubId: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -537,6 +554,7 @@ export type player_profilesUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -557,6 +575,7 @@ export type player_profilesUncheckedUpdateManyInput = {
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -587,6 +606,7 @@ export type player_profilesCountOrderByAggregateInput = {
   clubId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   photoUrl?: Prisma.SortOrder
+  photoPublicId?: Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   position?: Prisma.SortOrder
   jerseyNumber?: Prisma.SortOrder
@@ -611,6 +631,7 @@ export type player_profilesMaxOrderByAggregateInput = {
   clubId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   photoUrl?: Prisma.SortOrder
+  photoPublicId?: Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   position?: Prisma.SortOrder
   jerseyNumber?: Prisma.SortOrder
@@ -631,6 +652,7 @@ export type player_profilesMinOrderByAggregateInput = {
   clubId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   photoUrl?: Prisma.SortOrder
+  photoPublicId?: Prisma.SortOrder
   birthDate?: Prisma.SortOrder
   position?: Prisma.SortOrder
   jerseyNumber?: Prisma.SortOrder
@@ -792,6 +814,7 @@ export type player_profilesCreateWithoutUserInput = {
   id?: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -815,6 +838,7 @@ export type player_profilesUncheckedCreateWithoutUserInput = {
   clubId: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -852,6 +876,7 @@ export type player_profilesUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -875,6 +900,7 @@ export type player_profilesUncheckedUpdateWithoutUserInput = {
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -896,6 +922,7 @@ export type player_profilesCreateWithoutDocumentsInput = {
   id?: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -920,6 +947,7 @@ export type player_profilesUncheckedCreateWithoutDocumentsInput = {
   clubId: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -956,6 +984,7 @@ export type player_profilesUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -980,6 +1009,7 @@ export type player_profilesUncheckedUpdateWithoutDocumentsInput = {
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1000,6 +1030,7 @@ export type player_profilesCreateWithoutInvitationsInput = {
   id?: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1024,6 +1055,7 @@ export type player_profilesUncheckedCreateWithoutInvitationsInput = {
   clubId: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1060,6 +1092,7 @@ export type player_profilesUpdateWithoutInvitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1084,6 +1117,7 @@ export type player_profilesUncheckedUpdateWithoutInvitationsInput = {
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1104,6 +1138,7 @@ export type player_profilesCreateWithoutClubInput = {
   id?: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1127,6 +1162,7 @@ export type player_profilesUncheckedCreateWithoutClubInput = {
   userId?: string | null
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1179,6 +1215,7 @@ export type player_profilesScalarWhereInput = {
   clubId?: Prisma.UuidFilter<"player_profiles"> | string
   fullName?: Prisma.StringFilter<"player_profiles"> | string
   photoUrl?: Prisma.StringNullableFilter<"player_profiles"> | string | null
+  photoPublicId?: Prisma.StringNullableFilter<"player_profiles"> | string | null
   birthDate?: Prisma.DateTimeFilter<"player_profiles"> | Date | string
   position?: Prisma.StringNullableFilter<"player_profiles"> | string | null
   jerseyNumber?: Prisma.IntNullableFilter<"player_profiles"> | number | null
@@ -1197,6 +1234,7 @@ export type player_profilesCreateWithoutRegistrationsInput = {
   id?: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1221,6 +1259,7 @@ export type player_profilesUncheckedCreateWithoutRegistrationsInput = {
   clubId: string
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1257,6 +1296,7 @@ export type player_profilesUpdateWithoutRegistrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1281,6 +1321,7 @@ export type player_profilesUncheckedUpdateWithoutRegistrationsInput = {
   clubId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1302,6 +1343,7 @@ export type player_profilesCreateManyClubInput = {
   userId?: string | null
   fullName: string
   photoUrl?: string | null
+  photoPublicId?: string | null
   birthDate: Date | string
   position?: string | null
   jerseyNumber?: number | null
@@ -1320,6 +1362,7 @@ export type player_profilesUpdateWithoutClubInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1343,6 +1386,7 @@ export type player_profilesUncheckedUpdateWithoutClubInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1365,6 +1409,7 @@ export type player_profilesUncheckedUpdateManyWithoutClubInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  photoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jerseyNumber?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1434,6 +1479,7 @@ export type player_profilesSelect<ExtArgs extends runtime.Types.Extensions.Inter
   clubId?: boolean
   fullName?: boolean
   photoUrl?: boolean
+  photoPublicId?: boolean
   birthDate?: boolean
   position?: boolean
   jerseyNumber?: boolean
@@ -1460,6 +1506,7 @@ export type player_profilesSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   clubId?: boolean
   fullName?: boolean
   photoUrl?: boolean
+  photoPublicId?: boolean
   birthDate?: boolean
   position?: boolean
   jerseyNumber?: boolean
@@ -1482,6 +1529,7 @@ export type player_profilesSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   clubId?: boolean
   fullName?: boolean
   photoUrl?: boolean
+  photoPublicId?: boolean
   birthDate?: boolean
   position?: boolean
   jerseyNumber?: boolean
@@ -1504,6 +1552,7 @@ export type player_profilesSelectScalar = {
   clubId?: boolean
   fullName?: boolean
   photoUrl?: boolean
+  photoPublicId?: boolean
   birthDate?: boolean
   position?: boolean
   jerseyNumber?: boolean
@@ -1518,7 +1567,7 @@ export type player_profilesSelectScalar = {
   updatedAt?: boolean
 }
 
-export type player_profilesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "clubId" | "fullName" | "photoUrl" | "birthDate" | "position" | "jerseyNumber" | "nis" | "nisn" | "isActive" | "school" | "address" | "guardianName" | "guardianPhone" | "createdAt" | "updatedAt", ExtArgs["result"]["player_profiles"]>
+export type player_profilesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "clubId" | "fullName" | "photoUrl" | "photoPublicId" | "birthDate" | "position" | "jerseyNumber" | "nis" | "nisn" | "isActive" | "school" | "address" | "guardianName" | "guardianPhone" | "createdAt" | "updatedAt", ExtArgs["result"]["player_profiles"]>
 export type player_profilesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.player_profiles$userArgs<ExtArgs>
   club?: boolean | Prisma.clubsDefaultArgs<ExtArgs>
@@ -1551,6 +1600,7 @@ export type $player_profilesPayload<ExtArgs extends runtime.Types.Extensions.Int
     clubId: string
     fullName: string
     photoUrl: string | null
+    photoPublicId: string | null
     birthDate: Date
     position: string | null
     jerseyNumber: number | null
@@ -1996,6 +2046,7 @@ export interface player_profilesFieldRefs {
   readonly clubId: Prisma.FieldRef<"player_profiles", 'String'>
   readonly fullName: Prisma.FieldRef<"player_profiles", 'String'>
   readonly photoUrl: Prisma.FieldRef<"player_profiles", 'String'>
+  readonly photoPublicId: Prisma.FieldRef<"player_profiles", 'String'>
   readonly birthDate: Prisma.FieldRef<"player_profiles", 'DateTime'>
   readonly position: Prisma.FieldRef<"player_profiles", 'String'>
   readonly jerseyNumber: Prisma.FieldRef<"player_profiles", 'Int'>

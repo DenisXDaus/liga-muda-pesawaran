@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useActionState } from "react";
-import { updateOwnPlayerProfileAction } from "../actions";
+import { useActionState, useRef, useState } from "react";
+import { removeOwnPlayerPhotoAction, updateOwnPlayerProfileAction } from "../actions";
+import ConfirmActionButton from "@/components/admin/confirm-action-button";
 
 type PlayerProfile = {
   fullName: string;
@@ -22,6 +23,8 @@ const inputClass = "mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 bg
 
 export default function PlayerProfileForm({ profile }: { profile: PlayerProfile }) {
   const [state, action, pending] = useActionState(updateOwnPlayerProfileAction, initialState);
+  const [photoRemoved, setPhotoRemoved] = useState(false);
+  const photoInputRef = useRef<HTMLInputElement>(null);
   const errors = state.fieldErrors;
 
   return (
@@ -29,7 +32,28 @@ export default function PlayerProfileForm({ profile }: { profile: PlayerProfile 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nama lengkap" name="fullName" errors={errors.fullName} required><input autoComplete="name" className={inputClass} defaultValue={profile.fullName} id="fullName" maxLength={120} name="fullName" required /></Field>
         <Field label="Tanggal lahir" name="birthDate" errors={errors.birthDate} required><input className={inputClass} defaultValue={profile.birthDate.toISOString().slice(0, 10)} id="birthDate" name="birthDate" required type="date" /></Field>
-        <Field label="URL foto (opsional)" name="photoUrl" errors={errors.photoUrl}><input autoComplete="url" className={inputClass} defaultValue={profile.photoUrl ?? ""} id="photoUrl" maxLength={2048} name="photoUrl" placeholder="https://..." type="url" /></Field>
+        <div>
+          <Field label="Foto profil (opsional)" name="photo" errors={errors.photo}><input accept="image/jpeg,image/png,image/webp" className={inputClass} id="photo" name="photo" ref={photoInputRef} onChange={(event) => { if (event.currentTarget.files?.length) setPhotoRemoved(false); }} type="file" /><p className="mt-1 text-xs leading-5 text-slate-500">Pilih JPG, PNG, atau WebP. Maksimal 5 MB. Foto saat ini tetap digunakan jika file baru tidak dipilih.</p></Field>
+          {profile.photoUrl && !photoRemoved && <div className="mt-3 flex flex-wrap items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- Existing player profile photo is stored by Cloudinary. */}
+            <img alt={`Foto profil ${profile.fullName}`} className="h-16 w-16 rounded-xl object-cover" referrerPolicy="no-referrer" src={profile.photoUrl} />
+            <p className="text-sm text-slate-600">Foto profil saat ini</p>
+            <ConfirmActionButton
+              action={removeOwnPlayerPhotoAction}
+              className="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 disabled:opacity-60"
+              confirmation="Hapus foto profil Anda? Tindakan ini tidak dapat dibatalkan."
+              successMessage="Foto profil berhasil dihapus."
+              onSuccess={(result) => {
+                if (result && "removed" in result && result.removed) {
+                  setPhotoRemoved(true);
+                  if (photoInputRef.current) photoInputRef.current.value = "";
+                }
+              }}
+            >
+              Hapus foto
+            </ConfirmActionButton>
+          </div>}
+        </div>
         <Field label="NIS" name="nis" errors={errors.nis}><input autoComplete="off" className={inputClass} defaultValue={profile.nis ?? ""} id="nis" maxLength={30} name="nis" /></Field>
         <Field label="NISN" name="nisn" errors={errors.nisn}><input autoComplete="off" className={inputClass} defaultValue={profile.nisn ?? ""} id="nisn" maxLength={20} name="nisn" /></Field>
         <Field label="Sekolah" name="school" errors={errors.school}><input autoComplete="organization" className={inputClass} defaultValue={profile.school ?? ""} id="school" maxLength={160} name="school" /></Field>

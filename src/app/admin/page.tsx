@@ -5,6 +5,7 @@ import { getAdminDashboardData } from "@/lib/dal/admin-dashboard";
 const summaryItems = [
   { label: "Klub", description: "Jumlah klub dan statusnya", icon: "clubs" },
   { label: "Pemain", description: "Total profil pemain", icon: "players" },
+  { label: "Pelatih", description: "Total profil pelatih", icon: "coaches" },
   { label: "Kompetisi", description: "Total kompetisi", icon: "competitions" },
   { label: "Pertandingan", description: "Total pertandingan", icon: "matches" },
 ] as const;
@@ -27,6 +28,7 @@ async function AdminOverview() {
       detail: `${formatCount(dashboard.stats.clubs.active)} aktif · ${formatCount(dashboard.stats.clubs.inactive)} nonaktif`,
     },
     { value: dashboard.stats.players, detail: "Profil pemain terdaftar" },
+    { value: dashboard.stats.coaches, detail: "Profil pelatih terdaftar" },
     { value: dashboard.stats.competitions, detail: "Kompetisi tercatat" },
     { value: dashboard.stats.matches, detail: "Pertandingan tercatat" },
   ];
@@ -62,12 +64,17 @@ async function AdminOverview() {
               Ringkasan dashboard
             </h2>
           </div>
-          <p className="text-xs text-slate-500">Jumlah data saat ini</p>
+          <p className="text-xs text-slate-500">Geser horizontal untuk melihat semua ringkasan</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          aria-label="Ringkasan dashboard, geser horizontal untuk melihat semua kartu"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          role="region"
+          tabIndex={0}
+        >
           {summaryItems.map((item, index) => (
-            <article key={item.label} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/2">
+            <article key={item.label} className="min-w-[220px] flex-1 snap-start rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/2">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-slate-700">{item.label}</p>
@@ -158,6 +165,7 @@ function SummaryIcon({ name }: { name: (typeof summaryItems)[number]["icon"] }) 
   const paths = {
     clubs: "M3 21h18 M5 21V7l7-4 7 4v14 M9 9h.01 M15 9h.01 M9 13h.01 M15 13h.01 M10 21v-4h4v4",
     players: "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 8v6 M23 11h-6",
+    coaches: "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
     competitions: "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 0 1-10 0V4z M7 6H4v2a4 4 0 0 0 4 4 M17 6h3v2a4 4 0 0 1-4 4",
     matches: "M8 3v4 M16 3v4 M4 9h16 M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M9 14h2v2H9z M14 14h2v2h-2z",
   };

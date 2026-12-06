@@ -51,6 +51,10 @@ function getConfig() {
   return cachedConfig;
 }
 
+export function assertPrivatePlayerDocumentStorageConfigured() {
+  getConfig();
+}
+
 export async function putPrivatePlayerDocument({
   key,
   body,

@@ -7,12 +7,13 @@ import { prisma } from "@/lib/prisma";
 export async function getAdminDashboardData() {
   const admin = await requireRole(UserRole.ADMIN);
 
-  const [clubCount, activeClubCount, inactiveClubCount, playerCount, competitionCount, matchCount, auditLogs] =
+  const [clubCount, activeClubCount, inactiveClubCount, playerCount, coachCount, competitionCount, matchCount, auditLogs] =
     await prisma.$transaction([
       prisma.clubs.count(),
       prisma.clubs.count({ where: { isActive: true } }),
       prisma.clubs.count({ where: { isActive: false } }),
       prisma.player_profiles.count(),
+      prisma.coach_profiles.count(),
       prisma.competitions.count(),
       prisma.matches.count(),
       prisma.audit_logs.findMany({
@@ -39,6 +40,7 @@ export async function getAdminDashboardData() {
         inactive: inactiveClubCount,
       },
       players: playerCount,
+      coaches: coachCount,
       competitions: competitionCount,
       matches: matchCount,
     },

@@ -13,26 +13,12 @@ const optionalText = (maxLength: number) =>
     z.string().max(maxLength).nullable(),
   );
 
-const optionalHttpUrl = z.preprocess(
-  normalizeOptionalText,
-  z
-    .string()
-    .max(2048, "URL logo terlalu panjang.")
-    .url("Masukkan URL yang valid.")
-    .refine(
-      (value) => /^https?:\/\//i.test(value),
-      "URL logo harus menggunakan HTTP atau HTTPS.",
-    )
-    .nullable(),
-);
-
 const clubFields = {
   name: z
     .string()
     .trim()
     .min(1, "Nama klub wajib diisi.")
     .max(120, "Nama klub maksimal 120 karakter."),
-  logoUrl: optionalHttpUrl,
   city: optionalText(120),
   description: optionalText(2000),
 };
@@ -47,8 +33,8 @@ export const updateClubSchema = z.object({
 export type CreateClubInput = z.output<typeof createClubSchema>;
 export type UpdateClubInput = z.output<typeof updateClubSchema>;
 
-export type ClubFormField = keyof CreateClubInput;
-export type UpdateClubFormField = keyof UpdateClubInput;
+export type ClubFormField = keyof CreateClubInput | "logo";
+export type UpdateClubFormField = keyof UpdateClubInput | "logo";
 
 export type CreateClubFormState = {
   status: "idle" | "error";

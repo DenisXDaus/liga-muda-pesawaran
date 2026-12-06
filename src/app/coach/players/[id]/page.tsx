@@ -8,18 +8,21 @@ import { deletePlayerAction } from "@/app/admin/players/actions";
 import ConfirmActionButton from "@/components/admin/confirm-action-button";
 import { getPlayerById } from "@/lib/dal/players";
 
-export default function CoachPlayerDetailPage({ params }: PageProps<"/coach/players/[id]">) {
-  return <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-white" />}><PlayerDetail params={params} /></Suspense>;
+export default function CoachPlayerDetailPage({ params, searchParams }: PageProps<"/coach/players/[id]">) {
+  return <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-white" />}><PlayerDetail params={params} searchParams={searchParams} /></Suspense>;
 }
 
-async function PlayerDetail({ params }: { params: Promise<{ id: string }> }) {
+async function PlayerDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; updated?: string; photoCleanup?: string }> }) {
   await connection();
-  const { id } = await params;
+  const [{ id }, query] = await Promise.all([params, searchParams]);
   const player = await getPlayerById(id);
   if (!player) notFound();
   const photoUrl = safePhotoUrl(player.photoUrl);
 
   return <div className="space-y-6">
+    {query.created === "1" && <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">Data pemain, foto, dan dokumen yang dipilih berhasil disimpan.</p>}
+    {query.updated === "1" && <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">Perubahan biodata berhasil disimpan.</p>}
+    {query.photoCleanup === "pending" && <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="status">Foto baru sudah tersimpan. Pembersihan foto sebelumnya belum terkonfirmasi; hubungi Admin.</p>}
     <div>
       <Link className="text-sm font-semibold text-emerald-800" href="/coach/players">← Pemain</Link>
       <div className="mt-5 flex flex-wrap justify-between gap-3">

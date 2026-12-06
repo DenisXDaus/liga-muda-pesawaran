@@ -89,7 +89,7 @@ export async function getCoachDashboardData() {
   const coach = await requireRole(UserRole.COACH);
   const assignments = await prisma.coach_assignments.findMany({
     where: { endedAt: null, club: { isActive: true }, coach: { userId: coach.id } },
-    select: { club: { select: { id: true, name: true } }, role: true },
+    select: { club: { select: { id: true, name: true, logoUrl: true } }, role: true },
     orderBy: { club: { name: "asc" } },
   });
   const clubs = [...new Map(assignments.map(({ club }) => [club.id, club])).values()];

@@ -107,7 +107,7 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
       <section className="bg-white py-14 sm:py-18 lg:py-20" id="klub">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="KELUARGA LIGA" title="Klub peserta" description="Klub aktif yang menjadi bagian dari Liga Muda Pesawaran." />
-          {data.clubs.length ? <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{data.clubs.map((club) => <li className="flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" key={club.id}><span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e9f4ff] text-sm font-black text-[#145b98]">{getInitials(club.name)}</span><span className="min-w-0"><span className="block truncate text-sm font-semibold text-[#10223c]">{club.name}</span><span className="mt-1 block truncate text-xs text-slate-500">{club.city || "Pesawaran"}</span></span><span aria-hidden="true" className="ml-auto text-sky-600"><ArrowIcon /></span></li>)}</ul> : <EmptyState icon="club" title="Klub belum tersedia" message="Daftar klub aktif akan ditampilkan di sini setelah terdaftar." />}
+          {data.clubs.length ? <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{data.clubs.map((club) => <li className="flex min-w-0 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" key={club.id}><ClubLogo logoUrl={club.logoUrl} name={club.name} /><span className="min-w-0"><span className="block truncate text-sm font-semibold text-[#10223c]">{club.name}</span><span className="mt-1 block truncate text-xs text-slate-500">{club.city || "Pesawaran"}</span></span><span aria-hidden="true" className="ml-auto text-sky-600"><ArrowIcon /></span></li>)}</ul> : <EmptyState icon="club" title="Klub belum tersedia" message="Daftar klub aktif akan ditampilkan di sini setelah terdaftar." />}
         </div>
       </section>
 
@@ -177,6 +177,19 @@ function FootballIllustration() {
 function formatDate(value: Date) { return new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeZone: "Asia/Jakarta" }).format(value); }
 function formatDateTime(value: Date) { return new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" }).format(value); }
 function getInitials(name: string) { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase(); }
+
+function ClubLogo({ logoUrl, name }: { logoUrl: string | null; name: string }) {
+  let safeLogoUrl: string | null = null;
+  try {
+    const url = logoUrl ? new URL(logoUrl) : null;
+    if (url && (url.protocol === "http:" || url.protocol === "https:")) safeLogoUrl = url.toString();
+  } catch { /* Invalid legacy URLs fall back to initials. */ }
+  return <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#e9f4ff] text-sm font-black text-[#145b98]">{safeLogoUrl ? <>
+    {/* Legacy URLs and Cloudinary images are displayed without Next image optimization. */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img alt="" className="h-full w-full bg-white object-contain p-1" height={48} loading="lazy" referrerPolicy="no-referrer" src={safeLogoUrl} width={48} />
+  </> : getInitials(name)}</span>;
+}
 
 function StatIcon({ name }: { name: "trophy" | "club" | "calendar" | "age" }) { return name === "trophy" ? <TrophyIcon /> : name === "calendar" ? <CalendarIcon /> : name === "club" ? <ClubIcon /> : <AgeIcon />; }
 function EmptyIcon({ name }: { name: "trophy" | "chart" | "club" | "news" }) { return name === "trophy" ? <TrophyIcon /> : name === "chart" ? <ChartIcon /> : name === "club" ? <ClubIcon /> : <NewsIcon />; }

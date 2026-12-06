@@ -68,7 +68,7 @@ export async function getPublicHomeData() {
       where: { isActive: true },
       orderBy: { name: "asc" },
       take: 6,
-      select: { id: true, name: true, city: true },
+      select: { id: true, name: true, logoUrl: true, city: true },
     }),
     prisma.matches.findMany({
       where: {

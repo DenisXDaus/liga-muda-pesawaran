@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { createClubAction } from "../actions";
 import type { CreateClubFormState } from "@/lib/validations/club";
+import ClubLogoInput from "./club-logo-input";
 
 const initialState: CreateClubFormState = {
   status: "idle",
@@ -61,32 +62,7 @@ export default function ClubForm() {
             )}
           </div>
 
-          <div className="sm:col-span-2">
-            <label htmlFor="club-logo-url" className="mb-2 block text-sm font-medium text-slate-700">
-              URL logo <span className="font-normal text-slate-400">(opsional)</span>
-            </label>
-            <input
-              aria-describedby={state.fieldErrors.logoUrl ? "club-logo-url-error" : "club-logo-url-help"}
-              aria-invalid={Boolean(state.fieldErrors.logoUrl)}
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10 disabled:cursor-not-allowed disabled:opacity-60"
-              disabled={isPending}
-              id="club-logo-url"
-              maxLength={2048}
-              name="logoUrl"
-              placeholder="https://contoh.com/logo.png"
-              type="url"
-            />
-            {state.fieldErrors.logoUrl?.[0] && (
-              <p id="club-logo-url-error" className="mt-2 text-xs text-rose-700">
-                {state.fieldErrors.logoUrl[0]}
-              </p>
-            )}
-            {!state.fieldErrors.logoUrl && (
-              <p id="club-logo-url-help" className="mt-2 text-xs text-slate-500">
-                Gunakan tautan gambar berawalan HTTP atau HTTPS. Upload logo belum tersedia.
-              </p>
-            )}
-          </div>
+          <div className="sm:col-span-2"><ClubLogoInput disabled={isPending} error={state.fieldErrors.logo?.[0]} /></div>
 
           <div className="sm:col-span-2">
             <label htmlFor="club-city" className="mb-2 block text-sm font-medium text-slate-700">

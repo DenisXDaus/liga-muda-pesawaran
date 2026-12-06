@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { extname } from "node:path";
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
@@ -11,23 +10,16 @@ import {
   putPrivatePlayerDocument,
   removePrivatePlayerDocument,
 } from "@/lib/player-document-storage";
+import { MAX_PLAYER_DOCUMENT_SIZE, PlayerUploadValidationError, validatePlayerDocumentFile } from "@/lib/player-upload-validation";
 import { z } from "zod";
 
-const MAX_FILE_SIZE = 3 * 1024 * 1024;
-const MAX_REQUEST_SIZE = MAX_FILE_SIZE + 64 * 1024;
+const MAX_REQUEST_SIZE = MAX_PLAYER_DOCUMENT_SIZE + 64 * 1024;
 const typeSchema = z.nativeEnum(PlayerDocumentType);
 const reviewSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("COACH_CHECK") }).strict(),
   z.object({ action: z.literal("APPROVE"), note: z.string().trim().max(500).optional() }).strict(),
   z.object({ action: z.literal("REJECT"), note: z.string().trim().min(1, "Alasan penolakan wajib diisi.").max(500) }).strict(),
 ]);
-const fileTypes = {
-  ".pdf": "application/pdf",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".png": "image/png",
-} as const;
-
 type RouteContext = { params: Promise<{ playerId: string; type: string }> };
 
 export async function POST(request: Request, { params }: RouteContext) {
@@ -61,22 +53,17 @@ export async function POST(request: Request, { params }: RouteContext) {
     return error("File tidak dapat dibaca.", 400);
   }
   const file = formData.get("file");
-  if (!(file instanceof File) || file.size < 1 || file.size > MAX_FILE_SIZE) {
+  if (!(file instanceof File) || file.size < 1 || file.size > MAX_PLAYER_DOCUMENT_SIZE) {
     return error("Pilih file PDF, JPG, atau PNG dengan ukuran maksimal 3 MB.", 400);
   }
-
-  const extension = extname(file.name).toLowerCase() as keyof typeof fileTypes;
-  const expectedMime = fileTypes[extension];
-  if (!expectedMime || file.type !== expectedMime) {
-    return error("Jenis file dan ekstensi tidak cocok. Gunakan PDF, JPG, atau PNG.", 400);
-  }
-
-  const body = Buffer.from(await file.arrayBuffer());
-  if (!matchesFileSignature(body, expectedMime)) {
-    return error("Isi file tidak sesuai dengan format yang dipilih.", 400);
-  }
-
   const documentType = type as PlayerDocumentType;
+  let validatedFile: Awaited<ReturnType<typeof validatePlayerDocumentFile>>;
+  try { validatedFile = await validatePlayerDocumentFile(file, documentType); }
+  catch (reason) {
+    if (reason instanceof PlayerUploadValidationError) return error(reason.message, 400);
+    return error("File tidak dapat dibaca.", 400);
+  }
+  const { body, contentType: expectedMime, extension } = validatedFile;
   const storageKey = `players/${playerId}/documents/${documentType}/${randomUUID()}${extension}`;
   const previouslyDeleted = await prisma.player_documents.findMany({
     where: { playerId, type: documentType, deletedAt: { not: null } },
@@ -330,13 +317,6 @@ export async function DELETE(request: Request, { params }: RouteContext) {
 
   revalidatePlayerPaths(playerId);
   return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
-}
-
-function matchesFileSignature(body: Buffer, contentType: string) {
-  if (contentType === "application/pdf") return body.subarray(0, 5).toString("ascii") === "%PDF-";
-  if (contentType === "image/jpeg") return body[0] === 0xff && body[1] === 0xd8 && body[2] === 0xff;
-  if (contentType === "image/png") return body.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-  return false;
 }
 
 async function readRequestBodyWithinLimit(request: Request, maxBytes: number) {

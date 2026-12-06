@@ -28,6 +28,7 @@ export async function getClubs(search: string | undefined, status: "active" | "i
     select: {
       id: true,
       name: true,
+      logoUrl: true,
       city: true,
       isActive: true,
       _count: {

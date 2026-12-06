@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { updateClubAction } from "../actions";
 import type { UpdateClubFormState } from "@/lib/validations/club";
+import ClubLogoInput from "./club-logo-input";
 
 type EditClubFormProps = {
   club: {
@@ -64,22 +65,7 @@ export default function EditClubForm({ club }: EditClubFormProps) {
             <FieldError errors={state.fieldErrors.name} />
           </div>
 
-          <div>
-            <label htmlFor="logoUrl" className="text-sm font-semibold text-slate-700">
-              URL Logo
-            </label>
-            <input
-              id="logoUrl"
-              name="logoUrl"
-              type="url"
-              maxLength={2048}
-              defaultValue={club.logoUrl ?? ""}
-              placeholder="https://example.com/logo.png"
-              className={inputClass}
-              aria-invalid={!!state.fieldErrors.logoUrl?.length}
-            />
-            <FieldError errors={state.fieldErrors.logoUrl} />
-          </div>
+          <ClubLogoInput clubId={club.id} currentLogoUrl={club.logoUrl} disabled={isPending} error={state.fieldErrors.logo?.[0]} />
 
           <div>
             <label htmlFor="city" className="text-sm font-semibold text-slate-700">

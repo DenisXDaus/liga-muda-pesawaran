@@ -68,7 +68,10 @@ export default async function ClubList({ query, status }: { query: string; statu
             {clubs.map((club) => (
               <tr key={club.id} className="transition hover:bg-slate-50/70">
                 <td className="px-4 py-4">
-                  <p className="font-semibold text-slate-800">{club.name}</p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <ClubLogo logoUrl={club.logoUrl} name={club.name} />
+                    <p className="truncate font-semibold text-slate-800">{club.name}</p>
+                  </div>
                 </td>
                 <td className="px-4 py-4 text-sm text-slate-600">
                   {club.city?.trim() || "—"}
@@ -130,4 +133,31 @@ export default async function ClubList({ query, status }: { query: string; statu
 
 function formatCount(value: number) {
   return new Intl.NumberFormat("id-ID").format(value);
+}
+
+function ClubLogo({ logoUrl, name }: { logoUrl: string | null; name: string }) {
+  const safeLogoUrl = getHttpUrl(logoUrl);
+  return (
+    <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-emerald-900">
+      {safeLogoUrl ? (
+        // External legacy URLs and Cloudinary images are intentionally displayed without Next image optimization.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img alt={`Logo ${name}`} className="h-full w-full object-contain p-1" height={40} loading="lazy" referrerPolicy="no-referrer" src={safeLogoUrl} width={40} />
+      ) : getInitials(name)}
+    </span>
+  );
+}
+
+function getHttpUrl(value: string | null) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function getInitials(name: string) {
+  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 }
