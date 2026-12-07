@@ -17,6 +17,8 @@ import { z } from "zod";
 
 const emptyState: PlayerFormState = { status: "idle", message: null, fieldErrors: {} };
 const idSchema = z.string().uuid();
+const cloudinaryStorageConfigMessage =
+  "Penyimpanan foto belum aktif. Pastikan Vercel Production memiliki CLOUDINARY_URL atau ketiga variabel CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan CLOUDINARY_API_SECRET, lalu deploy ulang.";
 const documentUploadTypes = [
   [PlayerDocumentType.DIPLOMA, "document_DIPLOMA"],
   [PlayerDocumentType.REPORT_CARD, "document_REPORT_CARD"],
@@ -142,7 +144,7 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
     try {
       assertPlayerPhotoStorageConfigured();
     } catch {
-      return storageError("Penyimpanan foto Cloudinary belum dikonfigurasi. Admin perlu memeriksa pengaturan Cloudinary di Vercel.");
+      return storageError(cloudinaryStorageConfigMessage);
     }
   }
   if (selectedDocuments.length) {
@@ -243,7 +245,7 @@ export async function updatePlayerAction(id: string, _state: PlayerFormState, fo
     }
   }
   try { if (photoFile) assertPlayerPhotoStorageConfigured(); }
-  catch { return storageError("Penyimpanan foto Cloudinary belum dikonfigurasi. Admin perlu memeriksa pengaturan Cloudinary di Vercel."); }
+  catch { return storageError(cloudinaryStorageConfigMessage); }
 
   const basePath = actor.role === UserRole.ADMIN ? "/admin/players" : "/coach/players";
   const newPhotoPublicId = photoUpload ? createPlayerPhotoPublicId(id) : null;
