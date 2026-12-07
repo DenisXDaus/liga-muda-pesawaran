@@ -138,11 +138,19 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
     return { ...emptyState, status: "error", message: "File belum dapat dibaca. Pilih ulang file lalu coba lagi." };
   }
 
-  try {
-    if (photoFile) assertPlayerPhotoStorageConfigured();
-    if (selectedDocuments.length) assertPrivatePlayerDocumentStorageConfigured();
-  } catch {
-    return storageError("Penyimpanan foto atau dokumen belum dikonfigurasi. Hubungi Admin.");
+  if (photoFile) {
+    try {
+      assertPlayerPhotoStorageConfigured();
+    } catch {
+      return storageError("Penyimpanan foto Cloudinary belum dikonfigurasi. Admin perlu memeriksa pengaturan Cloudinary di Vercel.");
+    }
+  }
+  if (selectedDocuments.length) {
+    try {
+      assertPrivatePlayerDocumentStorageConfigured();
+    } catch {
+      return storageError("Penyimpanan dokumen Backblaze B2 belum dikonfigurasi. Admin perlu memeriksa pengaturan penyimpanan dokumen di Vercel.");
+    }
   }
 
   const passwordHash = parsed.data.password ? await hash(parsed.data.password, 12) : null;
@@ -235,7 +243,7 @@ export async function updatePlayerAction(id: string, _state: PlayerFormState, fo
     }
   }
   try { if (photoFile) assertPlayerPhotoStorageConfigured(); }
-  catch { return storageError("Penyimpanan foto belum dikonfigurasi. Hubungi Admin."); }
+  catch { return storageError("Penyimpanan foto Cloudinary belum dikonfigurasi. Admin perlu memeriksa pengaturan Cloudinary di Vercel."); }
 
   const basePath = actor.role === UserRole.ADMIN ? "/admin/players" : "/coach/players";
   const newPhotoPublicId = photoUpload ? createPlayerPhotoPublicId(id) : null;

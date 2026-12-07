@@ -4,13 +4,23 @@ import { randomUUID } from "node:crypto";
 import { v2 as cloudinary } from "cloudinary";
 
 function configureCloudinary() {
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
-  const apiKey = process.env.CLOUDINARY_API_KEY;
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
-  if (!cloudName || !apiKey || !apiSecret) {
-    throw new Error("Player photo storage is not configured.");
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET?.trim();
+  if (cloudName && apiKey && apiSecret) {
+    cloudinary.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret, secure: true });
+    return;
   }
-  cloudinary.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret, secure: true });
+
+  if (process.env.CLOUDINARY_URL?.trim()) {
+    const config = cloudinary.config(true);
+    if (config.cloud_name && config.api_key && config.api_secret) {
+      cloudinary.config({ secure: true });
+      return;
+    }
+  }
+
+  throw new Error("Player photo storage is not configured.");
 }
 
 export function assertPlayerPhotoStorageConfigured() {

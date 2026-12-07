@@ -12,11 +12,18 @@ let cachedConfig: { client: S3Client; bucket: string } | undefined;
 
 function getConfig() {
   if (cachedConfig) return cachedConfig;
-  const accountId = process.env.R2_ACCOUNT_ID;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
-  const bucket = process.env.R2_BUCKET_NAME;
-  const configuredEndpoint = process.env.R2_ENDPOINT?.trim();
+  const accountId = process.env.R2_ACCOUNT_ID?.trim();
+  const accessKeyId = process.env.R2_ACCESS_KEY_ID?.trim() ||
+    process.env.B2_KEY_ID?.trim() ||
+    process.env.B2_APPLICATION_KEY_ID?.trim() ||
+    process.env.B2_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY?.trim() ||
+    process.env.B2_APPLICATION_KEY?.trim() ||
+    process.env.B2_SECRET_ACCESS_KEY?.trim();
+  const bucket = process.env.R2_BUCKET_NAME?.trim() || process.env.B2_BUCKET_NAME?.trim();
+  const configuredEndpoint = process.env.R2_ENDPOINT?.trim() ||
+    process.env.B2_ENDPOINT?.trim() ||
+    process.env.B2_S3_ENDPOINT?.trim();
   if (!accessKeyId || !secretAccessKey || !bucket || (!configuredEndpoint && !accountId)) {
     throw new Error("Private document storage is not configured.");
   }
