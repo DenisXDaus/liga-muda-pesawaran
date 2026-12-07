@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getPlayers } from "@/lib/dal/players";
+import PlayerAvatar from "@/components/player/player-avatar";
+import { formatPlayerBirthDate } from "@/lib/player-age";
 
 export default function PlayersPage({ searchParams }: PageProps<"/admin/players">) {
   return (
@@ -48,25 +50,19 @@ async function PlayerList({ searchParams }: { searchParams: Promise<{ q?: string
             <p className="mt-1 text-xs text-slate-500">{search ? "Coba kata pencarian lain." : "Data pemain yang dikelola akan muncul di sini."}</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-212.5 text-left text-sm">
-              <thead className="text-xs text-slate-500"><tr><th className="px-3 py-3 font-semibold">Pemain</th><th className="px-3 py-3 font-semibold">Klub</th><th className="px-3 py-3 font-semibold">Posisi / Nomor</th><th className="px-3 py-3 font-semibold">Status profil</th><th className="px-3 py-3 font-semibold">Status akun</th><th className="px-3 py-3 text-right">Aksi</th></tr></thead>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[980px] text-left text-sm">
+              <thead className="bg-slate-50 text-xs text-slate-500"><tr><th className="px-4 py-3 font-semibold">Pemain</th><th className="px-4 py-3 font-semibold">Klub</th><th className="px-4 py-3 font-semibold">Posisi / Nomor</th><th className="px-4 py-3 font-semibold">Status profil</th><th className="px-4 py-3 font-semibold">Kelengkapan dokumen</th><th className="px-4 py-3 text-right">Aksi</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {players.map((player) => {
-                  const invitation = player.invitations[0];
-                  const accountStatus = player.user
-                    ? player.user.isActive ? "Aktif" : "Nonaktif"
-                    : invitation && !invitation.acceptedAt && !invitation.revokedAt && invitation.expiresAt > new Date()
-                      ? "Token aktif"
-                      : invitation ? "Token kedaluwarsa" : "Belum dibuat";
                   return (
-                    <tr key={player.id}>
-                      <td className="px-3 py-4"><p className="font-semibold text-slate-900">{player.fullName}</p><p className="mt-1 text-xs text-slate-500">Lahir {player.birthDate.toISOString().slice(0, 10)}</p></td>
-                      <td className="px-3 py-4 text-slate-700">{player.club.name}</td>
-                      <td className="px-3 py-4 text-slate-600">{player.position || "—"}{player.jerseyNumber ? ` · #${player.jerseyNumber}` : ""}</td>
-                      <td className="px-3 py-4"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${player.isActive ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{player.isActive ? "Aktif" : "Diarsipkan"}</span></td>
-                      <td className="px-3 py-4"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${player.user?.isActive || accountStatus === "Token aktif" ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{accountStatus}</span></td>
-                      <td className="px-3 py-4 text-right"><Link className="font-semibold text-emerald-800 hover:underline" href={`/admin/players/${player.id}`}>Detail</Link></td>
+                    <tr className="align-middle" key={player.id}>
+                      <td className="px-4 py-4"><div className="flex min-w-0 items-center gap-3"><PlayerAvatar name={player.fullName} photoUrl={player.photoUrl} /><div className="min-w-0"><p className="max-w-64 truncate font-semibold text-slate-900" title={player.fullName}>{player.fullName}</p><p className="mt-1 text-xs text-slate-500">Lahir {formatPlayerBirthDate(player.birthDate)}{player.age === null ? "" : ` · ${player.age} tahun`}</p></div></div></td>
+                      <td className="max-w-48 px-4 py-4"><span className="block truncate text-slate-700" title={player.club.name}>{player.club.name}</span></td>
+                      <td className="px-4 py-4 text-slate-600">{player.position || "Belum diisi"}<span className="mt-1 block text-xs text-slate-500">{player.jerseyNumber === null ? "Nomor belum diisi" : `Nomor #${player.jerseyNumber}`}</span></td>
+                      <td className="px-4 py-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${player.isActive ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{player.isActive ? "Aktif" : "Diarsipkan"}</span></td>
+                      <td className="px-4 py-4"><p className="font-semibold tabular-nums text-slate-800">{player.documentSummary.available}/{player.documentSummary.total} tersedia</p><p className="mt-1 text-xs text-slate-500">{player.documentSummary.approved} disetujui · {player.documentSummary.pending} menunggu{player.documentSummary.rejected ? ` · ${player.documentSummary.rejected} ditolak` : ""}</p></td>
+                      <td className="px-4 py-4 text-right"><Link className="inline-flex min-h-9 items-center rounded-lg border border-emerald-200 px-3 py-1.5 font-semibold text-emerald-800 transition hover:bg-emerald-50" href={`/admin/players/${player.id}`}>Detail</Link></td>
                     </tr>
                   );
                 })}

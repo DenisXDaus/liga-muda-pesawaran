@@ -405,6 +405,7 @@ export const ModelName = {
   player_invitations: 'player_invitations',
   clubs: 'clubs',
   age_categories: 'age_categories',
+  coach_assignment_age_categories: 'coach_assignment_age_categories',
   seasons: 'seasons',
   competitions: 'competitions',
   competition_clubs: 'competition_clubs',
@@ -433,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "coach_profiles" | "coach_assignments" | "player_profiles" | "player_documents" | "player_invitations" | "clubs" | "age_categories" | "seasons" | "competitions" | "competition_clubs" | "competition_players" | "matches" | "match_players" | "match_events" | "match_mvps" | "standings" | "standing_adjustments" | "news" | "match_media" | "audit_logs"
+    modelProps: "users" | "coach_profiles" | "coach_assignments" | "player_profiles" | "player_documents" | "player_invitations" | "clubs" | "age_categories" | "coach_assignment_age_categories" | "seasons" | "competitions" | "competition_clubs" | "competition_players" | "matches" | "match_players" | "match_events" | "match_mvps" | "standings" | "standing_adjustments" | "news" | "match_media" | "audit_logs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1026,6 +1027,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.age_categoriesCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.Age_categoriesCountAggregateOutputType> | number
+        }
+      }
+    }
+    coach_assignment_age_categories: {
+      payload: Prisma.$coach_assignment_age_categoriesPayload<ExtArgs>
+      fields: Prisma.coach_assignment_age_categoriesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.coach_assignment_age_categoriesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.coach_assignment_age_categoriesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>
+        }
+        findFirst: {
+          args: Prisma.coach_assignment_age_categoriesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.coach_assignment_age_categoriesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>
+        }
+        findMany: {
+          args: Prisma.coach_assignment_age_categoriesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>[]
+        }
+        create: {
+          args: Prisma.coach_assignment_age_categoriesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>
+        }
+        createMany: {
+          args: Prisma.coach_assignment_age_categoriesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.coach_assignment_age_categoriesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>[]
+        }
+        delete: {
+          args: Prisma.coach_assignment_age_categoriesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>
+        }
+        update: {
+          args: Prisma.coach_assignment_age_categoriesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>
+        }
+        deleteMany: {
+          args: Prisma.coach_assignment_age_categoriesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.coach_assignment_age_categoriesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.coach_assignment_age_categoriesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>[]
+        }
+        upsert: {
+          args: Prisma.coach_assignment_age_categoriesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$coach_assignment_age_categoriesPayload>
+        }
+        aggregate: {
+          args: Prisma.Coach_assignment_age_categoriesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCoach_assignment_age_categories>
+        }
+        groupBy: {
+          args: Prisma.coach_assignment_age_categoriesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Coach_assignment_age_categoriesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.coach_assignment_age_categoriesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Coach_assignment_age_categoriesCountAggregateOutputType> | number
         }
       }
     }
@@ -2147,13 +2222,23 @@ export type ClubsScalarFieldEnum = (typeof ClubsScalarFieldEnum)[keyof typeof Cl
 export const Age_categoriesScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  code: 'code',
   minAge: 'minAge',
   maxAge: 'maxAge',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type Age_categoriesScalarFieldEnum = (typeof Age_categoriesScalarFieldEnum)[keyof typeof Age_categoriesScalarFieldEnum]
+
+
+export const Coach_assignment_age_categoriesScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  ageCategoryId: 'ageCategoryId'
+} as const
+
+export type Coach_assignment_age_categoriesScalarFieldEnum = (typeof Coach_assignment_age_categoriesScalarFieldEnum)[keyof typeof Coach_assignment_age_categoriesScalarFieldEnum]
 
 
 export const SeasonsScalarFieldEnum = {
@@ -2822,6 +2907,7 @@ export type GlobalOmitConfig = {
   player_invitations?: Prisma.player_invitationsOmit
   clubs?: Prisma.clubsOmit
   age_categories?: Prisma.age_categoriesOmit
+  coach_assignment_age_categories?: Prisma.coach_assignment_age_categoriesOmit
   seasons?: Prisma.seasonsOmit
   competitions?: Prisma.competitionsOmit
   competition_clubs?: Prisma.competition_clubsOmit

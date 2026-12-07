@@ -522,10 +522,12 @@ export type usersCreateNestedOneWithoutCheckedPlayerDocumentsInput = {
   connect?: Prisma.usersWhereUniqueInput
 }
 
-export type usersUpdateOneRequiredWithoutUploadedPlayerDocumentsNestedInput = {
+export type usersUpdateOneWithoutUploadedPlayerDocumentsNestedInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutUploadedPlayerDocumentsInput, Prisma.usersUncheckedCreateWithoutUploadedPlayerDocumentsInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutUploadedPlayerDocumentsInput
   upsert?: Prisma.usersUpsertWithoutUploadedPlayerDocumentsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutUploadedPlayerDocumentsInput, Prisma.usersUpdateWithoutUploadedPlayerDocumentsInput>, Prisma.usersUncheckedUpdateWithoutUploadedPlayerDocumentsInput>
 }
@@ -556,10 +558,12 @@ export type usersCreateNestedOneWithoutCreatedInvitationsInput = {
   connect?: Prisma.usersWhereUniqueInput
 }
 
-export type usersUpdateOneRequiredWithoutCreatedInvitationsNestedInput = {
+export type usersUpdateOneWithoutCreatedInvitationsNestedInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutCreatedInvitationsInput, Prisma.usersUncheckedCreateWithoutCreatedInvitationsInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutCreatedInvitationsInput
   upsert?: Prisma.usersUpsertWithoutCreatedInvitationsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCreatedInvitationsInput, Prisma.usersUpdateWithoutCreatedInvitationsInput>, Prisma.usersUncheckedUpdateWithoutCreatedInvitationsInput>
 }
@@ -586,10 +590,12 @@ export type usersCreateNestedOneWithoutCreatedAdjustmentsInput = {
   connect?: Prisma.usersWhereUniqueInput
 }
 
-export type usersUpdateOneRequiredWithoutCreatedAdjustmentsNestedInput = {
+export type usersUpdateOneWithoutCreatedAdjustmentsNestedInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutCreatedAdjustmentsInput, Prisma.usersUncheckedCreateWithoutCreatedAdjustmentsInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutCreatedAdjustmentsInput
   upsert?: Prisma.usersUpsertWithoutCreatedAdjustmentsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCreatedAdjustmentsInput, Prisma.usersUpdateWithoutCreatedAdjustmentsInput>, Prisma.usersUncheckedUpdateWithoutCreatedAdjustmentsInput>
 }
@@ -600,10 +606,12 @@ export type usersCreateNestedOneWithoutAuthoredNewsInput = {
   connect?: Prisma.usersWhereUniqueInput
 }
 
-export type usersUpdateOneRequiredWithoutAuthoredNewsNestedInput = {
+export type usersUpdateOneWithoutAuthoredNewsNestedInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutAuthoredNewsInput, Prisma.usersUncheckedCreateWithoutAuthoredNewsInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutAuthoredNewsInput
   upsert?: Prisma.usersUpsertWithoutAuthoredNewsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutAuthoredNewsInput, Prisma.usersUpdateWithoutAuthoredNewsInput>, Prisma.usersUncheckedUpdateWithoutAuthoredNewsInput>
 }
@@ -614,10 +622,12 @@ export type usersCreateNestedOneWithoutUploadedMediaInput = {
   connect?: Prisma.usersWhereUniqueInput
 }
 
-export type usersUpdateOneRequiredWithoutUploadedMediaNestedInput = {
+export type usersUpdateOneWithoutUploadedMediaNestedInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutUploadedMediaInput, Prisma.usersUncheckedCreateWithoutUploadedMediaInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutUploadedMediaInput
   upsert?: Prisma.usersUpsertWithoutUploadedMediaInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutUploadedMediaInput, Prisma.usersUpdateWithoutUploadedMediaInput>, Prisma.usersUncheckedUpdateWithoutUploadedMediaInput>
 }

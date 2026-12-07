@@ -144,7 +144,9 @@ model coach_assignments {
 
   coach coach_profiles @relation(fields: [coachId], references: [id], onDelete: Cascade)
   club  clubs          @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  ageCategories coach_assignment_age_categories[]
 
+  // Enforced by a PostgreSQL partial unique index in migration; only one row per Coach may have endedAt IS NULL.
   @@unique([coachId, clubId, startedAt])
   @@index([clubId, endedAt])
   @@index([coachId, endedAt])
@@ -188,7 +190,7 @@ model player_documents {
   storageKey     String               @unique
   contentType    String
   sizeBytes      Int
-  uploadedBy     String               @db.Uuid
+  uploadedBy     String?              @db.Uuid
   createdAt      DateTime             @default(now())
   updatedAt      DateTime             @updatedAt
   deletedAt      DateTime?
@@ -200,7 +202,7 @@ model player_documents {
   coachCheckedBy String?              @db.Uuid
 
   player       player_profiles @relation(fields: [playerId], references: [id], onDelete: Restrict)
-  uploader     users           @relation("PlayerDocumentUploader", fields: [uploadedBy], references: [id], onDelete: Restrict)
+  uploader     users?          @relation("PlayerDocumentUploader", fields: [uploadedBy], references: [id], onDelete: SetNull)
   reviewer     users?          @relation("PlayerDocumentAdminReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
   coachChecker users?          @relation("PlayerDocumentCoachChecker", fields: [coachCheckedBy], references: [id], onDelete: SetNull)
 
@@ -211,7 +213,7 @@ model player_documents {
 model player_invitations {
   id         String    @id @default(uuid()) @db.Uuid
   playerId   String    @db.Uuid
-  createdBy  String    @db.Uuid
+  createdBy  String?   @db.Uuid
   tokenHash  String    @unique
   expiresAt  DateTime
   acceptedAt DateTime?
@@ -219,7 +221,7 @@ model player_invitations {
   createdAt  DateTime  @default(now())
 
   player  player_profiles @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  creator users           @relation("InvitationCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+  creator users?          @relation("InvitationCreator", fields: [createdBy], references: [id], onDelete: SetNull)
 
   @@index([playerId, expiresAt])
 }
@@ -243,14 +245,28 @@ model clubs {
 model age_categories {
   id        String   @id @default(uuid()) @db.Uuid
   name      String   @unique
+  code      String?  @unique
   minAge    Int
   maxAge    Int
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  competitions competitions[]
+  competitions  competitions[]
+  assignments   coach_assignment_age_categories[]
 
   @@index([minAge, maxAge])
+}
+
+model coach_assignment_age_categories {
+  assignmentId  String @db.Uuid
+  ageCategoryId String @db.Uuid
+
+  assignment  coach_assignments @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  ageCategory age_categories    @relation(fields: [ageCategoryId], references: [id], onDelete: Restrict)
+
+  @@id([assignmentId, ageCategoryId])
+  @@index([ageCategoryId])
 }
 
 model seasons {
@@ -467,19 +483,19 @@ model standing_adjustments {
   competitionClubId String   @db.Uuid
   pointsDelta       Int
   reason            String
-  createdBy         String   @db.Uuid
+  createdBy         String?  @db.Uuid
   createdAt         DateTime @default(now())
 
   competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
   entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Cascade)
-  creator     users             @relation("AdjustmentCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+  creator     users?            @relation("AdjustmentCreator", fields: [createdBy], references: [id], onDelete: SetNull)
 
   @@index([competitionId, competitionClubId, createdAt])
 }
 
 model news {
   id            String     @id @default(uuid()) @db.Uuid
-  authorId      String     @db.Uuid
+  authorId      String?    @db.Uuid
   title         String
   slug          String     @unique
   body          String     @db.Text
@@ -489,7 +505,7 @@ model news {
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
 
-  author users @relation("NewsAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  author users? @relation("NewsAuthor", fields: [authorId], references: [id], onDelete: SetNull)
 
   @@index([status, publishedAt])
 }
@@ -497,7 +513,7 @@ model news {
 model match_media {
   id         String      @id @default(uuid()) @db.Uuid
   matchId    String      @db.Uuid
-  uploadedBy String      @db.Uuid
+  uploadedBy String?     @db.Uuid
   mediaType  MediaType
   mediaUrl   String
   caption    String?
@@ -506,7 +522,7 @@ model match_media {
   updatedAt  DateTime    @updatedAt
 
   match    matches @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  uploader users   @relation("MediaUploader", fields: [uploadedBy], references: [id], onDelete: Restrict)
+  uploader users?  @relation("MediaUploader", fields: [uploadedBy], references: [id], onDelete: SetNull)
 
   @@index([matchId, status])
 }

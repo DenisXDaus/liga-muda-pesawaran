@@ -174,7 +174,7 @@ export type match_mediaGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type Match_mediaGroupByOutputType = {
   id: string
   matchId: string
-  uploadedBy: string
+  uploadedBy: string | null
   mediaType: $Enums.MediaType
   mediaUrl: string
   caption: string | null
@@ -207,7 +207,7 @@ export type match_mediaWhereInput = {
   NOT?: Prisma.match_mediaWhereInput | Prisma.match_mediaWhereInput[]
   id?: Prisma.UuidFilter<"match_media"> | string
   matchId?: Prisma.UuidFilter<"match_media"> | string
-  uploadedBy?: Prisma.UuidFilter<"match_media"> | string
+  uploadedBy?: Prisma.UuidNullableFilter<"match_media"> | string | null
   mediaType?: Prisma.EnumMediaTypeFilter<"match_media"> | $Enums.MediaType
   mediaUrl?: Prisma.StringFilter<"match_media"> | string
   caption?: Prisma.StringNullableFilter<"match_media"> | string | null
@@ -215,13 +215,13 @@ export type match_mediaWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"match_media"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"match_media"> | Date | string
   match?: Prisma.XOR<Prisma.MatchesScalarRelationFilter, Prisma.matchesWhereInput>
-  uploader?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  uploader?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }
 
 export type match_mediaOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
-  uploadedBy?: Prisma.SortOrder
+  uploadedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaType?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -238,7 +238,7 @@ export type match_mediaWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.match_mediaWhereInput[]
   NOT?: Prisma.match_mediaWhereInput | Prisma.match_mediaWhereInput[]
   matchId?: Prisma.UuidFilter<"match_media"> | string
-  uploadedBy?: Prisma.UuidFilter<"match_media"> | string
+  uploadedBy?: Prisma.UuidNullableFilter<"match_media"> | string | null
   mediaType?: Prisma.EnumMediaTypeFilter<"match_media"> | $Enums.MediaType
   mediaUrl?: Prisma.StringFilter<"match_media"> | string
   caption?: Prisma.StringNullableFilter<"match_media"> | string | null
@@ -246,13 +246,13 @@ export type match_mediaWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"match_media"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"match_media"> | Date | string
   match?: Prisma.XOR<Prisma.MatchesScalarRelationFilter, Prisma.matchesWhereInput>
-  uploader?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  uploader?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }, "id">
 
 export type match_mediaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
-  uploadedBy?: Prisma.SortOrder
+  uploadedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   mediaType?: Prisma.SortOrder
   mediaUrl?: Prisma.SortOrder
   caption?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -270,7 +270,7 @@ export type match_mediaScalarWhereWithAggregatesInput = {
   NOT?: Prisma.match_mediaScalarWhereWithAggregatesInput | Prisma.match_mediaScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"match_media"> | string
   matchId?: Prisma.UuidWithAggregatesFilter<"match_media"> | string
-  uploadedBy?: Prisma.UuidWithAggregatesFilter<"match_media"> | string
+  uploadedBy?: Prisma.UuidNullableWithAggregatesFilter<"match_media"> | string | null
   mediaType?: Prisma.EnumMediaTypeWithAggregatesFilter<"match_media"> | $Enums.MediaType
   mediaUrl?: Prisma.StringWithAggregatesFilter<"match_media"> | string
   caption?: Prisma.StringNullableWithAggregatesFilter<"match_media"> | string | null
@@ -288,13 +288,13 @@ export type match_mediaCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   match: Prisma.matchesCreateNestedOneWithoutMediaInput
-  uploader: Prisma.usersCreateNestedOneWithoutUploadedMediaInput
+  uploader?: Prisma.usersCreateNestedOneWithoutUploadedMediaInput
 }
 
 export type match_mediaUncheckedCreateInput = {
   id?: string
   matchId: string
-  uploadedBy: string
+  uploadedBy?: string | null
   mediaType: $Enums.MediaType
   mediaUrl: string
   caption?: string | null
@@ -312,13 +312,13 @@ export type match_mediaUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   match?: Prisma.matchesUpdateOneRequiredWithoutMediaNestedInput
-  uploader?: Prisma.usersUpdateOneRequiredWithoutUploadedMediaNestedInput
+  uploader?: Prisma.usersUpdateOneWithoutUploadedMediaNestedInput
 }
 
 export type match_mediaUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   mediaUrl?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -330,7 +330,7 @@ export type match_mediaUncheckedUpdateInput = {
 export type match_mediaCreateManyInput = {
   id?: string
   matchId: string
-  uploadedBy: string
+  uploadedBy?: string | null
   mediaType: $Enums.MediaType
   mediaUrl: string
   caption?: string | null
@@ -352,7 +352,7 @@ export type match_mediaUpdateManyMutationInput = {
 export type match_mediaUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   mediaUrl?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -553,7 +553,7 @@ export type match_mediaScalarWhereInput = {
   NOT?: Prisma.match_mediaScalarWhereInput | Prisma.match_mediaScalarWhereInput[]
   id?: Prisma.UuidFilter<"match_media"> | string
   matchId?: Prisma.UuidFilter<"match_media"> | string
-  uploadedBy?: Prisma.UuidFilter<"match_media"> | string
+  uploadedBy?: Prisma.UuidNullableFilter<"match_media"> | string | null
   mediaType?: Prisma.EnumMediaTypeFilter<"match_media"> | $Enums.MediaType
   mediaUrl?: Prisma.StringFilter<"match_media"> | string
   caption?: Prisma.StringNullableFilter<"match_media"> | string | null
@@ -570,12 +570,12 @@ export type match_mediaCreateWithoutMatchInput = {
   status?: $Enums.MediaStatus
   createdAt?: Date | string
   updatedAt?: Date | string
-  uploader: Prisma.usersCreateNestedOneWithoutUploadedMediaInput
+  uploader?: Prisma.usersCreateNestedOneWithoutUploadedMediaInput
 }
 
 export type match_mediaUncheckedCreateWithoutMatchInput = {
   id?: string
-  uploadedBy: string
+  uploadedBy?: string | null
   mediaType: $Enums.MediaType
   mediaUrl: string
   caption?: string | null
@@ -656,7 +656,7 @@ export type match_mediaUncheckedUpdateManyWithoutUploaderInput = {
 
 export type match_mediaCreateManyMatchInput = {
   id?: string
-  uploadedBy: string
+  uploadedBy?: string | null
   mediaType: $Enums.MediaType
   mediaUrl: string
   caption?: string | null
@@ -673,12 +673,12 @@ export type match_mediaUpdateWithoutMatchInput = {
   status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  uploader?: Prisma.usersUpdateOneRequiredWithoutUploadedMediaNestedInput
+  uploader?: Prisma.usersUpdateOneWithoutUploadedMediaNestedInput
 }
 
 export type match_mediaUncheckedUpdateWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   mediaUrl?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -689,7 +689,7 @@ export type match_mediaUncheckedUpdateWithoutMatchInput = {
 
 export type match_mediaUncheckedUpdateManyWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mediaType?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   mediaUrl?: Prisma.StringFieldUpdateOperationsInput | string
   caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -711,7 +711,7 @@ export type match_mediaSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.match_media$uploaderArgs<ExtArgs>
 }, ExtArgs["result"]["match_media"]>
 
 export type match_mediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -725,7 +725,7 @@ export type match_mediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   createdAt?: boolean
   updatedAt?: boolean
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.match_media$uploaderArgs<ExtArgs>
 }, ExtArgs["result"]["match_media"]>
 
 export type match_mediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -739,7 +739,7 @@ export type match_mediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   createdAt?: boolean
   updatedAt?: boolean
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.match_media$uploaderArgs<ExtArgs>
 }, ExtArgs["result"]["match_media"]>
 
 export type match_mediaSelectScalar = {
@@ -757,27 +757,27 @@ export type match_mediaSelectScalar = {
 export type match_mediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "uploadedBy" | "mediaType" | "mediaUrl" | "caption" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["match_media"]>
 export type match_mediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.match_media$uploaderArgs<ExtArgs>
 }
 export type match_mediaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.match_media$uploaderArgs<ExtArgs>
 }
 export type match_mediaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.match_media$uploaderArgs<ExtArgs>
 }
 
 export type $match_mediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "match_media"
   objects: {
     match: Prisma.$matchesPayload<ExtArgs>
-    uploader: Prisma.$usersPayload<ExtArgs>
+    uploader: Prisma.$usersPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     matchId: string
-    uploadedBy: string
+    uploadedBy: string | null
     mediaType: $Enums.MediaType
     mediaUrl: string
     caption: string | null
@@ -1179,7 +1179,7 @@ readonly fields: match_mediaFieldRefs;
 export interface Prisma__match_mediaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   match<T extends Prisma.matchesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matchesDefaultArgs<ExtArgs>>): Prisma.Prisma__matchesClient<runtime.Types.Result.GetResult<Prisma.$matchesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  uploader<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  uploader<T extends Prisma.match_media$uploaderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_media$uploaderArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1616,6 +1616,25 @@ export type match_mediaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many match_medias to delete.
    */
   limit?: number
+}
+
+/**
+ * match_media.uploader
+ */
+export type match_media$uploaderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

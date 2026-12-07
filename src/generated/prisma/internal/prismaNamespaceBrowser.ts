@@ -59,6 +59,7 @@ export const ModelName = {
   player_invitations: 'player_invitations',
   clubs: 'clubs',
   age_categories: 'age_categories',
+  coach_assignment_age_categories: 'coach_assignment_age_categories',
   seasons: 'seasons',
   competitions: 'competitions',
   competition_clubs: 'competition_clubs',
@@ -207,13 +208,23 @@ export type ClubsScalarFieldEnum = (typeof ClubsScalarFieldEnum)[keyof typeof Cl
 export const Age_categoriesScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  code: 'code',
   minAge: 'minAge',
   maxAge: 'maxAge',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type Age_categoriesScalarFieldEnum = (typeof Age_categoriesScalarFieldEnum)[keyof typeof Age_categoriesScalarFieldEnum]
+
+
+export const Coach_assignment_age_categoriesScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  ageCategoryId: 'ageCategoryId'
+} as const
+
+export type Coach_assignment_age_categoriesScalarFieldEnum = (typeof Coach_assignment_age_categoriesScalarFieldEnum)[keyof typeof Coach_assignment_age_categoriesScalarFieldEnum]
 
 
 export const SeasonsScalarFieldEnum = {

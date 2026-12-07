@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClubLogo from "@/components/club-logo";
 import { getClubs } from "@/lib/dal/clubs";
 
 export default async function ClubList({ query, status }: { query: string; status: "active" | "inactive" | "all" }) {
@@ -52,16 +53,25 @@ export default async function ClubList({ query, status }: { query: string; statu
         </p>
       </div>
       <div className="overflow-x-auto rounded-xl border border-slate-200">
-        <table className="w-full min-w-212.5 border-collapse text-left">
+        <table className="w-full min-w-[1120px] table-fixed border-collapse text-left">
+          <colgroup>
+            <col style={{ width: "27%" }} />
+            <col style={{ width: "13%" }} />
+            <col style={{ width: "10%" }} />
+            <col style={{ width: "8%" }} />
+            <col style={{ width: "12%" }} />
+            <col style={{ width: "12%" }} />
+            <col style={{ width: "18%" }} />
+          </colgroup>
           <thead>
             <tr className="bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               <th className="px-4 py-3.5">Nama klub</th>
-              <th className="px-4 py-3.5">Kota</th>
-              <th className="px-4 py-3.5">Status</th>
-              <th className="px-4 py-3.5 text-center">Pemain</th>
-              <th className="px-4 py-3.5 text-center">Penugasan pelatih</th>
-              <th className="px-4 py-3.5 text-center">Entry kompetisi</th>
-              <th className="px-4 py-3.5 text-right">Aksi</th>
+              <th className="px-3 py-3.5">Kota</th>
+              <th className="px-3 py-3.5">Status</th>
+              <th className="px-2 py-3.5 text-center">Pemain</th>
+              <th className="px-2 py-3.5 text-center">Penugasan pelatih</th>
+              <th className="px-2 py-3.5 text-center">Entry kompetisi</th>
+              <th className="px-3 py-3.5 text-right">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 bg-white">
@@ -70,13 +80,13 @@ export default async function ClubList({ query, status }: { query: string; statu
                 <td className="px-4 py-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <ClubLogo logoUrl={club.logoUrl} name={club.name} />
-                    <p className="truncate font-semibold text-slate-800">{club.name}</p>
+                    <p className="min-w-0 truncate font-semibold text-slate-800" title={club.name}>{club.name}</p>
                   </div>
                 </td>
-                <td className="px-4 py-4 text-sm text-slate-600">
-                  {club.city?.trim() || "—"}
+                <td className="px-3 py-4 text-sm text-slate-600">
+                  <span className="block truncate" title={club.city?.trim() || "Belum diisi"}>{club.city?.trim() || "Belum diisi"}</span>
                 </td>
-                <td className="px-4 py-4">
+                <td className="px-3 py-4">
                   <span
                     className={
                       club.isActive
@@ -94,30 +104,30 @@ export default async function ClubList({ query, status }: { query: string; statu
                     {club.isActive ? "Aktif" : "Nonaktif"}
                   </span>
                 </td>
-                <td className="px-4 py-4 text-center text-sm tabular-nums text-slate-700">
+                <td className="px-2 py-4 text-center text-sm tabular-nums text-slate-700">
                   {formatCount(club._count.players)}
                 </td>
-                <td className="px-4 py-4 text-center text-sm tabular-nums text-slate-700">
+                <td className="px-2 py-4 text-center text-sm tabular-nums text-slate-700">
                   {formatCount(club._count.assignments)}
                 </td>
-                <td className="px-4 py-4 text-center text-sm tabular-nums text-slate-700">
+                <td className="px-2 py-4 text-center text-sm tabular-nums text-slate-700">
                   {formatCount(club._count.entries)}
                 </td>
-                <td className="px-4 py-4 text-right">
-                  <div className="inline-flex items-center gap-2">
+                <td className="px-3 py-4 text-right">
+                  <div className="inline-flex flex-wrap justify-end gap-2">
                     <Link
                       href={`/admin/clubs/${club.id}`}
-                      className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                      className="inline-flex min-h-9 items-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
                     >
                       Detail
                     </Link>
                     <Link
                       href={`/admin/clubs/${club.id}/edit`}
-                      className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                      className="inline-flex min-h-9 items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                     >
                       Edit Klub
                     </Link>{" "}
-                  </div>{" "}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -133,31 +143,4 @@ export default async function ClubList({ query, status }: { query: string; statu
 
 function formatCount(value: number) {
   return new Intl.NumberFormat("id-ID").format(value);
-}
-
-function ClubLogo({ logoUrl, name }: { logoUrl: string | null; name: string }) {
-  const safeLogoUrl = getHttpUrl(logoUrl);
-  return (
-    <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-emerald-900">
-      {safeLogoUrl ? (
-        // External legacy URLs and Cloudinary images are intentionally displayed without Next image optimization.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img alt={`Logo ${name}`} className="h-full w-full object-contain p-1" height={40} loading="lazy" referrerPolicy="no-referrer" src={safeLogoUrl} width={40} />
-      ) : getInitials(name)}
-    </span>
-  );
-}
-
-function getHttpUrl(value: string | null) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.toString() : null;
-  } catch {
-    return null;
-  }
-}
-
-function getInitials(name: string) {
-  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 }

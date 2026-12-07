@@ -168,7 +168,7 @@ export type player_invitationsGroupByArgs<ExtArgs extends runtime.Types.Extensio
 export type Player_invitationsGroupByOutputType = {
   id: string
   playerId: string
-  createdBy: string
+  createdBy: string | null
   tokenHash: string
   expiresAt: Date
   acceptedAt: Date | null
@@ -200,20 +200,20 @@ export type player_invitationsWhereInput = {
   NOT?: Prisma.player_invitationsWhereInput | Prisma.player_invitationsWhereInput[]
   id?: Prisma.UuidFilter<"player_invitations"> | string
   playerId?: Prisma.UuidFilter<"player_invitations"> | string
-  createdBy?: Prisma.UuidFilter<"player_invitations"> | string
+  createdBy?: Prisma.UuidNullableFilter<"player_invitations"> | string | null
   tokenHash?: Prisma.StringFilter<"player_invitations"> | string
   expiresAt?: Prisma.DateTimeFilter<"player_invitations"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"player_invitations"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"player_invitations"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"player_invitations"> | Date | string
   player?: Prisma.XOR<Prisma.Player_profilesScalarRelationFilter, Prisma.player_profilesWhereInput>
-  creator?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  creator?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }
 
 export type player_invitationsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
-  createdBy?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -230,19 +230,19 @@ export type player_invitationsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.player_invitationsWhereInput[]
   NOT?: Prisma.player_invitationsWhereInput | Prisma.player_invitationsWhereInput[]
   playerId?: Prisma.UuidFilter<"player_invitations"> | string
-  createdBy?: Prisma.UuidFilter<"player_invitations"> | string
+  createdBy?: Prisma.UuidNullableFilter<"player_invitations"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"player_invitations"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"player_invitations"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"player_invitations"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"player_invitations"> | Date | string
   player?: Prisma.XOR<Prisma.Player_profilesScalarRelationFilter, Prisma.player_profilesWhereInput>
-  creator?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  creator?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }, "id" | "tokenHash">
 
 export type player_invitationsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
-  createdBy?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -259,7 +259,7 @@ export type player_invitationsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.player_invitationsScalarWhereWithAggregatesInput | Prisma.player_invitationsScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"player_invitations"> | string
   playerId?: Prisma.UuidWithAggregatesFilter<"player_invitations"> | string
-  createdBy?: Prisma.UuidWithAggregatesFilter<"player_invitations"> | string
+  createdBy?: Prisma.UuidNullableWithAggregatesFilter<"player_invitations"> | string | null
   tokenHash?: Prisma.StringWithAggregatesFilter<"player_invitations"> | string
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"player_invitations"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"player_invitations"> | Date | string | null
@@ -275,13 +275,13 @@ export type player_invitationsCreateInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   player: Prisma.player_profilesCreateNestedOneWithoutInvitationsInput
-  creator: Prisma.usersCreateNestedOneWithoutCreatedInvitationsInput
+  creator?: Prisma.usersCreateNestedOneWithoutCreatedInvitationsInput
 }
 
 export type player_invitationsUncheckedCreateInput = {
   id?: string
   playerId: string
-  createdBy: string
+  createdBy?: string | null
   tokenHash: string
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -297,13 +297,13 @@ export type player_invitationsUpdateInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   player?: Prisma.player_profilesUpdateOneRequiredWithoutInvitationsNestedInput
-  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedInvitationsNestedInput
+  creator?: Prisma.usersUpdateOneWithoutCreatedInvitationsNestedInput
 }
 
 export type player_invitationsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -314,7 +314,7 @@ export type player_invitationsUncheckedUpdateInput = {
 export type player_invitationsCreateManyInput = {
   id?: string
   playerId: string
-  createdBy: string
+  createdBy?: string | null
   tokenHash: string
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -334,7 +334,7 @@ export type player_invitationsUpdateManyMutationInput = {
 export type player_invitationsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -521,7 +521,7 @@ export type player_invitationsScalarWhereInput = {
   NOT?: Prisma.player_invitationsScalarWhereInput | Prisma.player_invitationsScalarWhereInput[]
   id?: Prisma.UuidFilter<"player_invitations"> | string
   playerId?: Prisma.UuidFilter<"player_invitations"> | string
-  createdBy?: Prisma.UuidFilter<"player_invitations"> | string
+  createdBy?: Prisma.UuidNullableFilter<"player_invitations"> | string | null
   tokenHash?: Prisma.StringFilter<"player_invitations"> | string
   expiresAt?: Prisma.DateTimeFilter<"player_invitations"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"player_invitations"> | Date | string | null
@@ -536,12 +536,12 @@ export type player_invitationsCreateWithoutPlayerInput = {
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
-  creator: Prisma.usersCreateNestedOneWithoutCreatedInvitationsInput
+  creator?: Prisma.usersCreateNestedOneWithoutCreatedInvitationsInput
 }
 
 export type player_invitationsUncheckedCreateWithoutPlayerInput = {
   id?: string
-  createdBy: string
+  createdBy?: string | null
   tokenHash: string
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -617,7 +617,7 @@ export type player_invitationsUncheckedUpdateManyWithoutCreatorInput = {
 
 export type player_invitationsCreateManyPlayerInput = {
   id?: string
-  createdBy: string
+  createdBy?: string | null
   tokenHash: string
   expiresAt: Date | string
   acceptedAt?: Date | string | null
@@ -632,12 +632,12 @@ export type player_invitationsUpdateWithoutPlayerInput = {
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedInvitationsNestedInput
+  creator?: Prisma.usersUpdateOneWithoutCreatedInvitationsNestedInput
 }
 
 export type player_invitationsUncheckedUpdateWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -647,7 +647,7 @@ export type player_invitationsUncheckedUpdateWithoutPlayerInput = {
 
 export type player_invitationsUncheckedUpdateManyWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -667,7 +667,7 @@ export type player_invitationsSelect<ExtArgs extends runtime.Types.Extensions.In
   revokedAt?: boolean
   createdAt?: boolean
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.player_invitations$creatorArgs<ExtArgs>
 }, ExtArgs["result"]["player_invitations"]>
 
 export type player_invitationsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -680,7 +680,7 @@ export type player_invitationsSelectCreateManyAndReturn<ExtArgs extends runtime.
   revokedAt?: boolean
   createdAt?: boolean
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.player_invitations$creatorArgs<ExtArgs>
 }, ExtArgs["result"]["player_invitations"]>
 
 export type player_invitationsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -693,7 +693,7 @@ export type player_invitationsSelectUpdateManyAndReturn<ExtArgs extends runtime.
   revokedAt?: boolean
   createdAt?: boolean
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.player_invitations$creatorArgs<ExtArgs>
 }, ExtArgs["result"]["player_invitations"]>
 
 export type player_invitationsSelectScalar = {
@@ -710,27 +710,27 @@ export type player_invitationsSelectScalar = {
 export type player_invitationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "playerId" | "createdBy" | "tokenHash" | "expiresAt" | "acceptedAt" | "revokedAt" | "createdAt", ExtArgs["result"]["player_invitations"]>
 export type player_invitationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.player_invitations$creatorArgs<ExtArgs>
 }
 export type player_invitationsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.player_invitations$creatorArgs<ExtArgs>
 }
 export type player_invitationsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.player_invitations$creatorArgs<ExtArgs>
 }
 
 export type $player_invitationsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "player_invitations"
   objects: {
     player: Prisma.$player_profilesPayload<ExtArgs>
-    creator: Prisma.$usersPayload<ExtArgs>
+    creator: Prisma.$usersPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     playerId: string
-    createdBy: string
+    createdBy: string | null
     tokenHash: string
     expiresAt: Date
     acceptedAt: Date | null
@@ -1131,7 +1131,7 @@ readonly fields: player_invitationsFieldRefs;
 export interface Prisma__player_invitationsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   player<T extends Prisma.player_profilesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.player_profilesDefaultArgs<ExtArgs>>): Prisma.Prisma__player_profilesClient<runtime.Types.Result.GetResult<Prisma.$player_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  creator<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  creator<T extends Prisma.player_invitations$creatorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.player_invitations$creatorArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1567,6 +1567,25 @@ export type player_invitationsDeleteManyArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many player_invitations to delete.
    */
   limit?: number
+}
+
+/**
+ * player_invitations.creator
+ */
+export type player_invitations$creatorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

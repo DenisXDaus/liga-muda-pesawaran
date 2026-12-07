@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { useActionState, useRef, useState } from "react";
 import { removeOwnPlayerPhotoAction, updateOwnPlayerProfileAction } from "../actions";
 import ConfirmActionButton from "@/components/admin/confirm-action-button";
+import { ValidationPopup } from "@/components/ui/validation-popup";
 
 type PlayerProfile = {
   fullName: string;
@@ -28,7 +29,8 @@ export default function PlayerProfileForm({ profile }: { profile: PlayerProfile 
   const errors = state.fieldErrors;
 
   return (
-    <form action={action} className="space-y-6">
+    <>
+    <form action={action} className="space-y-6" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nama lengkap" name="fullName" errors={errors.fullName} required><input autoComplete="name" className={inputClass} defaultValue={profile.fullName} id="fullName" maxLength={120} name="fullName" required /></Field>
         <Field label="Tanggal lahir" name="birthDate" errors={errors.birthDate} required><input className={inputClass} defaultValue={profile.birthDate.toISOString().slice(0, 10)} id="birthDate" name="birthDate" required type="date" /></Field>
@@ -69,6 +71,8 @@ export default function PlayerProfileForm({ profile }: { profile: PlayerProfile 
         <Link className="min-h-11 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700" href="/player">Kembali</Link>
       </div>
     </form>
+    <ValidationPopup fieldErrors={errors} message={state.status === "error" ? state.message : null} trigger={state} />
+    </>
   );
 }
 

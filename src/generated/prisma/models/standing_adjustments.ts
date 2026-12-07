@@ -197,7 +197,7 @@ export type Standing_adjustmentsGroupByOutputType = {
   competitionClubId: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy: string | null
   createdAt: Date
   _count: Standing_adjustmentsCountAggregateOutputType | null
   _avg: Standing_adjustmentsAvgAggregateOutputType | null
@@ -230,11 +230,11 @@ export type standing_adjustmentsWhereInput = {
   competitionClubId?: Prisma.UuidFilter<"standing_adjustments"> | string
   pointsDelta?: Prisma.IntFilter<"standing_adjustments"> | number
   reason?: Prisma.StringFilter<"standing_adjustments"> | string
-  createdBy?: Prisma.UuidFilter<"standing_adjustments"> | string
+  createdBy?: Prisma.UuidNullableFilter<"standing_adjustments"> | string | null
   createdAt?: Prisma.DateTimeFilter<"standing_adjustments"> | Date | string
   competition?: Prisma.XOR<Prisma.CompetitionsScalarRelationFilter, Prisma.competitionsWhereInput>
   entry?: Prisma.XOR<Prisma.Competition_clubsScalarRelationFilter, Prisma.competition_clubsWhereInput>
-  creator?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  creator?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }
 
 export type standing_adjustmentsOrderByWithRelationInput = {
@@ -243,7 +243,7 @@ export type standing_adjustmentsOrderByWithRelationInput = {
   competitionClubId?: Prisma.SortOrder
   pointsDelta?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  createdBy?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   competition?: Prisma.competitionsOrderByWithRelationInput
   entry?: Prisma.competition_clubsOrderByWithRelationInput
@@ -259,11 +259,11 @@ export type standing_adjustmentsWhereUniqueInput = Prisma.AtLeast<{
   competitionClubId?: Prisma.UuidFilter<"standing_adjustments"> | string
   pointsDelta?: Prisma.IntFilter<"standing_adjustments"> | number
   reason?: Prisma.StringFilter<"standing_adjustments"> | string
-  createdBy?: Prisma.UuidFilter<"standing_adjustments"> | string
+  createdBy?: Prisma.UuidNullableFilter<"standing_adjustments"> | string | null
   createdAt?: Prisma.DateTimeFilter<"standing_adjustments"> | Date | string
   competition?: Prisma.XOR<Prisma.CompetitionsScalarRelationFilter, Prisma.competitionsWhereInput>
   entry?: Prisma.XOR<Prisma.Competition_clubsScalarRelationFilter, Prisma.competition_clubsWhereInput>
-  creator?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  creator?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }, "id">
 
 export type standing_adjustmentsOrderByWithAggregationInput = {
@@ -272,7 +272,7 @@ export type standing_adjustmentsOrderByWithAggregationInput = {
   competitionClubId?: Prisma.SortOrder
   pointsDelta?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  createdBy?: Prisma.SortOrder
+  createdBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.standing_adjustmentsCountOrderByAggregateInput
   _avg?: Prisma.standing_adjustmentsAvgOrderByAggregateInput
@@ -290,7 +290,7 @@ export type standing_adjustmentsScalarWhereWithAggregatesInput = {
   competitionClubId?: Prisma.UuidWithAggregatesFilter<"standing_adjustments"> | string
   pointsDelta?: Prisma.IntWithAggregatesFilter<"standing_adjustments"> | number
   reason?: Prisma.StringWithAggregatesFilter<"standing_adjustments"> | string
-  createdBy?: Prisma.UuidWithAggregatesFilter<"standing_adjustments"> | string
+  createdBy?: Prisma.UuidNullableWithAggregatesFilter<"standing_adjustments"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"standing_adjustments"> | Date | string
 }
 
@@ -301,7 +301,7 @@ export type standing_adjustmentsCreateInput = {
   createdAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutAdjustmentsInput
   entry: Prisma.competition_clubsCreateNestedOneWithoutAdjustmentsInput
-  creator: Prisma.usersCreateNestedOneWithoutCreatedAdjustmentsInput
+  creator?: Prisma.usersCreateNestedOneWithoutCreatedAdjustmentsInput
 }
 
 export type standing_adjustmentsUncheckedCreateInput = {
@@ -310,7 +310,7 @@ export type standing_adjustmentsUncheckedCreateInput = {
   competitionClubId: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy?: string | null
   createdAt?: Date | string
 }
 
@@ -321,7 +321,7 @@ export type standing_adjustmentsUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutAdjustmentsNestedInput
   entry?: Prisma.competition_clubsUpdateOneRequiredWithoutAdjustmentsNestedInput
-  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedAdjustmentsNestedInput
+  creator?: Prisma.usersUpdateOneWithoutCreatedAdjustmentsNestedInput
 }
 
 export type standing_adjustmentsUncheckedUpdateInput = {
@@ -330,7 +330,7 @@ export type standing_adjustmentsUncheckedUpdateInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsDelta?: Prisma.IntFieldUpdateOperationsInput | number
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -340,7 +340,7 @@ export type standing_adjustmentsCreateManyInput = {
   competitionClubId: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy?: string | null
   createdAt?: Date | string
 }
 
@@ -357,7 +357,7 @@ export type standing_adjustmentsUncheckedUpdateManyInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsDelta?: Prisma.IntFieldUpdateOperationsInput | number
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -588,7 +588,7 @@ export type standing_adjustmentsScalarWhereInput = {
   competitionClubId?: Prisma.UuidFilter<"standing_adjustments"> | string
   pointsDelta?: Prisma.IntFilter<"standing_adjustments"> | number
   reason?: Prisma.StringFilter<"standing_adjustments"> | string
-  createdBy?: Prisma.UuidFilter<"standing_adjustments"> | string
+  createdBy?: Prisma.UuidNullableFilter<"standing_adjustments"> | string | null
   createdAt?: Prisma.DateTimeFilter<"standing_adjustments"> | Date | string
 }
 
@@ -598,7 +598,7 @@ export type standing_adjustmentsCreateWithoutCompetitionInput = {
   reason: string
   createdAt?: Date | string
   entry: Prisma.competition_clubsCreateNestedOneWithoutAdjustmentsInput
-  creator: Prisma.usersCreateNestedOneWithoutCreatedAdjustmentsInput
+  creator?: Prisma.usersCreateNestedOneWithoutCreatedAdjustmentsInput
 }
 
 export type standing_adjustmentsUncheckedCreateWithoutCompetitionInput = {
@@ -606,7 +606,7 @@ export type standing_adjustmentsUncheckedCreateWithoutCompetitionInput = {
   competitionClubId: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy?: string | null
   createdAt?: Date | string
 }
 
@@ -642,14 +642,14 @@ export type standing_adjustmentsCreateWithoutEntryInput = {
   reason: string
   createdAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutAdjustmentsInput
-  creator: Prisma.usersCreateNestedOneWithoutCreatedAdjustmentsInput
+  creator?: Prisma.usersCreateNestedOneWithoutCreatedAdjustmentsInput
 }
 
 export type standing_adjustmentsUncheckedCreateWithoutEntryInput = {
   id?: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy?: string | null
   createdAt?: Date | string
 }
 
@@ -720,7 +720,7 @@ export type standing_adjustmentsCreateManyCompetitionInput = {
   competitionClubId: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy?: string | null
   createdAt?: Date | string
 }
 
@@ -730,7 +730,7 @@ export type standing_adjustmentsUpdateWithoutCompetitionInput = {
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entry?: Prisma.competition_clubsUpdateOneRequiredWithoutAdjustmentsNestedInput
-  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedAdjustmentsNestedInput
+  creator?: Prisma.usersUpdateOneWithoutCreatedAdjustmentsNestedInput
 }
 
 export type standing_adjustmentsUncheckedUpdateWithoutCompetitionInput = {
@@ -738,7 +738,7 @@ export type standing_adjustmentsUncheckedUpdateWithoutCompetitionInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsDelta?: Prisma.IntFieldUpdateOperationsInput | number
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -747,7 +747,7 @@ export type standing_adjustmentsUncheckedUpdateManyWithoutCompetitionInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsDelta?: Prisma.IntFieldUpdateOperationsInput | number
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -755,7 +755,7 @@ export type standing_adjustmentsCreateManyEntryInput = {
   id?: string
   pointsDelta: number
   reason: string
-  createdBy: string
+  createdBy?: string | null
   createdAt?: Date | string
 }
 
@@ -765,14 +765,14 @@ export type standing_adjustmentsUpdateWithoutEntryInput = {
   reason?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutAdjustmentsNestedInput
-  creator?: Prisma.usersUpdateOneRequiredWithoutCreatedAdjustmentsNestedInput
+  creator?: Prisma.usersUpdateOneWithoutCreatedAdjustmentsNestedInput
 }
 
 export type standing_adjustmentsUncheckedUpdateWithoutEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pointsDelta?: Prisma.IntFieldUpdateOperationsInput | number
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -780,7 +780,7 @@ export type standing_adjustmentsUncheckedUpdateManyWithoutEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pointsDelta?: Prisma.IntFieldUpdateOperationsInput | number
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -796,7 +796,7 @@ export type standing_adjustmentsSelect<ExtArgs extends runtime.Types.Extensions.
   createdAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   entry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.standing_adjustments$creatorArgs<ExtArgs>
 }, ExtArgs["result"]["standing_adjustments"]>
 
 export type standing_adjustmentsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -809,7 +809,7 @@ export type standing_adjustmentsSelectCreateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   entry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.standing_adjustments$creatorArgs<ExtArgs>
 }, ExtArgs["result"]["standing_adjustments"]>
 
 export type standing_adjustmentsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -822,7 +822,7 @@ export type standing_adjustmentsSelectUpdateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   entry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.standing_adjustments$creatorArgs<ExtArgs>
 }, ExtArgs["result"]["standing_adjustments"]>
 
 export type standing_adjustmentsSelectScalar = {
@@ -839,17 +839,17 @@ export type standing_adjustmentsOmit<ExtArgs extends runtime.Types.Extensions.In
 export type standing_adjustmentsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   entry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.standing_adjustments$creatorArgs<ExtArgs>
 }
 export type standing_adjustmentsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   entry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.standing_adjustments$creatorArgs<ExtArgs>
 }
 export type standing_adjustmentsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   entry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
-  creator?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  creator?: boolean | Prisma.standing_adjustments$creatorArgs<ExtArgs>
 }
 
 export type $standing_adjustmentsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -857,7 +857,7 @@ export type $standing_adjustmentsPayload<ExtArgs extends runtime.Types.Extension
   objects: {
     competition: Prisma.$competitionsPayload<ExtArgs>
     entry: Prisma.$competition_clubsPayload<ExtArgs>
-    creator: Prisma.$usersPayload<ExtArgs>
+    creator: Prisma.$usersPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -865,7 +865,7 @@ export type $standing_adjustmentsPayload<ExtArgs extends runtime.Types.Extension
     competitionClubId: string
     pointsDelta: number
     reason: string
-    createdBy: string
+    createdBy: string | null
     createdAt: Date
   }, ExtArgs["result"]["standing_adjustments"]>
   composites: {}
@@ -1263,7 +1263,7 @@ export interface Prisma__standing_adjustmentsClient<T, Null = never, ExtArgs ext
   readonly [Symbol.toStringTag]: "PrismaPromise"
   competition<T extends Prisma.competitionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.competitionsDefaultArgs<ExtArgs>>): Prisma.Prisma__competitionsClient<runtime.Types.Result.GetResult<Prisma.$competitionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   entry<T extends Prisma.competition_clubsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.competition_clubsDefaultArgs<ExtArgs>>): Prisma.Prisma__competition_clubsClient<runtime.Types.Result.GetResult<Prisma.$competition_clubsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  creator<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  creator<T extends Prisma.standing_adjustments$creatorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.standing_adjustments$creatorArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1698,6 +1698,25 @@ export type standing_adjustmentsDeleteManyArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many standing_adjustments to delete.
    */
   limit?: number
+}
+
+/**
+ * standing_adjustments.creator
+ */
+export type standing_adjustments$creatorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

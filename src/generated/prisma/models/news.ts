@@ -179,7 +179,7 @@ export type newsGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type NewsGroupByOutputType = {
   id: string
-  authorId: string
+  authorId: string | null
   title: string
   slug: string
   body: string
@@ -213,7 +213,7 @@ export type newsWhereInput = {
   OR?: Prisma.newsWhereInput[]
   NOT?: Prisma.newsWhereInput | Prisma.newsWhereInput[]
   id?: Prisma.UuidFilter<"news"> | string
-  authorId?: Prisma.UuidFilter<"news"> | string
+  authorId?: Prisma.UuidNullableFilter<"news"> | string | null
   title?: Prisma.StringFilter<"news"> | string
   slug?: Prisma.StringFilter<"news"> | string
   body?: Prisma.StringFilter<"news"> | string
@@ -222,12 +222,12 @@ export type newsWhereInput = {
   publishedAt?: Prisma.DateTimeNullableFilter<"news"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"news"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"news"> | Date | string
-  author?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  author?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }
 
 export type newsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   body?: Prisma.SortOrder
@@ -245,7 +245,7 @@ export type newsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.newsWhereInput | Prisma.newsWhereInput[]
   OR?: Prisma.newsWhereInput[]
   NOT?: Prisma.newsWhereInput | Prisma.newsWhereInput[]
-  authorId?: Prisma.UuidFilter<"news"> | string
+  authorId?: Prisma.UuidNullableFilter<"news"> | string | null
   title?: Prisma.StringFilter<"news"> | string
   body?: Prisma.StringFilter<"news"> | string
   coverImageUrl?: Prisma.StringNullableFilter<"news"> | string | null
@@ -253,12 +253,12 @@ export type newsWhereUniqueInput = Prisma.AtLeast<{
   publishedAt?: Prisma.DateTimeNullableFilter<"news"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"news"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"news"> | Date | string
-  author?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  author?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }, "id" | "slug">
 
 export type newsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   body?: Prisma.SortOrder
@@ -277,7 +277,7 @@ export type newsScalarWhereWithAggregatesInput = {
   OR?: Prisma.newsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.newsScalarWhereWithAggregatesInput | Prisma.newsScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"news"> | string
-  authorId?: Prisma.UuidWithAggregatesFilter<"news"> | string
+  authorId?: Prisma.UuidNullableWithAggregatesFilter<"news"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"news"> | string
   slug?: Prisma.StringWithAggregatesFilter<"news"> | string
   body?: Prisma.StringWithAggregatesFilter<"news"> | string
@@ -298,12 +298,12 @@ export type newsCreateInput = {
   publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  author: Prisma.usersCreateNestedOneWithoutAuthoredNewsInput
+  author?: Prisma.usersCreateNestedOneWithoutAuthoredNewsInput
 }
 
 export type newsUncheckedCreateInput = {
   id?: string
-  authorId: string
+  authorId?: string | null
   title: string
   slug: string
   body: string
@@ -324,12 +324,12 @@ export type newsUpdateInput = {
   publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  author?: Prisma.usersUpdateOneRequiredWithoutAuthoredNewsNestedInput
+  author?: Prisma.usersUpdateOneWithoutAuthoredNewsNestedInput
 }
 
 export type newsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -342,7 +342,7 @@ export type newsUncheckedUpdateInput = {
 
 export type newsCreateManyInput = {
   id?: string
-  authorId: string
+  authorId?: string | null
   title: string
   slug: string
   body: string
@@ -367,7 +367,7 @@ export type newsUpdateManyMutationInput = {
 
 export type newsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
@@ -528,7 +528,7 @@ export type newsScalarWhereInput = {
   OR?: Prisma.newsScalarWhereInput[]
   NOT?: Prisma.newsScalarWhereInput | Prisma.newsScalarWhereInput[]
   id?: Prisma.UuidFilter<"news"> | string
-  authorId?: Prisma.UuidFilter<"news"> | string
+  authorId?: Prisma.UuidNullableFilter<"news"> | string | null
   title?: Prisma.StringFilter<"news"> | string
   slug?: Prisma.StringFilter<"news"> | string
   body?: Prisma.StringFilter<"news"> | string
@@ -600,7 +600,7 @@ export type newsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  author?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.news$authorArgs<ExtArgs>
 }, ExtArgs["result"]["news"]>
 
 export type newsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -614,7 +614,7 @@ export type newsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  author?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.news$authorArgs<ExtArgs>
 }, ExtArgs["result"]["news"]>
 
 export type newsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -628,7 +628,7 @@ export type newsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  author?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.news$authorArgs<ExtArgs>
 }, ExtArgs["result"]["news"]>
 
 export type newsSelectScalar = {
@@ -646,23 +646,23 @@ export type newsSelectScalar = {
 
 export type newsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "authorId" | "title" | "slug" | "body" | "coverImageUrl" | "status" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["news"]>
 export type newsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.news$authorArgs<ExtArgs>
 }
 export type newsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.news$authorArgs<ExtArgs>
 }
 export type newsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.news$authorArgs<ExtArgs>
 }
 
 export type $newsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "news"
   objects: {
-    author: Prisma.$usersPayload<ExtArgs>
+    author: Prisma.$usersPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    authorId: string
+    authorId: string | null
     title: string
     slug: string
     body: string
@@ -1065,7 +1065,7 @@ readonly fields: newsFieldRefs;
  */
 export interface Prisma__newsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  author<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  author<T extends Prisma.news$authorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.news$authorArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1503,6 +1503,25 @@ export type newsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many news to delete.
    */
   limit?: number
+}
+
+/**
+ * news.author
+ */
+export type news$authorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

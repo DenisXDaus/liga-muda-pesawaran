@@ -4,13 +4,15 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { PlayerDocumentStatus, PlayerDocumentType, UserRole } from "@/generated/prisma/enums";
 import { canDeletePlayerDocuments, canReviewPlayerDocuments, canUploadPlayerDocuments, getPlayerDocumentForAccess } from "@/lib/dal/player-documents";
+import { canCoachManagePlayer } from "@/lib/coach-age-categories";
 import { prisma } from "@/lib/prisma";
 import {
   createPrivatePlayerDocumentUrl,
   putPrivatePlayerDocument,
   removePrivatePlayerDocument,
 } from "@/lib/player-document-storage";
-import { MAX_PLAYER_DOCUMENT_SIZE, PlayerUploadValidationError, validatePlayerDocumentFile } from "@/lib/player-upload-validation";
+import { PlayerUploadValidationError, validatePlayerDocumentFile } from "@/lib/player-upload-validation";
+import { getPlayerDocumentSizeError, MAX_PLAYER_DOCUMENT_SIZE } from "@/lib/player-upload-limits";
 import { z } from "zod";
 
 const MAX_REQUEST_SIZE = MAX_PLAYER_DOCUMENT_SIZE + 64 * 1024;
@@ -53,9 +55,11 @@ export async function POST(request: Request, { params }: RouteContext) {
     return error("File tidak dapat dibaca.", 400);
   }
   const file = formData.get("file");
-  if (!(file instanceof File) || file.size < 1 || file.size > MAX_PLAYER_DOCUMENT_SIZE) {
+  if (!(file instanceof File)) {
     return error("Pilih file PDF, JPG, atau PNG dengan ukuran maksimal 3 MB.", 400);
   }
+  const sizeError = getPlayerDocumentSizeError(file.size);
+  if (sizeError) return error(sizeError, 400);
   const documentType = type as PlayerDocumentType;
   let validatedFile: Awaited<ReturnType<typeof validatePlayerDocumentFile>>;
   try { validatedFile = await validatePlayerDocumentFile(file, documentType); }
@@ -71,8 +75,14 @@ export async function POST(request: Request, { params }: RouteContext) {
   });
   try {
     await putPrivatePlayerDocument({ key: storageKey, body, contentType: expectedMime });
-  } catch {
+  } catch (reason) {
     const cleaned = await removeObjectWithRetry(storageKey);
+    if (reason instanceof Error && reason.message === "DOCUMENT_ACCESS_REVOKED") {
+      return error(
+        cleaned ? "Dokumen tidak ditemukan." : "Akses ditutup, tetapi pembersihan file sementara tertunda. Silakan hubungi Admin.",
+        cleaned ? 404 : 503,
+      );
+    }
     return error(
       cleaned
         ? "Penyimpanan dokumen belum tersedia. Silakan coba lagi."
@@ -91,9 +101,12 @@ export async function POST(request: Request, { params }: RouteContext) {
             ? { isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: access.actor.id } } } } }
             : access.actor.role === UserRole.PLAYER ? { isActive: true, userId: access.actor.id } : {}),
         },
-        select: { id: true },
+        select: { id: true, clubId: true, birthDate: true },
       });
       if (!stillAuthorized) throw new Error("DOCUMENT_ACCESS_REVOKED");
+      if (access.actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, access.actor.id, stillAuthorized))) {
+        throw new Error("DOCUMENT_ACCESS_REVOKED");
+      }
       currentDocuments = await tx.player_documents.findMany({
         where: { playerId, type: documentType, deletedAt: null },
         select: { id: true, storageKey: true },
@@ -210,9 +223,9 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       if (access.actor.role === UserRole.COACH) {
         const stillAssigned = await tx.player_profiles.findFirst({
           where: { id: playerId, isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: access.actor.id } } } } },
-          select: { id: true },
+          select: { id: true, clubId: true, birthDate: true },
         });
-        if (!stillAssigned) return false;
+        if (!stillAssigned || !(await canCoachManagePlayer(tx, access.actor.id, stillAssigned))) return false;
       }
       const current = await tx.player_documents.findFirst({
         where: { playerId, type: documentType, deletedAt: null },

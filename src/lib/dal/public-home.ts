@@ -6,6 +6,7 @@ import {
   NewsStatus,
   RegistrationStatus,
 } from "@/generated/prisma/enums";
+import { isAssignableAgeCategory } from "@/lib/coach-age-category-rules";
 import { prisma } from "@/lib/prisma";
 
 const listedCompetitionStatuses = [
@@ -28,7 +29,7 @@ export async function getPublicHomeData() {
     activeCompetitionCount,
     clubCount,
     matchCount,
-    ageCategoryCount,
+    categoryRecords,
     competitions,
     clubs,
     upcomingMatches,
@@ -47,7 +48,11 @@ export async function getPublicHomeData() {
         ],
       },
     }),
-    prisma.age_categories.count(),
+    prisma.age_categories.findMany({
+      where: { isActive: true },
+      orderBy: [{ minAge: "asc" }, { code: "asc" }, { name: "asc" }],
+      select: { id: true, name: true, code: true, minAge: true, maxAge: true, isActive: true },
+    }),
     prisma.competitions.findMany({
       where: { status: { in: listedCompetitionStatuses } },
       orderBy: [{ updatedAt: "desc" }, { name: "asc" }],
@@ -160,6 +165,9 @@ export async function getPublicHomeData() {
     }),
   ]);
 
+  const ageCategories = categoryRecords
+    .filter(isAssignableAgeCategory)
+    .map(({ id, name, code, minAge, maxAge }) => ({ id, name, code: code.trim().toUpperCase(), minAge, maxAge }));
   const standings = activeCompetition
     ? buildApprovedStandings(activeCompetition)
     : [];
@@ -169,8 +177,9 @@ export async function getPublicHomeData() {
       activeCompetitions: activeCompetitionCount,
       clubs: clubCount,
       matches: matchCount,
-      ageCategories: ageCategoryCount,
+      ageCategories: ageCategories.length,
     },
+    ageCategories,
     competitions: competitions.map(({ clubs: entries, ...competition }) => ({
       ...competition,
       approvedClubCount: entries.length,

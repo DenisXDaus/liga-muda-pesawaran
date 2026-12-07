@@ -23,6 +23,8 @@ export default function AdminRouteChrome({
           ? "coaches"
           : pathname === "/admin/players" || pathname.startsWith("/admin/players/")
             ? "players"
+            : pathname === "/admin/age-categories" || pathname.startsWith("/admin/age-categories/")
+              ? "ageCategories"
         : "other";
 
   return (

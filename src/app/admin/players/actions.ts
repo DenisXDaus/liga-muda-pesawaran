@@ -8,9 +8,10 @@ import { Prisma } from "@/generated/prisma/client";
 import { PlayerDocumentStatus, PlayerDocumentType, UserRole } from "@/generated/prisma/enums";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { canCoachManagePlayer } from "@/lib/coach-age-categories";
 import { createPlayerSchema, playerAccountSchema, playerInvitationSchema, playerSchema, type PlayerFormState } from "@/lib/validations/player";
 import { assertPlayerPhotoStorageConfigured, createPlayerPhotoPublicId, removePlayerPhoto, uploadPlayerPhoto } from "@/lib/player-photo-storage";
-import { getOptionalUpload, MAX_PLAYER_DOCUMENT_SIZE, MAX_PLAYER_PHOTO_SIZE, MAX_PLAYER_UPLOAD_SIZE, PlayerUploadValidationError, validatePlayerDocumentFile, validatePlayerPhotoFile, type PlayerUploadField } from "@/lib/player-upload-validation";
+import { getOptionalUpload, MAX_PLAYER_PHOTO_SIZE, MAX_PLAYER_UPLOAD_SIZE, PlayerUploadValidationError, validatePlayerDocumentFile, validatePlayerPhotoFile, type PlayerUploadField } from "@/lib/player-upload-validation";
 import { assertPrivatePlayerDocumentStorageConfigured, putPrivatePlayerDocument, removePrivatePlayerDocument } from "@/lib/player-document-storage";
 import { z } from "zod";
 
@@ -77,8 +78,9 @@ async function assertCanManageClub(clubId: string, userId: string, role: UserRol
 async function assertCanManagePlayer(playerId: string, userId: string, role: UserRole) {
   const player = await prisma.player_profiles.findFirst({
     where: { id: playerId, ...(role === UserRole.COACH ? { isActive: true, club: { isActive: true, assignments: { some: { coach: { userId }, endedAt: null } } } } : {}) },
-    select: { id: true, clubId: true, userId: true, isActive: true, photoUrl: true, photoPublicId: true },
+    select: { id: true, clubId: true, birthDate: true, userId: true, isActive: true, photoUrl: true, photoPublicId: true },
   });
+  if (player && role === UserRole.COACH && !(await canCoachManagePlayer(prisma, userId, player))) return null;
   return player;
 }
 
@@ -100,6 +102,10 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
   if (!parsed.success) return { status: "error", message: "Periksa kembali data pemain.", fieldErrors: parsed.error.flatten().fieldErrors };
   if (parsed.data.password && Buffer.byteLength(parsed.data.password, "utf8") > 72) return { ...emptyState, status: "error", message: "Password awal terlalu panjang." };
   if (!(await assertCanManageClub(parsed.data.clubId, actor.id, actor.role))) return { ...emptyState, status: "error", message: "Klub tidak tersedia atau Anda tidak memiliki akses." };
+  const birthDate = new Date(`${parsed.data.birthDate}T00:00:00.000Z`);
+  if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(prisma, actor.id, { clubId: parsed.data.clubId, birthDate }))) {
+    return { ...emptyState, status: "error", message: "Tanggal lahir tidak sesuai dengan kategori usia yang ditugaskan kepada Anda di klub ini." };
+  }
 
   let photoFile: File | null;
   const selectedDocuments: { type: PlayerDocumentType; file: File }[] = [];
@@ -125,7 +131,6 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
       photoUpload = await validatePlayerPhotoFile(photoFile);
     }
     for (const { type, file } of selectedDocuments) {
-      if (file.size > MAX_PLAYER_DOCUMENT_SIZE) throw new PlayerUploadValidationError(`document_${type}`, "Ukuran setiap dokumen maksimal 3 MB.");
       documentUploads.push({ type, upload: await validatePlayerDocumentFile(file, type) });
     }
   } catch (error) {
@@ -160,7 +165,10 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
     await prisma.$transaction(async (tx) => {
       const club = await tx.clubs.findFirst({ where: { id: parsed.data.clubId, isActive: true, ...(actor.role === UserRole.COACH ? { assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } : {}) }, select: { id: true } });
       if (!club) throw new Error("CLUB_NOT_AVAILABLE");
-      const created = await tx.player_profiles.create({ data: { id: playerId, fullName: parsed.data.fullName, clubId: parsed.data.clubId, birthDate: new Date(`${parsed.data.birthDate}T00:00:00.000Z`), position: parsed.data.position, jerseyNumber: parsed.data.jerseyNumber, school: parsed.data.school, photoUrl: uploadedPhoto?.photoUrl ?? null, photoPublicId: uploadedPhoto?.photoPublicId ?? null, nis: parsed.data.nis, nisn: parsed.data.nisn, address: parsed.data.address, guardianName: parsed.data.guardianName, guardianPhone: parsed.data.guardianPhone }, select: { id: true, fullName: true, clubId: true, birthDate: true, position: true, jerseyNumber: true, school: true, nis: true, nisn: true } });
+      if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, actor.id, { clubId: parsed.data.clubId, birthDate }))) {
+        throw new Error("COACH_CATEGORY_SCOPE");
+      }
+      const created = await tx.player_profiles.create({ data: { id: playerId, fullName: parsed.data.fullName, clubId: parsed.data.clubId, birthDate, position: parsed.data.position, jerseyNumber: parsed.data.jerseyNumber, school: parsed.data.school, photoUrl: uploadedPhoto?.photoUrl ?? null, photoPublicId: uploadedPhoto?.photoPublicId ?? null, nis: parsed.data.nis, nisn: parsed.data.nisn, address: parsed.data.address, guardianName: parsed.data.guardianName, guardianPhone: parsed.data.guardianPhone }, select: { id: true, fullName: true, clubId: true, birthDate: true, position: true, jerseyNumber: true, school: true, nis: true, nisn: true } });
       await tx.audit_logs.create({ data: { actorId: actor.id, action: "CREATE", entityType: "player", entityId: created.id, beforeData: Prisma.DbNull, afterData: { ...created, photoAttached: Boolean(uploadedPhoto) } } });
       if (parsed.data.email && passwordHash) {
         const user = await tx.users.create({ data: { fullName: created.fullName, email: parsed.data.email, passwordHash, role: UserRole.PLAYER, isActive: true }, select: { id: true } });
@@ -186,6 +194,7 @@ export async function createPlayerAction(_state: PlayerFormState, formData: Form
     const cleaned = await cleanupPlayerUploads(uploadKeys, newPhotoPublicId);
     if (!cleaned) return { ...emptyState, status: "error", message: "Penyimpanan gagal dan pembersihan file sementara belum terkonfirmasi. Hubungi Admin sebelum mengulang upload." };
     if (error instanceof Error && error.message === "CLUB_NOT_AVAILABLE") return { ...emptyState, status: "error", message: "Klub tidak tersedia atau Anda tidak memiliki akses." };
+    if (error instanceof Error && error.message === "COACH_CATEGORY_SCOPE") return { ...emptyState, status: "error", message: "Tanggal lahir tidak sesuai dengan kategori usia yang ditugaskan kepada Anda di klub ini." };
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2003") return { ...emptyState, status: "error", message: "Klub tidak ditemukan." };
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       return { ...emptyState, status: "error", message: "Email tersebut sudah digunakan.", fieldErrors: { email: ["Gunakan email yang berbeda."] } };
@@ -206,6 +215,10 @@ export async function updatePlayerAction(id: string, _state: PlayerFormState, fo
   const current = await assertCanManagePlayer(id, actor.id, actor.role);
   if (!current) return { ...emptyState, status: "error", message: "Pemain tidak ditemukan atau Anda tidak memiliki akses." };
   if (!(await assertCanManageClub(parsed.data.clubId, actor.id, actor.role, actor.role === UserRole.ADMIN && parsed.data.clubId === current.clubId))) return { ...emptyState, status: "error", message: "Klub tidak tersedia atau Anda tidak memiliki akses." };
+  const nextBirthDate = new Date(`${parsed.data.birthDate}T00:00:00.000Z`);
+  if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(prisma, actor.id, { clubId: parsed.data.clubId, birthDate: nextBirthDate }))) {
+    return { ...emptyState, status: "error", message: "Tanggal lahir atau klub tujuan tidak sesuai dengan kategori usia yang ditugaskan kepada Anda." };
+  }
 
   let photoFile: File | null;
   try { photoFile = getOptionalUpload(formData, "photo"); }
@@ -236,11 +249,15 @@ export async function updatePlayerAction(id: string, _state: PlayerFormState, fo
     await prisma.$transaction(async (tx) => {
       const before = await tx.player_profiles.findFirst({ where: { id, ...(actor.role === UserRole.COACH ? { isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } } : {}) }, select: { id: true, userId: true, fullName: true, clubId: true, birthDate: true, position: true, jerseyNumber: true, school: true, photoUrl: true, photoPublicId: true, nis: true, nisn: true, isActive: true, address: true, guardianName: true, guardianPhone: true } });
       if (!before) throw new Error("PLAYER_NOT_FOUND");
+      if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, actor.id, before))) throw new Error("COACH_SCOPE_REVOKED");
       oldPhotoPublicId = before.photoPublicId;
       const targetClub = await tx.clubs.findFirst({ where: { id: parsed.data.clubId, ...(actor.role === UserRole.COACH || parsed.data.clubId !== before.clubId ? { isActive: true } : {}), ...(actor.role === UserRole.COACH ? { assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } : {}) }, select: { id: true } });
       if (!targetClub) throw new Error("CLUB_NOT_AVAILABLE");
+      if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, actor.id, { clubId: parsed.data.clubId, birthDate: nextBirthDate }))) {
+        throw new Error("COACH_CATEGORY_SCOPE");
+      }
       if (before.clubId !== parsed.data.clubId && await tx.competition_players.count({ where: { playerProfileId: id } })) throw new Error("PLAYER_HAS_REGISTRATIONS");
-      const after = await tx.player_profiles.update({ where: { id }, data: { ...parsed.data, birthDate: new Date(`${parsed.data.birthDate}T00:00:00.000Z`), ...(uploadedPhoto ? { photoUrl: uploadedPhoto.photoUrl, photoPublicId: uploadedPhoto.photoPublicId } : {}) }, select: { id: true, fullName: true, clubId: true, birthDate: true, position: true, jerseyNumber: true, school: true, photoUrl: true, nis: true, nisn: true } });
+      const after = await tx.player_profiles.update({ where: { id }, data: { ...parsed.data, birthDate: nextBirthDate, ...(uploadedPhoto ? { photoUrl: uploadedPhoto.photoUrl, photoPublicId: uploadedPhoto.photoPublicId } : {}) }, select: { id: true, fullName: true, clubId: true, birthDate: true, position: true, jerseyNumber: true, school: true, photoUrl: true, nis: true, nisn: true } });
       if (before.userId) await tx.users.update({ where: { id: before.userId }, data: { fullName: parsed.data.fullName } });
       const sensitiveFieldsChanged = [
         before.address !== parsed.data.address ? "address" : null,
@@ -289,6 +306,8 @@ export async function updatePlayerAction(id: string, _state: PlayerFormState, fo
     if (!cleaned) return { ...emptyState, status: "error", message: "Perubahan belum tersimpan dan pembersihan foto baru belum terkonfirmasi. Hubungi Admin sebelum mencoba lagi." };
     if (error instanceof Error && error.message === "CLUB_NOT_AVAILABLE") return { ...emptyState, status: "error", message: "Klub tidak tersedia atau Anda tidak memiliki akses." };
     if (error instanceof Error && error.message === "PLAYER_NOT_FOUND") return { ...emptyState, status: "error", message: "Pemain tidak ditemukan." };
+    if (error instanceof Error && error.message === "COACH_SCOPE_REVOKED") return { ...emptyState, status: "error", message: "Pemain tidak lagi berada dalam penugasan kategori usia Anda." };
+    if (error instanceof Error && error.message === "COACH_CATEGORY_SCOPE") return { ...emptyState, status: "error", message: "Tanggal lahir atau klub tujuan tidak sesuai dengan kategori usia yang ditugaskan kepada Anda." };
     if (error instanceof Error && error.message === "PLAYER_HAS_REGISTRATIONS") return { ...emptyState, status: "error", message: "Klub tidak dapat diganti karena pemain sudah memiliki riwayat pendaftaran kompetisi." };
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2003") return { ...emptyState, status: "error", message: "Klub tidak ditemukan." };
     return { ...emptyState, status: "error", message: "Perubahan biodata belum berhasil disimpan." };
@@ -326,9 +345,10 @@ export async function removePlayerPhotoAction(id: string) {
             }
           : {}),
       },
-      select: { id: true, photoUrl: true, photoPublicId: true },
+      select: { id: true, clubId: true, birthDate: true, photoUrl: true, photoPublicId: true },
     });
     if (!player) throw new Error("Player not found or inaccessible.");
+    if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, actor.id, player))) throw new Error("Player not found or inaccessible.");
     if (!player.photoUrl && !player.photoPublicId) return false;
 
     photoPublicId = player.photoPublicId;
@@ -386,77 +406,103 @@ export async function setPlayerAccountActiveAction(id: string, active: boolean) 
   revalidatePath(actor.role === UserRole.ADMIN ? `/admin/players/${id}` : `/coach/players/${id}`);
 }
 
-export async function setPlayerProfileActiveAction(id: string, active: boolean) {
-  const admin = await requireRole(UserRole.ADMIN);
-  if (!idSchema.safeParse(id).success || typeof active !== "boolean") return;
-  await prisma.$transaction(async (tx) => {
-    const before = await tx.player_profiles.findUnique({ where: { id }, select: { id: true, isActive: true, userId: true, user: { select: { isActive: true } } } });
-    if (!before) return;
-    if (!active) {
-      await tx.player_invitations.updateMany({
-        where: { playerId: id, acceptedAt: null, revokedAt: null },
-        data: { revokedAt: new Date() },
-      });
-    }
-    if (before.isActive === active) return;
-    await tx.player_profiles.update({ where: { id }, data: { isActive: active } });
-    if (!active && before.userId && before.user?.isActive) {
-      await tx.users.update({ where: { id: before.userId }, data: { isActive: false } });
-    }
-    await tx.audit_logs.create({ data: { actorId: admin.id, action: active ? "RESTORE" : "ARCHIVE", entityType: "player", entityId: id, beforeData: { profileActive: before.isActive, accountActive: before.user?.isActive ?? null }, afterData: { profileActive: active, accountActive: active ? (before.user?.isActive ?? null) : false } } });
-  });
-  revalidatePath("/admin/players");
-  revalidatePath(`/admin/players/${id}`);
-}
-
 export async function deletePlayerAction(id: string) {
   const actor = await requireRole(UserRole.ADMIN, UserRole.COACH);
-  if (!idSchema.safeParse(id).success) return;
+  if (!idSchema.safeParse(id).success) {
+    return { message: "ID pemain tidak valid.", status: "error" as const };
+  }
   const profile = await assertCanManagePlayer(id, actor.id, actor.role);
-  if (!profile) return;
-  let deletedPhotoPublicId: string | null = null;
-  let deletedLegacyPhoto = false;
-  const deletedPermanently = await prisma.$transaction(async (tx) => {
-    const current = await tx.player_profiles.findFirst({ where: { id, ...(actor.role === UserRole.COACH ? { isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } } : {}) }, select: { id: true, fullName: true, clubId: true, userId: true, isActive: true, photoUrl: true, photoPublicId: true, user: { select: { isActive: true } } } });
-    if (!current) return false;
-    const [registrations, documents, invitations, userDocuments, createdInvitations, coachProfile, reviewedDocuments, checkedDocuments, news, media, approvals, adjustments] = await Promise.all([
-      tx.competition_players.count({ where: { playerProfileId: id } }),
-      tx.player_documents.count({ where: { playerId: id } }),
-      tx.player_invitations.count({ where: { playerId: id } }),
-      current.userId ? tx.player_documents.count({ where: { uploadedBy: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.player_invitations.count({ where: { createdBy: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.coach_profiles.count({ where: { userId: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.player_documents.count({ where: { reviewedBy: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.player_documents.count({ where: { coachCheckedBy: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.news.count({ where: { authorId: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.match_media.count({ where: { uploadedBy: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.matches.count({ where: { approvedBy: current.userId } }) : Promise.resolve(0),
-      current.userId ? tx.standing_adjustments.count({ where: { createdBy: current.userId } }) : Promise.resolve(0),
-    ]);
-    const hasHistory = registrations + documents + invitations + userDocuments + createdInvitations + coachProfile + reviewedDocuments + checkedDocuments + news + media + approvals + adjustments > 0;
-    if (!hasHistory) {
-      deletedPhotoPublicId = current.photoPublicId;
-      deletedLegacyPhoto = Boolean(current.photoUrl && !current.photoPublicId);
+  if (!profile) {
+    return { message: "Pemain tidak ditemukan atau Anda tidak memiliki kewenangan untuk menghapusnya.", status: "error" as const };
+  }
+  let deleted: { documentKeys: string[]; photoPublicId: string | null; legacyPhoto: boolean };
+  try {
+    deleted = await prisma.$transaction(async (tx) => {
+      const current = await tx.player_profiles.findFirst({
+        where: { id, ...(actor.role === UserRole.COACH ? { isActive: true, club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } } : {}) },
+        select: { id: true, fullName: true, clubId: true, birthDate: true, userId: true, isActive: true, photoUrl: true, photoPublicId: true, user: { select: { isActive: true } } },
+      });
+      if (!current) throw new Error("PLAYER_NOT_AVAILABLE");
+      if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, actor.id, current))) throw new Error("PLAYER_SCOPE_DENIED");
+      const registrations = await tx.competition_players.findMany({
+        where: { playerProfileId: id },
+        select: { id: true, _count: { select: { matchPlayers: true } } },
+      });
+      if (registrations.some((registration) => registration._count.matchPlayers > 0)) throw new Error("PLAYER_HAS_MATCH_HISTORY");
+
+      const documents = await tx.player_documents.findMany({
+        where: { playerId: id },
+        select: { id: true, storageKey: true },
+      });
+
+      if (current.userId) {
+        const [otherUploads, otherInvitations, otherReviews, otherCoachChecks, coachProfile, news, media, approvals, adjustments] = await Promise.all([
+          tx.player_documents.count({ where: { uploadedBy: current.userId, playerId: { not: id } } }),
+          tx.player_invitations.count({ where: { createdBy: current.userId, playerId: { not: id } } }),
+          tx.player_documents.count({ where: { reviewedBy: current.userId, playerId: { not: id } } }),
+          tx.player_documents.count({ where: { coachCheckedBy: current.userId, playerId: { not: id } } }),
+          tx.coach_profiles.count({ where: { userId: current.userId } }),
+          tx.news.count({ where: { authorId: current.userId } }),
+          tx.match_media.count({ where: { uploadedBy: current.userId } }),
+          tx.matches.count({ where: { approvedBy: current.userId } }),
+          tx.standing_adjustments.count({ where: { createdBy: current.userId } }),
+        ]);
+        if (otherUploads + otherInvitations + otherReviews + otherCoachChecks + coachProfile + news + media + approvals + adjustments > 0) {
+          throw new Error("PLAYER_ACCOUNT_HAS_OTHER_DATA");
+        }
+      }
+
+      await tx.player_documents.deleteMany({ where: { playerId: id } });
+      await tx.player_invitations.deleteMany({ where: { playerId: id } });
+      await tx.competition_players.deleteMany({ where: { playerProfileId: id } });
       await tx.player_profiles.delete({ where: { id } });
       if (current.userId) await tx.users.delete({ where: { id: current.userId } });
-      await tx.audit_logs.create({ data: { actorId: actor.id, action: "DELETE", entityType: "player", entityId: id, beforeData: { fullName: current.fullName, clubId: current.clubId }, afterData: { deleted: true } } });
-      return true;
+      await tx.audit_logs.create({
+        data: {
+          actorId: actor.id,
+          action: "DELETE",
+          entityType: "player",
+          entityId: id,
+          beforeData: { fullName: current.fullName, clubId: current.clubId, photoAttached: Boolean(current.photoUrl), documentCount: documents.length },
+          afterData: { deleted: true },
+        },
+      });
+      return {
+        documentKeys: documents.map((document) => document.storageKey),
+        photoPublicId: current.photoPublicId,
+        legacyPhoto: Boolean(current.photoUrl && !current.photoPublicId),
+      };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  } catch (error) {
+    if (error instanceof Error && error.message === "PLAYER_NOT_AVAILABLE") {
+      return { message: "Pemain sudah tidak tersedia. Muat ulang halaman untuk melihat data terbaru.", status: "error" as const };
     }
-    await tx.player_profiles.update({ where: { id }, data: { isActive: false } });
-    if (current.userId && current.user?.isActive) await tx.users.update({ where: { id: current.userId }, data: { isActive: false } });
-    await tx.player_invitations.updateMany({ where: { playerId: id, acceptedAt: null, revokedAt: null }, data: { revokedAt: new Date() } });
-    await tx.audit_logs.create({ data: { actorId: actor.id, action: "ARCHIVE", entityType: "player", entityId: id, beforeData: { profileActive: current.isActive, accountActive: current.user?.isActive ?? null }, afterData: { profileActive: false, accountActive: false, retainedHistory: true } } });
-    return false;
-  }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
-  const basePath = actor.role === UserRole.ADMIN ? "/admin/players" : "/coach/players";
-  revalidatePath(basePath);
-  revalidatePath(`${basePath}/${id}`);
-  if (deletedPermanently && deletedPhotoPublicId && !(await cleanupPlayerUploads([], deletedPhotoPublicId))) {
-    return { message: "Pemain dihapus, tetapi foto Cloudinary belum terhapus. Hubungi Admin untuk pembersihan ulang.", status: "warning" as const };
+    if (error instanceof Error && error.message === "PLAYER_SCOPE_DENIED") {
+      return { message: "Pemain berada di luar klub atau kategori usia yang menjadi kewenangan Coach.", status: "error" as const };
+    }
+    if (error instanceof Error && error.message === "PLAYER_HAS_MATCH_HISTORY") {
+      return { message: "Pemain masih tercatat dalam susunan pemain atau kejadian pertandingan. Tidak ada data yang dihapus agar statistik resmi tetap utuh.", status: "error" as const };
+    }
+    if (error instanceof Error && error.message === "PLAYER_ACCOUNT_HAS_OTHER_DATA") {
+      return { message: "Akun pemain masih digunakan oleh data lain. Tidak ada data yang dihapus; minta Admin memeriksa relasi akun terlebih dahulu.", status: "error" as const };
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return { message: "Data pemain berubah bersamaan. Muat ulang halaman lalu coba lagi.", status: "error" as const };
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2003") {
+      return { message: "Pemain masih memiliki relasi yang mencegah penghapusan. Tidak ada data yang dihapus.", status: "error" as const };
+    }
+    console.error("Player deletion failed.", error);
+    return { message: "Pemain belum berhasil dihapus. Tidak ada data yang dihapus; coba lagi atau hubungi Admin.", status: "error" as const };
   }
-  if (deletedPermanently && deletedLegacyPhoto) {
-    return { message: "Pemain dihapus. Foto lama tidak memiliki ID Cloudinary sehingga tidak dapat dihapus otomatis.", status: "warning" as const };
+  // Revalidating here would also re-render the active detail route after its record was deleted.
+  if (!(await cleanupPlayerUploads(deleted.documentKeys, deleted.photoPublicId))) {
+    return { message: "Profil dan data terkait berhasil dihapus, tetapi sebagian berkas privat/foto belum terhapus dari penyimpanan. Hubungi Admin untuk pembersihan ulang.", status: "warning" as const, removed: true };
   }
+  if (deleted.legacyPhoto) {
+    return { message: "Pemain berhasil dihapus. Foto lama tidak memiliki ID Cloudinary sehingga tidak dapat dihapus otomatis.", status: "warning" as const, removed: true };
+  }
+  return { message: "Pemain dan data pribadi terkait berhasil dihapus permanen.", removed: true };
 }
 
 export async function createPlayerAccountAction(id: string, _state: PlayerFormState, formData: FormData): Promise<PlayerFormState> {
@@ -471,8 +517,9 @@ export async function createPlayerAccountAction(id: string, _state: PlayerFormSt
   const passwordHash = await hash(parsed.data.password, 12);
   try {
     await prisma.$transaction(async (tx) => {
-      const current = await tx.player_profiles.findFirst({ where: { id, isActive: true, userId: null, ...(actor.role === UserRole.COACH ? { club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } } : {}) }, select: { id: true, fullName: true } });
+      const current = await tx.player_profiles.findFirst({ where: { id, isActive: true, userId: null, ...(actor.role === UserRole.COACH ? { club: { isActive: true, assignments: { some: { endedAt: null, coach: { userId: actor.id } } } } } : {}) }, select: { id: true, fullName: true, clubId: true, birthDate: true } });
       if (!current) throw new Error("PLAYER_NOT_AVAILABLE");
+      if (actor.role === UserRole.COACH && !(await canCoachManagePlayer(tx, actor.id, current))) throw new Error("PLAYER_NOT_AVAILABLE");
       const user = await tx.users.create({ data: { fullName: current.fullName, email: parsed.data.email, passwordHash, role: UserRole.PLAYER, isActive: true }, select: { id: true } });
       const linked = await tx.player_profiles.updateMany({ where: { id, userId: null, isActive: true }, data: { userId: user.id } });
       if (linked.count !== 1) throw new Error("PLAYER_NOT_AVAILABLE");

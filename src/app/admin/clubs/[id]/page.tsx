@@ -8,20 +8,21 @@ import { getClubById } from "@/lib/dal/clubs";
 
 type ClubDetailPageProps = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ updated?: string; logoCleanup?: string }>;
 };
 
-export default function ClubDetailPage({ params }: ClubDetailPageProps) {
+export default function ClubDetailPage({ params, searchParams }: ClubDetailPageProps) {
   return (
     <Suspense fallback={<ClubDetailLoading />}>
-      <ClubDetailContent params={params} />
+      <ClubDetailContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function ClubDetailContent({ params }: ClubDetailPageProps) {
+async function ClubDetailContent({ params, searchParams }: ClubDetailPageProps) {
   await connection();
 
-  const { id } = await params;
+  const [{ id }, query] = await Promise.all([params, searchParams]);
   const club = await getClubById(id);
 
   if (!club) {
@@ -34,11 +35,20 @@ async function ClubDetailContent({ params }: ClubDetailPageProps) {
       .map((assignment) => assignment.coachId),
   ).size;
   const setStatus = setClubActiveAction.bind(null, club.id, !club.isActive);
-  const canDelete = club.assignments.length === 0 && club.players.length === 0 && club.entries.length === 0;
   const deleteClub = deleteClubAction.bind(null, club.id);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
+      {query.updated === "1" && (
+        <p
+          className={`rounded-xl border p-3 text-sm ${query.logoCleanup === "pending" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-emerald-200 bg-emerald-50 text-emerald-900"}`}
+          role={query.logoCleanup === "pending" ? "alert" : "status"}
+        >
+          {query.logoCleanup === "pending"
+            ? "Perubahan klub berhasil disimpan, tetapi logo lama belum berhasil dibersihkan dari penyimpanan. Hubungi Admin untuk pembersihan ulang."
+            : "Perubahan klub berhasil disimpan."}
+        </p>
+      )}
       <nav
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-sm"
@@ -94,7 +104,7 @@ async function ClubDetailContent({ params }: ClubDetailPageProps) {
           >
             {club.isActive ? "Nonaktifkan klub" : "Aktifkan klub"}
           </ConfirmActionButton>
-          {canDelete ? <ConfirmActionButton action={deleteClub} className="rounded-lg border border-rose-200 bg-white px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-50" confirmation="Hapus permanen klub ini? Penghapusan hanya tersedia karena belum ada penugasan, pemain, atau riwayat kompetisi." successMessage="Klub berhasil dihapus.">Hapus klub</ConfirmActionButton> : <p className="self-center text-xs text-slate-500">Klub memiliki riwayat relasi, sehingga hanya dapat diarsipkan.</p>}
+          <ConfirmActionButton action={deleteClub} className="rounded-lg border border-rose-200 bg-white px-3 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-50" confirmation="Hapus permanen klub? Jika masih memiliki pemain, penugasan Coach, atau riwayat kompetisi, penghapusan akan ditolak dan data tetap utuh." successMessage="Klub berhasil dihapus." removedHref="/admin/clubs" removedLabel="Kembali ke daftar klub">Hapus klub</ConfirmActionButton>
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { updateClubAction } from "../actions";
 import type { UpdateClubFormState } from "@/lib/validations/club";
 import ClubLogoInput from "./club-logo-input";
+import { ValidationPopup } from "@/components/ui/validation-popup";
 
 type EditClubFormProps = {
   club: {
@@ -44,7 +45,8 @@ export default function EditClubForm({ club }: EditClubFormProps) {
   );
 
   return (
-    <form action={formAction} className="max-w-3xl space-y-6">
+    <>
+    <form action={formAction} className="max-w-3xl space-y-6" noValidate>
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="space-y-5">
           <div>
@@ -149,5 +151,7 @@ export default function EditClubForm({ club }: EditClubFormProps) {
         </div>
       </div>
     </form>
+    <ValidationPopup fieldErrors={state.fieldErrors} message={state.status === "error" ? state.message : null} trigger={state} />
+    </>
   );
 }

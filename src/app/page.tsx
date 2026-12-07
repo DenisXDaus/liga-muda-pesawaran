@@ -48,6 +48,7 @@ function PublicFooter() {
         </div>
         <nav aria-label="Navigasi footer" className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-slate-300">
           <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#kompetisi">Kompetisi</a>
+          <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#kategori">Kategori usia</a>
           <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#klub">Klub</a>
           <a className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="#berita">Berita</a>
           <Link className="rounded hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" href="/login">Login</Link>

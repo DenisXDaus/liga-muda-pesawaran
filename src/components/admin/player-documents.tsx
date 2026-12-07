@@ -2,6 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { ValidationPopup } from "@/components/ui/validation-popup";
 
 const documentTypes = [
   { value: "DIPLOMA", label: "Ijazah" },
@@ -32,6 +35,7 @@ export default function PlayerDocuments({ playerId, documents, mode, presentatio
   const [type, setType] = useState<DocumentType>("DIPLOMA");
   const [pending, setPending] = useState(false);
   const [rejectionType, setRejectionType] = useState<DocumentType | null>(null);
+  const [documentToDelete, setDocumentToDelete] = useState<DocumentType | null>(null);
   const [reviewNote, setReviewNote] = useState("");
   const [message, setMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null);
   const byType = new Map<PlayerDocument["type"], PlayerDocument>();
@@ -59,7 +63,6 @@ export default function PlayerDocuments({ playerId, documents, mode, presentatio
   }
 
   async function remove(documentType: DocumentType) {
-    if (!window.confirm("Hapus dokumen ini dari penyimpanan privat?")) return;
     await request(documentType, "DELETE", undefined, "Dokumen berhasil dihapus.");
   }
 
@@ -98,7 +101,7 @@ export default function PlayerDocuments({ playerId, documents, mode, presentatio
     <section aria-labelledby="player-documents-heading" className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 ${presentation === "portal" ? "lg:p-7" : ""}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div><h2 className="text-lg font-semibold text-slate-900" id="player-documents-heading">{presentation === "portal" ? "Lima dokumen pendaftaran" : "Dokumen pemain"}</h2><p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500">Dokumen bersifat privat. Hanya pemilik profil, Admin, dan Coach yang ditugaskan pada klub ini yang dapat membukanya.</p></div>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">PDF, JPG, PNG · maks. 3 MB</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">PDF, JPG, PNG · maks. 3 MiB</span>
       </div>
 
       <ul className={`mt-5 ${presentation === "portal" ? "grid gap-3 sm:grid-cols-2 xl:grid-cols-3" : "divide-y divide-slate-100"}`}>
@@ -120,7 +123,7 @@ export default function PlayerDocuments({ playerId, documents, mode, presentatio
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               {document && <a className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-50" href={`/api/player-documents/${playerId}/${item.value}`} rel="noreferrer" target="_blank">Lihat privat</a>}
-              {mode === "admin" && document && <><button className="rounded-lg bg-emerald-800 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50" disabled={pending} onClick={() => void decide(item.value, "APPROVE")} type="button">Setujui</button><button className="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 disabled:opacity-50" disabled={pending} onClick={() => { setRejectionType(rejectionType === item.value ? null : item.value); setReviewNote(""); }} type="button">Tolak</button><button className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 disabled:opacity-50" disabled={pending} onClick={() => void remove(item.value)} type="button">Hapus</button></>}
+              {mode === "admin" && document && <><button className="rounded-lg bg-emerald-800 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50" disabled={pending} onClick={() => void decide(item.value, "APPROVE")} type="button">Setujui</button><button className="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 disabled:opacity-50" disabled={pending} onClick={() => { setRejectionType(rejectionType === item.value ? null : item.value); setReviewNote(""); }} type="button">Tolak</button><button className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 disabled:opacity-50" disabled={pending} onClick={() => setDocumentToDelete(item.value)} type="button">Hapus</button></>}
               {mode === "coach" && document && !document.coachCheckedAt && <button className="rounded-lg border border-emerald-200 px-3 py-2 text-xs font-semibold text-emerald-800 disabled:opacity-50" disabled={pending} onClick={() => void coachCheck(item.value)} type="button">Tandai diperiksa</button>}
             </div>
             {mode === "admin" && rejectionType === item.value && <div className="w-full basis-full"><label className="text-xs font-semibold text-slate-700" htmlFor={`review-note-${item.value}`}>Alasan penolakan (wajib)</label><textarea className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" id={`review-note-${item.value}`} maxLength={500} onChange={(event) => setReviewNote(event.target.value)} rows={3} value={reviewNote} /><button className="mt-2 rounded-lg bg-rose-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50" disabled={pending} onClick={() => void decide(item.value, "REJECT")} type="button">Kirim penolakan</button></div>}
@@ -135,6 +138,30 @@ export default function PlayerDocuments({ playerId, documents, mode, presentatio
       </form>}
       {message && <p className={`mt-4 rounded-xl border px-4 py-3 text-sm ${message.kind === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-rose-200 bg-rose-50 text-rose-800"}`} role={message.kind === "error" ? "alert" : "status"}>{message.text}</p>}
       {mode === "coach" && <p className="mt-4 text-xs text-slate-500">Coach dapat mencatat pemeriksaan awal. Persetujuan atau penolakan akhir hanya dilakukan Admin.</p>}
+      <ValidationPopup message={message?.kind === "error" ? message.text : null} trigger={message} />
+      <Dialog
+        description="Dokumen akan dihapus dari penyimpanan privat. Tindakan ini tidak dapat dibatalkan."
+        onOpenChange={(open) => { if (!open) setDocumentToDelete(null); }}
+        open={documentToDelete !== null}
+        title="Hapus dokumen?"
+      >
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button disabled={pending} onClick={() => setDocumentToDelete(null)} variant="outline">Batal</Button>
+          <Button
+            disabled={pending || documentToDelete === null}
+            loading={pending}
+            onClick={() => {
+              const selectedType = documentToDelete;
+              if (!selectedType) return;
+              setDocumentToDelete(null);
+              void remove(selectedType);
+            }}
+            variant="destructive"
+          >
+            Hapus dokumen
+          </Button>
+        </div>
+      </Dialog>
     </section>
   );
 }

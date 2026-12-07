@@ -4,6 +4,7 @@ import { z } from "zod";
 import { PlayerDocumentType, UserRole } from "@/generated/prisma/enums";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { canCoachManagePlayer } from "@/lib/coach-age-categories";
 
 const idSchema = z.string().uuid();
 const typeSchema = z.nativeEnum(PlayerDocumentType);
@@ -20,8 +21,9 @@ async function findAccessiblePlayer(playerId: string, roles: UserRole[]) {
         : {}),
       ...(actor.role === UserRole.PLAYER ? { userId: actor.id, isActive: true } : {}),
     },
-    select: { id: true, isActive: true },
+    select: { id: true, isActive: true, clubId: true, birthDate: true },
   });
+  if (player && actor.role === UserRole.COACH && !(await canCoachManagePlayer(prisma, actor.id, player))) return null;
   return player ? { actor, player } : null;
 }
 

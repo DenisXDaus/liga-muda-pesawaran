@@ -6,6 +6,8 @@ import { createPlayerAction, removePlayerPhotoAction, updatePlayerAction } from 
 import PlayerDocuments from "@/components/admin/player-documents";
 import ConfirmActionButton from "@/components/admin/confirm-action-button";
 import type { PlayerFormState } from "@/lib/validations/player";
+import PasswordInput from "@/components/ui/password-input";
+import { ValidationPopup } from "@/components/ui/validation-popup";
 
 type ClubOption = { id: string; name: string };
 type PlayerValues = { id: string; fullName: string; clubId: string; birthDate: Date; photoUrl: string | null; position: string | null; jerseyNumber: number | null; nis: string | null; nisn: string | null; school: string | null; address: string | null; guardianName: string | null; guardianPhone: string | null };
@@ -24,12 +26,14 @@ export default function PlayerForm({ clubs, player, documents = [], documentMode
   const action = player ? updatePlayerAction.bind(null, player.id) : createPlayerAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   const [photoRemoved, setPhotoRemoved] = useState(false);
+  const [documentFileSizes, setDocumentFileSizes] = useState<Record<string, number | null>>({});
   const photoInputRef = useRef<HTMLInputElement>(null);
   const err = state.fieldErrors;
   const dateValue = player ? new Date(player.birthDate).toISOString().slice(0, 10) : "";
+
   return (
     <>
-    <form action={formAction} className="max-w-4xl space-y-6">
+    <form action={formAction} className="max-w-4xl space-y-6" noValidate onSubmit={() => setDocumentFileSizes({})}>
       {!player && submissionId && <input name="submissionId" type="hidden" value={submissionId} />}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -37,7 +41,7 @@ export default function PlayerForm({ clubs, player, documents = [], documentMode
           <Field name="clubId" label="Klub" errors={err.clubId} required><select className={inputClass} defaultValue={player?.clubId ?? ""} id="clubId" name="clubId" required><option disabled value="">Pilih klub</option>{clubs.map((club) => <option key={club.id} value={club.id}>{club.name}</option>)}</select></Field>
           <Field name="birthDate" label="Tanggal lahir" errors={err.birthDate} required><input className={inputClass} defaultValue={dateValue} id="birthDate" name="birthDate" required type="date" /></Field>
           {!player && <Field name="email" label="Email akun Player (opsional)" errors={err.email}><input autoComplete="email" className={inputClass} id="email" maxLength={254} name="email" type="email" /></Field>}
-          {!player && <Field name="password" label="Password awal (opsional)" errors={err.password}><input autoComplete="new-password" className={inputClass} id="password" minLength={12} maxLength={72} name="password" type="password" /><p className="mt-1 text-xs text-slate-500">Isi bersama email jika akun akan dibuat sekarang. Password minimal 12 karakter. Jika pemain belum memiliki email, akun bisa dibuat nanti dari halaman detail.</p></Field>}
+          {!player && <Field name="password" label="Password awal (opsional)" errors={err.password}><PasswordInput autoComplete="new-password" className={inputClass} id="password" minLength={12} maxLength={72} name="password" /><p className="mt-1 text-xs text-slate-500">Isi bersama email jika akun akan dibuat sekarang. Password minimal 12 karakter. Jika pemain belum memiliki email, akun bisa dibuat nanti dari halaman detail.</p></Field>}
           <div className="sm:col-span-2">
             <Field name="photo" label={player ? "Ganti foto profil (opsional)" : "Foto profil (opsional)"} errors={err.photo}>
               <input accept="image/jpeg,image/png,image/webp" className={inputClass} id="photo" name="photo" ref={photoInputRef} type="file" />
@@ -73,11 +77,29 @@ export default function PlayerForm({ clubs, player, documents = [], documentMode
       </section>
       {!player && <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <h2 className="font-semibold text-slate-900">Dokumen pemain</h2>
-        <p className="mt-1 text-sm leading-6 text-slate-500">Dokumen boleh dilengkapi sekarang atau ditambahkan nanti dari halaman detail. Setiap file maksimal 3 MB; PDF, JPG, atau PNG.</p>
+        <p className="mt-1 text-sm leading-6 text-slate-500">Dokumen boleh dilengkapi sekarang atau ditambahkan nanti dari halaman detail. Setiap file maksimal 3 MiB (3.145.728 byte); PDF, JPG, atau PNG.</p>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           {documentOptions.map(({ type, label }) => {
             const name = `document_${type}` as const;
-            return <Field key={type} name={name} label={label} errors={err[name]}><input accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className={inputClass} id={name} name={name} type="file" /></Field>;
+            const selectedSize = documentFileSizes[type];
+            return <Field key={type} name={name} label={label} errors={err[name]}>
+              <input
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                className={inputClass}
+                id={name}
+                name={name}
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  setDocumentFileSizes((current) => ({ ...current, [type]: file?.size ?? null }));
+                }}
+                type="file"
+              />
+              {selectedSize !== undefined && selectedSize !== null && (
+                <p className="mt-1 text-xs text-slate-500" aria-live="polite">
+                  Ukuran file terpilih: {formatFileSize(selectedSize)}
+                </p>
+              )}
+            </Field>;
           })}
         </div>
       </section>}
@@ -96,6 +118,7 @@ export default function PlayerForm({ clubs, player, documents = [], documentMode
         </div>
       </section>
     </form>
+    <ValidationPopup fieldErrors={state.fieldErrors} message={state.status === "error" ? state.message : null} trigger={state} />
     {player && documentMode !== "hidden" && <PlayerDocuments mode={documentMode} documents={documents} playerId={player.id} />}
     </>
   );
@@ -104,5 +127,10 @@ export default function PlayerForm({ clubs, player, documents = [], documentMode
 function Field({ name, label, errors, required, children }: { name: string; label: string; errors?: string[]; required?: boolean; children: React.ReactNode }) {
   const errorId = `${name}-error`;
   return <div><label className="block text-sm font-semibold text-slate-700" htmlFor={name}>{label}{required && <span aria-hidden="true"> *</span>}</label>{children}{errors?.[0] && <p className="mt-1 text-xs text-rose-700" id={errorId}>{errors[0]}</p>}</div>;
+}
+
+function formatFileSize(size: number) {
+  const kiloBytes = (size / 1024).toLocaleString("id-ID", { maximumFractionDigits: 1 });
+  return `${size.toLocaleString("id-ID")} byte (${kiloBytes} KB)`;
 }
 

@@ -45,14 +45,17 @@ function uploadError(message: string): CreateClubFormState {
 export async function setClubActiveAction(id: string, active: boolean) {
   const admin = await requireRole(UserRole.ADMIN);
   const parsedId = z.string().uuid().safeParse(id);
-  if (!parsedId.success || typeof active !== "boolean") return;
+  if (!parsedId.success || typeof active !== "boolean") {
+    return { message: "Data status klub tidak valid.", status: "error" as const };
+  }
 
-  const changed = await prisma.$transaction(async (transaction) => {
+  const result = await prisma.$transaction(async (transaction) => {
     const before = await transaction.clubs.findUnique({
       where: { id: parsedId.data },
       select: { id: true, name: true, isActive: true },
     });
-    if (!before || before.isActive === active) return Boolean(before);
+    if (!before) return "missing" as const;
+    if (before.isActive === active) return "unchanged" as const;
 
     const after = await transaction.clubs.update({
       where: { id: parsedId.data },
@@ -69,56 +72,64 @@ export async function setClubActiveAction(id: string, active: boolean) {
         afterData: after,
       },
     });
-    return true;
+    return "updated" as const;
   });
 
-  if (!changed) throw new Error("Club not found.");
+  if (result === "missing") return { message: "Klub tidak ditemukan.", status: "error" as const };
+  if (result === "unchanged") {
+    return { message: `Status klub sudah ${active ? "aktif" : "nonaktif"}.`, status: "warning" as const };
+  }
   revalidatePath("/admin/clubs");
   revalidatePath(`/admin/clubs/${parsedId.data}`);
+  return { message: `Klub berhasil ${active ? "diaktifkan" : "dinonaktifkan"}.` };
 }
 
 export async function deleteClubAction(id: string) {
   const admin = await requireRole(UserRole.ADMIN);
   const parsedId = z.string().uuid().safeParse(id);
-  if (!parsedId.success) throw new Error("ID klub tidak valid.");
-  let logoPublicId: string | null = null;
-  await prisma.$transaction(async (tx) => {
+  if (!parsedId.success) return { message: "ID klub tidak valid.", status: "error" as const };
+  const result = await prisma.$transaction(async (tx) => {
     const club = await tx.clubs.findUnique({ where: { id: parsedId.data }, select: { id: true, name: true, logoUrl: true, logoPublicId: true, city: true } });
-    if (!club) throw new Error("Klub tidak ditemukan.");
-    logoPublicId = club.logoPublicId;
+    if (!club) return { deleted: false, message: "Klub tidak ditemukan.", status: "error" as const };
     const [assignments, players, entries] = await Promise.all([
       tx.coach_assignments.count({ where: { clubId: club.id } }),
       tx.player_profiles.count({ where: { clubId: club.id } }),
       tx.competition_clubs.count({ where: { clubId: club.id } }),
     ]);
-    if (assignments || players || entries) throw new Error("Klub memiliki relasi atau riwayat; gunakan arsip.");
+    if (assignments || players || entries) {
+      return {
+        deleted: false,
+        message: "Klub memiliki relasi atau riwayat sehingga tidak dapat dihapus. Nonaktifkan klub untuk mempertahankan data.",
+        status: "error" as const,
+      };
+    }
     await tx.clubs.delete({ where: { id: club.id } });
     await tx.audit_logs.create({ data: { actorId: admin.id, action: "DELETE", entityType: "club", entityId: club.id, beforeData: { ...club, logoAttached: Boolean(club.logoUrl) }, afterData: { deleted: true } } });
+    return { deleted: true as const, logoPublicId: club.logoPublicId };
   }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
-  revalidatePath("/admin/clubs");
-  revalidatePath(`/admin/clubs/${parsedId.data}`);
-  if (logoPublicId && !(await cleanupClubLogo(logoPublicId))) {
-    return { message: "Klub berhasil dihapus, tetapi logo Cloudinary belum terhapus. Admin perlu mencoba pembersihan ulang.", status: "warning" as const };
+  if (!result.deleted) return result;
+  if (result.logoPublicId && !(await cleanupClubLogo(result.logoPublicId))) {
+    return { message: "Klub berhasil dihapus, tetapi logo Cloudinary belum terhapus. Admin perlu mencoba pembersihan ulang.", status: "warning" as const, removed: true };
   }
-  return { message: "Klub berhasil dihapus." };
+  return { message: "Klub berhasil dihapus.", removed: true };
 }
 
 export async function removeClubLogoAction(id: string) {
   const admin = await requireRole(UserRole.ADMIN);
   const parsedId = z.string().uuid().safeParse(id);
   if (!parsedId.success) {
-    return { message: "ID klub tidak valid.", status: "warning" as const, removed: false };
+    return { message: "ID klub tidak valid.", status: "error" as const, removed: false };
   }
 
   let logoPublicId: string | null = null;
   let legacyLogo = false;
-  const removed = await prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     const club = await tx.clubs.findUnique({
       where: { id: parsedId.data },
       select: { id: true, logoUrl: true, logoPublicId: true },
     });
-    if (!club) throw new Error("Club not found.");
-    if (!club.logoUrl && !club.logoPublicId) return false;
+    if (!club) return "missing" as const;
+    if (!club.logoUrl && !club.logoPublicId) return "none" as const;
 
     logoPublicId = club.logoPublicId;
     legacyLogo = Boolean(club.logoUrl && !club.logoPublicId);
@@ -136,10 +147,11 @@ export async function removeClubLogoAction(id: string) {
         afterData: { logoAttached: false },
       },
     });
-    return true;
+    return "removed" as const;
   });
 
-  if (!removed) return { message: "Klub tidak memiliki logo.", removed: false };
+  if (result === "missing") return { message: "Klub tidak ditemukan.", status: "error" as const, removed: false };
+  if (result === "none") return { message: "Klub tidak memiliki logo.", status: "warning" as const, removed: false };
 
   revalidatePath("/admin/clubs");
   revalidatePath(`/admin/clubs/${parsedId.data}`);

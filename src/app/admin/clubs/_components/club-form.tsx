@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClubAction } from "../actions";
 import type { CreateClubFormState } from "@/lib/validations/club";
 import ClubLogoInput from "./club-logo-input";
+import { ValidationPopup } from "@/components/ui/validation-popup";
 
 const initialState: CreateClubFormState = {
   status: "idle",
@@ -19,7 +20,8 @@ export default function ClubForm() {
   );
 
   return (
-    <form action={formAction} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/2">
+    <>
+    <form action={formAction} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/2" noValidate>
       <div className="space-y-6 p-5 sm:p-7">
         <div className="border-b border-slate-100 pb-4">
           <h3 className="text-base font-semibold text-slate-900">Informasi klub</h3>
@@ -131,5 +133,7 @@ export default function ClubForm() {
         </button>
       </div>
     </form>
+    <ValidationPopup fieldErrors={state.fieldErrors} message={state.status === "error" ? state.message : null} trigger={state} />
+    </>
   );
 }

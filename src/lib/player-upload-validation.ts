@@ -2,10 +2,9 @@ import "server-only";
 
 import { extname } from "node:path";
 import type { PlayerDocumentType } from "@/generated/prisma/enums";
+import { getPlayerDocumentSizeError, MAX_PLAYER_PHOTO_SIZE } from "@/lib/player-upload-limits";
 
-export const MAX_PLAYER_DOCUMENT_SIZE = 3 * 1024 * 1024;
-export const MAX_PLAYER_PHOTO_SIZE = 5 * 1024 * 1024;
-export const MAX_PLAYER_UPLOAD_SIZE = 20 * 1024 * 1024;
+export { MAX_PLAYER_DOCUMENT_SIZE, MAX_PLAYER_PHOTO_SIZE, MAX_PLAYER_UPLOAD_SIZE } from "@/lib/player-upload-limits";
 
 export type PlayerUploadField =
   | "photo"
@@ -47,9 +46,8 @@ export async function validatePlayerDocumentFile(
   type: PlayerDocumentType,
 ): Promise<ValidatedPlayerUpload> {
   const field = `document_${type}` as PlayerUploadField;
-  if (file.size < 1 || file.size > MAX_PLAYER_DOCUMENT_SIZE) {
-    throw new PlayerUploadValidationError(field, "Ukuran setiap dokumen maksimal 3 MB.");
-  }
+  const sizeError = getPlayerDocumentSizeError(file.size);
+  if (sizeError) throw new PlayerUploadValidationError(field, sizeError);
 
   const extension = extname(file.name).toLowerCase() as keyof typeof documentFileTypes;
   const expectedMime = documentFileTypes[extension];
@@ -97,7 +95,7 @@ export function getOptionalUpload(formData: FormData, name: PlayerUploadField): 
     if (!value) return null;
     throw new PlayerUploadValidationError(name, "File upload tidak valid.");
   }
-  if (value.size === 0 && value.name === "") return null;
+  if (value.size === 0) return null;
   return value;
 }
 

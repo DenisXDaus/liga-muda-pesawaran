@@ -208,6 +208,7 @@ export type coach_assignmentsWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"coach_assignments"> | Date | string
   coach?: Prisma.XOR<Prisma.Coach_profilesScalarRelationFilter, Prisma.coach_profilesWhereInput>
   club?: Prisma.XOR<Prisma.ClubsScalarRelationFilter, Prisma.clubsWhereInput>
+  ageCategories?: Prisma.Coach_assignment_age_categoriesListRelationFilter
 }
 
 export type coach_assignmentsOrderByWithRelationInput = {
@@ -221,6 +222,7 @@ export type coach_assignmentsOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   coach?: Prisma.coach_profilesOrderByWithRelationInput
   club?: Prisma.clubsOrderByWithRelationInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesOrderByRelationAggregateInput
 }
 
 export type coach_assignmentsWhereUniqueInput = Prisma.AtLeast<{
@@ -238,6 +240,7 @@ export type coach_assignmentsWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"coach_assignments"> | Date | string
   coach?: Prisma.XOR<Prisma.Coach_profilesScalarRelationFilter, Prisma.coach_profilesWhereInput>
   club?: Prisma.XOR<Prisma.ClubsScalarRelationFilter, Prisma.clubsWhereInput>
+  ageCategories?: Prisma.Coach_assignment_age_categoriesListRelationFilter
 }, "id" | "coachId_clubId_startedAt">
 
 export type coach_assignmentsOrderByWithAggregationInput = {
@@ -277,6 +280,7 @@ export type coach_assignmentsCreateInput = {
   updatedAt?: Date | string
   coach: Prisma.coach_profilesCreateNestedOneWithoutAssignmentsInput
   club: Prisma.clubsCreateNestedOneWithoutAssignmentsInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesCreateNestedManyWithoutAssignmentInput
 }
 
 export type coach_assignmentsUncheckedCreateInput = {
@@ -288,6 +292,7 @@ export type coach_assignmentsUncheckedCreateInput = {
   endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  ageCategories?: Prisma.coach_assignment_age_categoriesUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type coach_assignmentsUpdateInput = {
@@ -299,6 +304,7 @@ export type coach_assignmentsUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coach?: Prisma.coach_profilesUpdateOneRequiredWithoutAssignmentsNestedInput
   club?: Prisma.clubsUpdateOneRequiredWithoutAssignmentsNestedInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesUpdateManyWithoutAssignmentNestedInput
 }
 
 export type coach_assignmentsUncheckedUpdateInput = {
@@ -310,6 +316,7 @@ export type coach_assignmentsUncheckedUpdateInput = {
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ageCategories?: Prisma.coach_assignment_age_categoriesUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type coach_assignmentsCreateManyInput = {
@@ -390,6 +397,11 @@ export type coach_assignmentsMinOrderByAggregateInput = {
   endedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type Coach_assignmentsScalarRelationFilter = {
+  is?: Prisma.coach_assignmentsWhereInput
+  isNot?: Prisma.coach_assignmentsWhereInput
 }
 
 export type coach_assignmentsCreateNestedManyWithoutCoachInput = {
@@ -484,6 +496,20 @@ export type coach_assignmentsUncheckedUpdateManyWithoutClubNestedInput = {
   deleteMany?: Prisma.coach_assignmentsScalarWhereInput | Prisma.coach_assignmentsScalarWhereInput[]
 }
 
+export type coach_assignmentsCreateNestedOneWithoutAgeCategoriesInput = {
+  create?: Prisma.XOR<Prisma.coach_assignmentsCreateWithoutAgeCategoriesInput, Prisma.coach_assignmentsUncheckedCreateWithoutAgeCategoriesInput>
+  connectOrCreate?: Prisma.coach_assignmentsCreateOrConnectWithoutAgeCategoriesInput
+  connect?: Prisma.coach_assignmentsWhereUniqueInput
+}
+
+export type coach_assignmentsUpdateOneRequiredWithoutAgeCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.coach_assignmentsCreateWithoutAgeCategoriesInput, Prisma.coach_assignmentsUncheckedCreateWithoutAgeCategoriesInput>
+  connectOrCreate?: Prisma.coach_assignmentsCreateOrConnectWithoutAgeCategoriesInput
+  upsert?: Prisma.coach_assignmentsUpsertWithoutAgeCategoriesInput
+  connect?: Prisma.coach_assignmentsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.coach_assignmentsUpdateToOneWithWhereWithoutAgeCategoriesInput, Prisma.coach_assignmentsUpdateWithoutAgeCategoriesInput>, Prisma.coach_assignmentsUncheckedUpdateWithoutAgeCategoriesInput>
+}
+
 export type coach_assignmentsCreateWithoutCoachInput = {
   id?: string
   role: $Enums.AssignmentRole
@@ -492,6 +518,7 @@ export type coach_assignmentsCreateWithoutCoachInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   club: Prisma.clubsCreateNestedOneWithoutAssignmentsInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesCreateNestedManyWithoutAssignmentInput
 }
 
 export type coach_assignmentsUncheckedCreateWithoutCoachInput = {
@@ -502,6 +529,7 @@ export type coach_assignmentsUncheckedCreateWithoutCoachInput = {
   endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  ageCategories?: Prisma.coach_assignment_age_categoriesUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type coach_assignmentsCreateOrConnectWithoutCoachInput = {
@@ -552,6 +580,7 @@ export type coach_assignmentsCreateWithoutClubInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   coach: Prisma.coach_profilesCreateNestedOneWithoutAssignmentsInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesCreateNestedManyWithoutAssignmentInput
 }
 
 export type coach_assignmentsUncheckedCreateWithoutClubInput = {
@@ -562,6 +591,7 @@ export type coach_assignmentsUncheckedCreateWithoutClubInput = {
   endedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  ageCategories?: Prisma.coach_assignment_age_categoriesUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type coach_assignmentsCreateOrConnectWithoutClubInput = {
@@ -590,6 +620,66 @@ export type coach_assignmentsUpdateManyWithWhereWithoutClubInput = {
   data: Prisma.XOR<Prisma.coach_assignmentsUpdateManyMutationInput, Prisma.coach_assignmentsUncheckedUpdateManyWithoutClubInput>
 }
 
+export type coach_assignmentsCreateWithoutAgeCategoriesInput = {
+  id?: string
+  role: $Enums.AssignmentRole
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coach: Prisma.coach_profilesCreateNestedOneWithoutAssignmentsInput
+  club: Prisma.clubsCreateNestedOneWithoutAssignmentsInput
+}
+
+export type coach_assignmentsUncheckedCreateWithoutAgeCategoriesInput = {
+  id?: string
+  coachId: string
+  clubId: string
+  role: $Enums.AssignmentRole
+  startedAt?: Date | string
+  endedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type coach_assignmentsCreateOrConnectWithoutAgeCategoriesInput = {
+  where: Prisma.coach_assignmentsWhereUniqueInput
+  create: Prisma.XOR<Prisma.coach_assignmentsCreateWithoutAgeCategoriesInput, Prisma.coach_assignmentsUncheckedCreateWithoutAgeCategoriesInput>
+}
+
+export type coach_assignmentsUpsertWithoutAgeCategoriesInput = {
+  update: Prisma.XOR<Prisma.coach_assignmentsUpdateWithoutAgeCategoriesInput, Prisma.coach_assignmentsUncheckedUpdateWithoutAgeCategoriesInput>
+  create: Prisma.XOR<Prisma.coach_assignmentsCreateWithoutAgeCategoriesInput, Prisma.coach_assignmentsUncheckedCreateWithoutAgeCategoriesInput>
+  where?: Prisma.coach_assignmentsWhereInput
+}
+
+export type coach_assignmentsUpdateToOneWithWhereWithoutAgeCategoriesInput = {
+  where?: Prisma.coach_assignmentsWhereInput
+  data: Prisma.XOR<Prisma.coach_assignmentsUpdateWithoutAgeCategoriesInput, Prisma.coach_assignmentsUncheckedUpdateWithoutAgeCategoriesInput>
+}
+
+export type coach_assignmentsUpdateWithoutAgeCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAssignmentRoleFieldUpdateOperationsInput | $Enums.AssignmentRole
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coach?: Prisma.coach_profilesUpdateOneRequiredWithoutAssignmentsNestedInput
+  club?: Prisma.clubsUpdateOneRequiredWithoutAssignmentsNestedInput
+}
+
+export type coach_assignmentsUncheckedUpdateWithoutAgeCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  coachId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumAssignmentRoleFieldUpdateOperationsInput | $Enums.AssignmentRole
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type coach_assignmentsCreateManyCoachInput = {
   id?: string
   clubId: string
@@ -608,6 +698,7 @@ export type coach_assignmentsUpdateWithoutCoachInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   club?: Prisma.clubsUpdateOneRequiredWithoutAssignmentsNestedInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesUpdateManyWithoutAssignmentNestedInput
 }
 
 export type coach_assignmentsUncheckedUpdateWithoutCoachInput = {
@@ -618,6 +709,7 @@ export type coach_assignmentsUncheckedUpdateWithoutCoachInput = {
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ageCategories?: Prisma.coach_assignment_age_categoriesUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type coach_assignmentsUncheckedUpdateManyWithoutCoachInput = {
@@ -648,6 +740,7 @@ export type coach_assignmentsUpdateWithoutClubInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coach?: Prisma.coach_profilesUpdateOneRequiredWithoutAssignmentsNestedInput
+  ageCategories?: Prisma.coach_assignment_age_categoriesUpdateManyWithoutAssignmentNestedInput
 }
 
 export type coach_assignmentsUncheckedUpdateWithoutClubInput = {
@@ -658,6 +751,7 @@ export type coach_assignmentsUncheckedUpdateWithoutClubInput = {
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ageCategories?: Prisma.coach_assignment_age_categoriesUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type coach_assignmentsUncheckedUpdateManyWithoutClubInput = {
@@ -671,6 +765,35 @@ export type coach_assignmentsUncheckedUpdateManyWithoutClubInput = {
 }
 
 
+/**
+ * Count Type Coach_assignmentsCountOutputType
+ */
+
+export type Coach_assignmentsCountOutputType = {
+  ageCategories: number
+}
+
+export type Coach_assignmentsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  ageCategories?: boolean | Coach_assignmentsCountOutputTypeCountAgeCategoriesArgs
+}
+
+/**
+ * Coach_assignmentsCountOutputType without action
+ */
+export type Coach_assignmentsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Coach_assignmentsCountOutputType
+   */
+  select?: Prisma.Coach_assignmentsCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Coach_assignmentsCountOutputType without action
+ */
+export type Coach_assignmentsCountOutputTypeCountAgeCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.coach_assignment_age_categoriesWhereInput
+}
+
 
 export type coach_assignmentsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -683,6 +806,8 @@ export type coach_assignmentsSelect<ExtArgs extends runtime.Types.Extensions.Int
   updatedAt?: boolean
   coach?: boolean | Prisma.coach_profilesDefaultArgs<ExtArgs>
   club?: boolean | Prisma.clubsDefaultArgs<ExtArgs>
+  ageCategories?: boolean | Prisma.coach_assignments$ageCategoriesArgs<ExtArgs>
+  _count?: boolean | Prisma.Coach_assignmentsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["coach_assignments"]>
 
 export type coach_assignmentsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -726,6 +851,8 @@ export type coach_assignmentsOmit<ExtArgs extends runtime.Types.Extensions.Inter
 export type coach_assignmentsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   coach?: boolean | Prisma.coach_profilesDefaultArgs<ExtArgs>
   club?: boolean | Prisma.clubsDefaultArgs<ExtArgs>
+  ageCategories?: boolean | Prisma.coach_assignments$ageCategoriesArgs<ExtArgs>
+  _count?: boolean | Prisma.Coach_assignmentsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type coach_assignmentsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   coach?: boolean | Prisma.coach_profilesDefaultArgs<ExtArgs>
@@ -741,6 +868,7 @@ export type $coach_assignmentsPayload<ExtArgs extends runtime.Types.Extensions.I
   objects: {
     coach: Prisma.$coach_profilesPayload<ExtArgs>
     club: Prisma.$clubsPayload<ExtArgs>
+    ageCategories: Prisma.$coach_assignment_age_categoriesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1147,6 +1275,7 @@ export interface Prisma__coach_assignmentsClient<T, Null = never, ExtArgs extend
   readonly [Symbol.toStringTag]: "PrismaPromise"
   coach<T extends Prisma.coach_profilesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.coach_profilesDefaultArgs<ExtArgs>>): Prisma.Prisma__coach_profilesClient<runtime.Types.Result.GetResult<Prisma.$coach_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   club<T extends Prisma.clubsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clubsDefaultArgs<ExtArgs>>): Prisma.Prisma__clubsClient<runtime.Types.Result.GetResult<Prisma.$clubsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  ageCategories<T extends Prisma.coach_assignments$ageCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.coach_assignments$ageCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$coach_assignment_age_categoriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1582,6 +1711,30 @@ export type coach_assignmentsDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many coach_assignments to delete.
    */
   limit?: number
+}
+
+/**
+ * coach_assignments.ageCategories
+ */
+export type coach_assignments$ageCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the coach_assignment_age_categories
+   */
+  select?: Prisma.coach_assignment_age_categoriesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the coach_assignment_age_categories
+   */
+  omit?: Prisma.coach_assignment_age_categoriesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.coach_assignment_age_categoriesInclude<ExtArgs> | null
+  where?: Prisma.coach_assignment_age_categoriesWhereInput
+  orderBy?: Prisma.coach_assignment_age_categoriesOrderByWithRelationInput | Prisma.coach_assignment_age_categoriesOrderByWithRelationInput[]
+  cursor?: Prisma.coach_assignment_age_categoriesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Coach_assignment_age_categoriesScalarFieldEnum | Prisma.Coach_assignment_age_categoriesScalarFieldEnum[]
 }
 
 /**

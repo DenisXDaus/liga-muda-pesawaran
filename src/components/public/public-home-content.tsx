@@ -61,6 +61,23 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
         <p className="mt-2 text-right text-[10px] text-slate-500">Ringkasan berdasarkan data yang tersedia di sistem.</p>
       </section>
 
+      <section className="bg-white py-14 sm:py-18 lg:py-20" id="kategori">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="KELOMPOK UMUR" title="Kategori usia" description="Kategori aktif dengan rentang umur yang telah ditetapkan Admin." />
+          {data.ageCategories.length ? (
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {data.ageCategories.map((category) => (
+                <li className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" key={category.id}>
+                  <span className="inline-flex rounded-lg bg-[#edf6ff] px-3 py-1.5 text-xs font-bold tracking-wide text-[#1672bd]">{category.code}</span>
+                  <h3 className="mt-4 break-words text-base font-semibold text-[#10223c]">{category.name}</h3>
+                  <p className="mt-2 text-sm text-slate-600">{category.minAge}–{category.maxAge} tahun</p>
+                </li>
+              ))}
+            </ul>
+          ) : <EmptyState icon="age" title="Kategori usia belum tersedia" message="Kategori aktif dengan rentang umur valid akan ditampilkan di sini." />}
+        </div>
+      </section>
+
       <section className="bg-[#f4f7fb] py-14 sm:py-18 lg:py-20" id="kompetisi">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="PANGGUNG KOMPETISI" title="Kompetisi yang berjalan" description="Informasi musim dan kategori yang tersedia untuk diikuti." />
@@ -164,7 +181,7 @@ function ResultList({ matches }: { matches: PublicHomeData["recentResults"] }) {
   </section>;
 }
 
-function EmptyState({ icon, title, message }: { icon: "trophy" | "chart" | "club" | "news"; title: string; message: string }) {
+function EmptyState({ icon, title, message }: { icon: "trophy" | "chart" | "club" | "news" | "age"; title: string; message: string }) {
   return <div className="mt-8 flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center sm:py-12"><span className="flex size-12 items-center justify-center rounded-xl bg-[#edf6ff] text-[#1672bd]"><EmptyIcon name={icon} /></span><h3 className="mt-4 text-sm font-semibold text-[#10223c]">{title}</h3><p className="mt-1 max-w-md text-xs leading-5 text-slate-500">{message}</p></div>;
 }
 
@@ -192,7 +209,7 @@ function ClubLogo({ logoUrl, name }: { logoUrl: string | null; name: string }) {
 }
 
 function StatIcon({ name }: { name: "trophy" | "club" | "calendar" | "age" }) { return name === "trophy" ? <TrophyIcon /> : name === "calendar" ? <CalendarIcon /> : name === "club" ? <ClubIcon /> : <AgeIcon />; }
-function EmptyIcon({ name }: { name: "trophy" | "chart" | "club" | "news" }) { return name === "trophy" ? <TrophyIcon /> : name === "chart" ? <ChartIcon /> : name === "club" ? <ClubIcon /> : <NewsIcon />; }
+function EmptyIcon({ name }: { name: "trophy" | "chart" | "club" | "news" | "age" }) { return name === "trophy" ? <TrophyIcon /> : name === "chart" ? <ChartIcon /> : name === "club" ? <ClubIcon /> : name === "age" ? <AgeIcon /> : <NewsIcon />; }
 function TrophyIcon() { return <svg aria-hidden="true" className="size-5" fill="none" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-18h10v5a5 5 0 0 1-10 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" /></svg>; }
 function ClubIcon() { return <svg aria-hidden="true" className="size-5" fill="none" viewBox="0 0 24 24"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" /></svg>; }
 function CalendarIcon() { return <svg aria-hidden="true" className="size-5" fill="none" viewBox="0 0 24 24"><path d="M8 3v3m8-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" /><path d="M8 13h3v3H8z" fill="currentColor" /></svg>; }

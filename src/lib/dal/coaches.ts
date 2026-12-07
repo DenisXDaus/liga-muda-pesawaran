@@ -4,6 +4,7 @@ import { z } from "zod";
 import { UserRole } from "@/generated/prisma/enums";
 import { requireRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getAssignableAgeCategories } from "@/lib/coach-age-categories";
 
 const idSchema = z.string().uuid();
 const MAX_SEARCH_LENGTH = 100;
@@ -28,7 +29,13 @@ export async function getCoaches(search?: string, status: "active" | "inactive" 
       assignments: {
         where: { endedAt: null },
         orderBy: { startedAt: "desc" },
-        select: { id: true, role: true, startedAt: true, club: { select: { id: true, name: true } } },
+        select: {
+          id: true,
+          role: true,
+          startedAt: true,
+          ageCategories: { select: { ageCategory: { select: { id: true, name: true, code: true, minAge: true, maxAge: true, isActive: true } } } },
+          club: { select: { id: true, name: true } },
+        },
       },
     },
   });
@@ -47,7 +54,14 @@ export async function getCoachById(id: string) {
       user: { select: { id: true, fullName: true, email: true, isActive: true, createdAt: true } },
       assignments: {
         orderBy: { startedAt: "desc" },
-        select: { id: true, role: true, startedAt: true, endedAt: true, club: { select: { id: true, name: true, players: { where: { isActive: true }, orderBy: { fullName: "asc" }, select: { id: true, fullName: true } } } } },
+        select: {
+          id: true,
+          role: true,
+          startedAt: true,
+          endedAt: true,
+          ageCategories: { select: { ageCategory: { select: { id: true, name: true, code: true, minAge: true, maxAge: true, isActive: true } } } },
+          club: { select: { id: true, name: true, players: { where: { isActive: true }, orderBy: { fullName: "asc" }, select: { id: true, fullName: true } } } },
+        },
       },
     },
   });
@@ -60,6 +74,11 @@ export async function getActiveClubOptions() {
     orderBy: { name: "asc" },
     select: { id: true, name: true },
   });
+}
+
+export async function getCoachAgeCategories() {
+  await requireRole(UserRole.ADMIN);
+  return getAssignableAgeCategories(prisma);
 }
 
 export async function getOwnCoachProfile() {

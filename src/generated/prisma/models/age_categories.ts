@@ -39,8 +39,10 @@ export type Age_categoriesSumAggregateOutputType = {
 export type Age_categoriesMinAggregateOutputType = {
   id: string | null
   name: string | null
+  code: string | null
   minAge: number | null
   maxAge: number | null
+  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,8 +50,10 @@ export type Age_categoriesMinAggregateOutputType = {
 export type Age_categoriesMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  code: string | null
   minAge: number | null
   maxAge: number | null
+  isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -57,8 +61,10 @@ export type Age_categoriesMaxAggregateOutputType = {
 export type Age_categoriesCountAggregateOutputType = {
   id: number
   name: number
+  code: number
   minAge: number
   maxAge: number
+  isActive: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,8 +84,10 @@ export type Age_categoriesSumAggregateInputType = {
 export type Age_categoriesMinAggregateInputType = {
   id?: true
   name?: true
+  code?: true
   minAge?: true
   maxAge?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,8 +95,10 @@ export type Age_categoriesMinAggregateInputType = {
 export type Age_categoriesMaxAggregateInputType = {
   id?: true
   name?: true
+  code?: true
   minAge?: true
   maxAge?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -96,8 +106,10 @@ export type Age_categoriesMaxAggregateInputType = {
 export type Age_categoriesCountAggregateInputType = {
   id?: true
   name?: true
+  code?: true
   minAge?: true
   maxAge?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -192,8 +204,10 @@ export type age_categoriesGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type Age_categoriesGroupByOutputType = {
   id: string
   name: string
+  code: string | null
   minAge: number
   maxAge: number
+  isActive: boolean
   createdAt: Date
   updatedAt: Date
   _count: Age_categoriesCountAggregateOutputType | null
@@ -224,41 +238,52 @@ export type age_categoriesWhereInput = {
   NOT?: Prisma.age_categoriesWhereInput | Prisma.age_categoriesWhereInput[]
   id?: Prisma.UuidFilter<"age_categories"> | string
   name?: Prisma.StringFilter<"age_categories"> | string
+  code?: Prisma.StringNullableFilter<"age_categories"> | string | null
   minAge?: Prisma.IntFilter<"age_categories"> | number
   maxAge?: Prisma.IntFilter<"age_categories"> | number
+  isActive?: Prisma.BoolFilter<"age_categories"> | boolean
   createdAt?: Prisma.DateTimeFilter<"age_categories"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"age_categories"> | Date | string
   competitions?: Prisma.CompetitionsListRelationFilter
+  assignments?: Prisma.Coach_assignment_age_categoriesListRelationFilter
 }
 
 export type age_categoriesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  code?: Prisma.SortOrderInput | Prisma.SortOrder
   minAge?: Prisma.SortOrder
   maxAge?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   competitions?: Prisma.competitionsOrderByRelationAggregateInput
+  assignments?: Prisma.coach_assignment_age_categoriesOrderByRelationAggregateInput
 }
 
 export type age_categoriesWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   name?: string
+  code?: string
   AND?: Prisma.age_categoriesWhereInput | Prisma.age_categoriesWhereInput[]
   OR?: Prisma.age_categoriesWhereInput[]
   NOT?: Prisma.age_categoriesWhereInput | Prisma.age_categoriesWhereInput[]
   minAge?: Prisma.IntFilter<"age_categories"> | number
   maxAge?: Prisma.IntFilter<"age_categories"> | number
+  isActive?: Prisma.BoolFilter<"age_categories"> | boolean
   createdAt?: Prisma.DateTimeFilter<"age_categories"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"age_categories"> | Date | string
   competitions?: Prisma.CompetitionsListRelationFilter
-}, "id" | "name">
+  assignments?: Prisma.Coach_assignment_age_categoriesListRelationFilter
+}, "id" | "name" | "code">
 
 export type age_categoriesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  code?: Prisma.SortOrderInput | Prisma.SortOrder
   minAge?: Prisma.SortOrder
   maxAge?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.age_categoriesCountOrderByAggregateInput
@@ -274,8 +299,10 @@ export type age_categoriesScalarWhereWithAggregatesInput = {
   NOT?: Prisma.age_categoriesScalarWhereWithAggregatesInput | Prisma.age_categoriesScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"age_categories"> | string
   name?: Prisma.StringWithAggregatesFilter<"age_categories"> | string
+  code?: Prisma.StringNullableWithAggregatesFilter<"age_categories"> | string | null
   minAge?: Prisma.IntWithAggregatesFilter<"age_categories"> | number
   maxAge?: Prisma.IntWithAggregatesFilter<"age_categories"> | number
+  isActive?: Prisma.BoolWithAggregatesFilter<"age_categories"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"age_categories"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"age_categories"> | Date | string
 }
@@ -283,48 +310,62 @@ export type age_categoriesScalarWhereWithAggregatesInput = {
 export type age_categoriesCreateInput = {
   id?: string
   name: string
+  code?: string | null
   minAge: number
   maxAge: number
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   competitions?: Prisma.competitionsCreateNestedManyWithoutAgeCategoryInput
+  assignments?: Prisma.coach_assignment_age_categoriesCreateNestedManyWithoutAgeCategoryInput
 }
 
 export type age_categoriesUncheckedCreateInput = {
   id?: string
   name: string
+  code?: string | null
   minAge: number
   maxAge: number
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   competitions?: Prisma.competitionsUncheckedCreateNestedManyWithoutAgeCategoryInput
+  assignments?: Prisma.coach_assignment_age_categoriesUncheckedCreateNestedManyWithoutAgeCategoryInput
 }
 
 export type age_categoriesUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minAge?: Prisma.IntFieldUpdateOperationsInput | number
   maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competitions?: Prisma.competitionsUpdateManyWithoutAgeCategoryNestedInput
+  assignments?: Prisma.coach_assignment_age_categoriesUpdateManyWithoutAgeCategoryNestedInput
 }
 
 export type age_categoriesUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minAge?: Prisma.IntFieldUpdateOperationsInput | number
   maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competitions?: Prisma.competitionsUncheckedUpdateManyWithoutAgeCategoryNestedInput
+  assignments?: Prisma.coach_assignment_age_categoriesUncheckedUpdateManyWithoutAgeCategoryNestedInput
 }
 
 export type age_categoriesCreateManyInput = {
   id?: string
   name: string
+  code?: string | null
   minAge: number
   maxAge: number
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -332,8 +373,10 @@ export type age_categoriesCreateManyInput = {
 export type age_categoriesUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minAge?: Prisma.IntFieldUpdateOperationsInput | number
   maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -341,8 +384,10 @@ export type age_categoriesUpdateManyMutationInput = {
 export type age_categoriesUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minAge?: Prisma.IntFieldUpdateOperationsInput | number
   maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -350,8 +395,10 @@ export type age_categoriesUncheckedUpdateManyInput = {
 export type age_categoriesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  code?: Prisma.SortOrder
   minAge?: Prisma.SortOrder
   maxAge?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -364,8 +411,10 @@ export type age_categoriesAvgOrderByAggregateInput = {
 export type age_categoriesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  code?: Prisma.SortOrder
   minAge?: Prisma.SortOrder
   maxAge?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -373,8 +422,10 @@ export type age_categoriesMaxOrderByAggregateInput = {
 export type age_categoriesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  code?: Prisma.SortOrder
   minAge?: Prisma.SortOrder
   maxAge?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -387,6 +438,20 @@ export type age_categoriesSumOrderByAggregateInput = {
 export type Age_categoriesScalarRelationFilter = {
   is?: Prisma.age_categoriesWhereInput
   isNot?: Prisma.age_categoriesWhereInput
+}
+
+export type age_categoriesCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.age_categoriesCreateWithoutAssignmentsInput, Prisma.age_categoriesUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.age_categoriesCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.age_categoriesWhereUniqueInput
+}
+
+export type age_categoriesUpdateOneRequiredWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.age_categoriesCreateWithoutAssignmentsInput, Prisma.age_categoriesUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.age_categoriesCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.age_categoriesUpsertWithoutAssignmentsInput
+  connect?: Prisma.age_categoriesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.age_categoriesUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.age_categoriesUpdateWithoutAssignmentsInput>, Prisma.age_categoriesUncheckedUpdateWithoutAssignmentsInput>
 }
 
 export type age_categoriesCreateNestedOneWithoutCompetitionsInput = {
@@ -403,22 +468,92 @@ export type age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.age_categoriesUpdateToOneWithWhereWithoutCompetitionsInput, Prisma.age_categoriesUpdateWithoutCompetitionsInput>, Prisma.age_categoriesUncheckedUpdateWithoutCompetitionsInput>
 }
 
+export type age_categoriesCreateWithoutAssignmentsInput = {
+  id?: string
+  name: string
+  code?: string | null
+  minAge: number
+  maxAge: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  competitions?: Prisma.competitionsCreateNestedManyWithoutAgeCategoryInput
+}
+
+export type age_categoriesUncheckedCreateWithoutAssignmentsInput = {
+  id?: string
+  name: string
+  code?: string | null
+  minAge: number
+  maxAge: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  competitions?: Prisma.competitionsUncheckedCreateNestedManyWithoutAgeCategoryInput
+}
+
+export type age_categoriesCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.age_categoriesWhereUniqueInput
+  create: Prisma.XOR<Prisma.age_categoriesCreateWithoutAssignmentsInput, Prisma.age_categoriesUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type age_categoriesUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.age_categoriesUpdateWithoutAssignmentsInput, Prisma.age_categoriesUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.age_categoriesCreateWithoutAssignmentsInput, Prisma.age_categoriesUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.age_categoriesWhereInput
+}
+
+export type age_categoriesUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.age_categoriesWhereInput
+  data: Prisma.XOR<Prisma.age_categoriesUpdateWithoutAssignmentsInput, Prisma.age_categoriesUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type age_categoriesUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  minAge?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  competitions?: Prisma.competitionsUpdateManyWithoutAgeCategoryNestedInput
+}
+
+export type age_categoriesUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  minAge?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  competitions?: Prisma.competitionsUncheckedUpdateManyWithoutAgeCategoryNestedInput
+}
+
 export type age_categoriesCreateWithoutCompetitionsInput = {
   id?: string
   name: string
+  code?: string | null
   minAge: number
   maxAge: number
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignments?: Prisma.coach_assignment_age_categoriesCreateNestedManyWithoutAgeCategoryInput
 }
 
 export type age_categoriesUncheckedCreateWithoutCompetitionsInput = {
   id?: string
   name: string
+  code?: string | null
   minAge: number
   maxAge: number
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignments?: Prisma.coach_assignment_age_categoriesUncheckedCreateNestedManyWithoutAgeCategoryInput
 }
 
 export type age_categoriesCreateOrConnectWithoutCompetitionsInput = {
@@ -440,19 +575,25 @@ export type age_categoriesUpdateToOneWithWhereWithoutCompetitionsInput = {
 export type age_categoriesUpdateWithoutCompetitionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minAge?: Prisma.IntFieldUpdateOperationsInput | number
   maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.coach_assignment_age_categoriesUpdateManyWithoutAgeCategoryNestedInput
 }
 
 export type age_categoriesUncheckedUpdateWithoutCompetitionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minAge?: Prisma.IntFieldUpdateOperationsInput | number
   maxAge?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.coach_assignment_age_categoriesUncheckedUpdateManyWithoutAgeCategoryNestedInput
 }
 
 
@@ -462,10 +603,12 @@ export type age_categoriesUncheckedUpdateWithoutCompetitionsInput = {
 
 export type Age_categoriesCountOutputType = {
   competitions: number
+  assignments: number
 }
 
 export type Age_categoriesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competitions?: boolean | Age_categoriesCountOutputTypeCountCompetitionsArgs
+  assignments?: boolean | Age_categoriesCountOutputTypeCountAssignmentsArgs
 }
 
 /**
@@ -485,23 +628,35 @@ export type Age_categoriesCountOutputTypeCountCompetitionsArgs<ExtArgs extends r
   where?: Prisma.competitionsWhereInput
 }
 
+/**
+ * Age_categoriesCountOutputType without action
+ */
+export type Age_categoriesCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.coach_assignment_age_categoriesWhereInput
+}
+
 
 export type age_categoriesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  code?: boolean
   minAge?: boolean
   maxAge?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competitions?: boolean | Prisma.age_categories$competitionsArgs<ExtArgs>
+  assignments?: boolean | Prisma.age_categories$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.Age_categoriesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["age_categories"]>
 
 export type age_categoriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  code?: boolean
   minAge?: boolean
   maxAge?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["age_categories"]>
@@ -509,8 +664,10 @@ export type age_categoriesSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type age_categoriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  code?: boolean
   minAge?: boolean
   maxAge?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["age_categories"]>
@@ -518,15 +675,18 @@ export type age_categoriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type age_categoriesSelectScalar = {
   id?: boolean
   name?: boolean
+  code?: boolean
   minAge?: boolean
   maxAge?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type age_categoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "minAge" | "maxAge" | "createdAt" | "updatedAt", ExtArgs["result"]["age_categories"]>
+export type age_categoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "minAge" | "maxAge" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["age_categories"]>
 export type age_categoriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competitions?: boolean | Prisma.age_categories$competitionsArgs<ExtArgs>
+  assignments?: boolean | Prisma.age_categories$assignmentsArgs<ExtArgs>
   _count?: boolean | Prisma.Age_categoriesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type age_categoriesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -536,12 +696,15 @@ export type $age_categoriesPayload<ExtArgs extends runtime.Types.Extensions.Inte
   name: "age_categories"
   objects: {
     competitions: Prisma.$competitionsPayload<ExtArgs>[]
+    assignments: Prisma.$coach_assignment_age_categoriesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    code: string | null
     minAge: number
     maxAge: number
+    isActive: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["age_categories"]>
@@ -939,6 +1102,7 @@ readonly fields: age_categoriesFieldRefs;
 export interface Prisma__age_categoriesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   competitions<T extends Prisma.age_categories$competitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.age_categories$competitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$competitionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignments<T extends Prisma.age_categories$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.age_categories$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$coach_assignment_age_categoriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -970,8 +1134,10 @@ export interface Prisma__age_categoriesClient<T, Null = never, ExtArgs extends r
 export interface age_categoriesFieldRefs {
   readonly id: Prisma.FieldRef<"age_categories", 'String'>
   readonly name: Prisma.FieldRef<"age_categories", 'String'>
+  readonly code: Prisma.FieldRef<"age_categories", 'String'>
   readonly minAge: Prisma.FieldRef<"age_categories", 'Int'>
   readonly maxAge: Prisma.FieldRef<"age_categories", 'Int'>
+  readonly isActive: Prisma.FieldRef<"age_categories", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"age_categories", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"age_categories", 'DateTime'>
 }
@@ -1388,6 +1554,30 @@ export type age_categories$competitionsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.CompetitionsScalarFieldEnum | Prisma.CompetitionsScalarFieldEnum[]
+}
+
+/**
+ * age_categories.assignments
+ */
+export type age_categories$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the coach_assignment_age_categories
+   */
+  select?: Prisma.coach_assignment_age_categoriesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the coach_assignment_age_categories
+   */
+  omit?: Prisma.coach_assignment_age_categoriesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.coach_assignment_age_categoriesInclude<ExtArgs> | null
+  where?: Prisma.coach_assignment_age_categoriesWhereInput
+  orderBy?: Prisma.coach_assignment_age_categoriesOrderByWithRelationInput | Prisma.coach_assignment_age_categoriesOrderByWithRelationInput[]
+  cursor?: Prisma.coach_assignment_age_categoriesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Coach_assignment_age_categoriesScalarFieldEnum | Prisma.Coach_assignment_age_categoriesScalarFieldEnum[]
 }
 
 /**

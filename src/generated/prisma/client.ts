@@ -82,6 +82,11 @@ export type clubs = Prisma.clubsModel
  */
 export type age_categories = Prisma.age_categoriesModel
 /**
+ * Model coach_assignment_age_categories
+ * 
+ */
+export type coach_assignment_age_categories = Prisma.coach_assignment_age_categoriesModel
+/**
  * Model seasons
  * 
  */

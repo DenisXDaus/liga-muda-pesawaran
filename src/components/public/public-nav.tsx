@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const links = [
   { href: "#beranda", label: "Beranda" },
+  { href: "#kategori", label: "Kategori usia" },
   { href: "#kompetisi", label: "Kompetisi" },
   { href: "#klub", label: "Klub" },
   { href: "#berita", label: "Berita" },

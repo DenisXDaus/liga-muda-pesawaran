@@ -2,7 +2,7 @@
 
 import { signOut } from "next-auth/react";
 
-type ActiveSection = "overview" | "clubs" | "coaches" | "players" | "other";
+type ActiveSection = "overview" | "clubs" | "coaches" | "players" | "ageCategories" | "other";
 
 type AdminHeaderProps = {
   activeSection: ActiveSection;
@@ -19,6 +19,7 @@ export default function AdminHeader({
     activeSection === "clubs" ? "Manajemen Klub" :
       activeSection === "coaches" ? "Manajemen Coach" :
         activeSection === "players" ? "Manajemen Pemain" : "Overview";
+  const resolvedPageTitle = activeSection === "ageCategories" ? "Manajemen Kategori Usia" : pageTitle;
   const displayName = name?.trim() || "Admin";
   const initials = displayName
     .split(/\s+/)
@@ -34,7 +35,7 @@ export default function AdminHeader({
           LIGA MUDA PESAWARAN
         </p>
         <h1 className="mt-1 truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
-          {pageTitle}
+          {resolvedPageTitle}
         </h1>
       </div>
 

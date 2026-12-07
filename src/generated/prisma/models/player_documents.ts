@@ -252,7 +252,7 @@ export type Player_documentsGroupByOutputType = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy: string | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -294,7 +294,7 @@ export type player_documentsWhereInput = {
   storageKey?: Prisma.StringFilter<"player_documents"> | string
   contentType?: Prisma.StringFilter<"player_documents"> | string
   sizeBytes?: Prisma.IntFilter<"player_documents"> | number
-  uploadedBy?: Prisma.UuidFilter<"player_documents"> | string
+  uploadedBy?: Prisma.UuidNullableFilter<"player_documents"> | string | null
   createdAt?: Prisma.DateTimeFilter<"player_documents"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"player_documents"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"player_documents"> | Date | string | null
@@ -305,7 +305,7 @@ export type player_documentsWhereInput = {
   coachCheckedAt?: Prisma.DateTimeNullableFilter<"player_documents"> | Date | string | null
   coachCheckedBy?: Prisma.UuidNullableFilter<"player_documents"> | string | null
   player?: Prisma.XOR<Prisma.Player_profilesScalarRelationFilter, Prisma.player_profilesWhereInput>
-  uploader?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  uploader?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   reviewer?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   coachChecker?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }
@@ -317,7 +317,7 @@ export type player_documentsOrderByWithRelationInput = {
   storageKey?: Prisma.SortOrder
   contentType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
-  uploadedBy?: Prisma.SortOrder
+  uploadedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -343,7 +343,7 @@ export type player_documentsWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumPlayerDocumentTypeFilter<"player_documents"> | $Enums.PlayerDocumentType
   contentType?: Prisma.StringFilter<"player_documents"> | string
   sizeBytes?: Prisma.IntFilter<"player_documents"> | number
-  uploadedBy?: Prisma.UuidFilter<"player_documents"> | string
+  uploadedBy?: Prisma.UuidNullableFilter<"player_documents"> | string | null
   createdAt?: Prisma.DateTimeFilter<"player_documents"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"player_documents"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"player_documents"> | Date | string | null
@@ -354,7 +354,7 @@ export type player_documentsWhereUniqueInput = Prisma.AtLeast<{
   coachCheckedAt?: Prisma.DateTimeNullableFilter<"player_documents"> | Date | string | null
   coachCheckedBy?: Prisma.UuidNullableFilter<"player_documents"> | string | null
   player?: Prisma.XOR<Prisma.Player_profilesScalarRelationFilter, Prisma.player_profilesWhereInput>
-  uploader?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  uploader?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   reviewer?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   coachChecker?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
 }, "id" | "storageKey">
@@ -366,7 +366,7 @@ export type player_documentsOrderByWithAggregationInput = {
   storageKey?: Prisma.SortOrder
   contentType?: Prisma.SortOrder
   sizeBytes?: Prisma.SortOrder
-  uploadedBy?: Prisma.SortOrder
+  uploadedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -393,7 +393,7 @@ export type player_documentsScalarWhereWithAggregatesInput = {
   storageKey?: Prisma.StringWithAggregatesFilter<"player_documents"> | string
   contentType?: Prisma.StringWithAggregatesFilter<"player_documents"> | string
   sizeBytes?: Prisma.IntWithAggregatesFilter<"player_documents"> | number
-  uploadedBy?: Prisma.UuidWithAggregatesFilter<"player_documents"> | string
+  uploadedBy?: Prisma.UuidNullableWithAggregatesFilter<"player_documents"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"player_documents"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"player_documents"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"player_documents"> | Date | string | null
@@ -419,7 +419,7 @@ export type player_documentsCreateInput = {
   reviewedAt?: Date | string | null
   coachCheckedAt?: Date | string | null
   player: Prisma.player_profilesCreateNestedOneWithoutDocumentsInput
-  uploader: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
+  uploader?: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
   reviewer?: Prisma.usersCreateNestedOneWithoutReviewedPlayerDocumentsInput
   coachChecker?: Prisma.usersCreateNestedOneWithoutCheckedPlayerDocumentsInput
 }
@@ -431,7 +431,7 @@ export type player_documentsUncheckedCreateInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -457,7 +457,7 @@ export type player_documentsUpdateInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coachCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   player?: Prisma.player_profilesUpdateOneRequiredWithoutDocumentsNestedInput
-  uploader?: Prisma.usersUpdateOneRequiredWithoutUploadedPlayerDocumentsNestedInput
+  uploader?: Prisma.usersUpdateOneWithoutUploadedPlayerDocumentsNestedInput
   reviewer?: Prisma.usersUpdateOneWithoutReviewedPlayerDocumentsNestedInput
   coachChecker?: Prisma.usersUpdateOneWithoutCheckedPlayerDocumentsNestedInput
 }
@@ -469,7 +469,7 @@ export type player_documentsUncheckedUpdateInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -488,7 +488,7 @@ export type player_documentsCreateManyInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -522,7 +522,7 @@ export type player_documentsUncheckedUpdateManyInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -853,7 +853,7 @@ export type player_documentsCreateWithoutReviewerInput = {
   reviewedAt?: Date | string | null
   coachCheckedAt?: Date | string | null
   player: Prisma.player_profilesCreateNestedOneWithoutDocumentsInput
-  uploader: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
+  uploader?: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
   coachChecker?: Prisma.usersCreateNestedOneWithoutCheckedPlayerDocumentsInput
 }
 
@@ -864,7 +864,7 @@ export type player_documentsUncheckedCreateWithoutReviewerInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -899,7 +899,7 @@ export type player_documentsCreateWithoutCoachCheckerInput = {
   reviewedAt?: Date | string | null
   coachCheckedAt?: Date | string | null
   player: Prisma.player_profilesCreateNestedOneWithoutDocumentsInput
-  uploader: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
+  uploader?: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
   reviewer?: Prisma.usersCreateNestedOneWithoutReviewedPlayerDocumentsInput
 }
 
@@ -910,7 +910,7 @@ export type player_documentsUncheckedCreateWithoutCoachCheckerInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -957,7 +957,7 @@ export type player_documentsScalarWhereInput = {
   storageKey?: Prisma.StringFilter<"player_documents"> | string
   contentType?: Prisma.StringFilter<"player_documents"> | string
   sizeBytes?: Prisma.IntFilter<"player_documents"> | number
-  uploadedBy?: Prisma.UuidFilter<"player_documents"> | string
+  uploadedBy?: Prisma.UuidNullableFilter<"player_documents"> | string | null
   createdAt?: Prisma.DateTimeFilter<"player_documents"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"player_documents"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"player_documents"> | Date | string | null
@@ -1014,7 +1014,7 @@ export type player_documentsCreateWithoutPlayerInput = {
   reviewNote?: string | null
   reviewedAt?: Date | string | null
   coachCheckedAt?: Date | string | null
-  uploader: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
+  uploader?: Prisma.usersCreateNestedOneWithoutUploadedPlayerDocumentsInput
   reviewer?: Prisma.usersCreateNestedOneWithoutReviewedPlayerDocumentsInput
   coachChecker?: Prisma.usersCreateNestedOneWithoutCheckedPlayerDocumentsInput
 }
@@ -1025,7 +1025,7 @@ export type player_documentsUncheckedCreateWithoutPlayerInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1088,7 +1088,7 @@ export type player_documentsCreateManyReviewerInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1106,7 +1106,7 @@ export type player_documentsCreateManyCoachCheckerInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1185,7 +1185,7 @@ export type player_documentsUpdateWithoutReviewerInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coachCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   player?: Prisma.player_profilesUpdateOneRequiredWithoutDocumentsNestedInput
-  uploader?: Prisma.usersUpdateOneRequiredWithoutUploadedPlayerDocumentsNestedInput
+  uploader?: Prisma.usersUpdateOneWithoutUploadedPlayerDocumentsNestedInput
   coachChecker?: Prisma.usersUpdateOneWithoutCheckedPlayerDocumentsNestedInput
 }
 
@@ -1196,7 +1196,7 @@ export type player_documentsUncheckedUpdateWithoutReviewerInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1214,7 +1214,7 @@ export type player_documentsUncheckedUpdateManyWithoutReviewerInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1239,7 +1239,7 @@ export type player_documentsUpdateWithoutCoachCheckerInput = {
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coachCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   player?: Prisma.player_profilesUpdateOneRequiredWithoutDocumentsNestedInput
-  uploader?: Prisma.usersUpdateOneRequiredWithoutUploadedPlayerDocumentsNestedInput
+  uploader?: Prisma.usersUpdateOneWithoutUploadedPlayerDocumentsNestedInput
   reviewer?: Prisma.usersUpdateOneWithoutReviewedPlayerDocumentsNestedInput
 }
 
@@ -1250,7 +1250,7 @@ export type player_documentsUncheckedUpdateWithoutCoachCheckerInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1268,7 +1268,7 @@ export type player_documentsUncheckedUpdateManyWithoutCoachCheckerInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1285,7 +1285,7 @@ export type player_documentsCreateManyPlayerInput = {
   storageKey: string
   contentType: string
   sizeBytes: number
-  uploadedBy: string
+  uploadedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1310,7 +1310,7 @@ export type player_documentsUpdateWithoutPlayerInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coachCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  uploader?: Prisma.usersUpdateOneRequiredWithoutUploadedPlayerDocumentsNestedInput
+  uploader?: Prisma.usersUpdateOneWithoutUploadedPlayerDocumentsNestedInput
   reviewer?: Prisma.usersUpdateOneWithoutReviewedPlayerDocumentsNestedInput
   coachChecker?: Prisma.usersUpdateOneWithoutCheckedPlayerDocumentsNestedInput
 }
@@ -1321,7 +1321,7 @@ export type player_documentsUncheckedUpdateWithoutPlayerInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1339,7 +1339,7 @@ export type player_documentsUncheckedUpdateManyWithoutPlayerInput = {
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  uploadedBy?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1371,7 +1371,7 @@ export type player_documentsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   coachCheckedAt?: boolean
   coachCheckedBy?: boolean
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.player_documents$uploaderArgs<ExtArgs>
   reviewer?: boolean | Prisma.player_documents$reviewerArgs<ExtArgs>
   coachChecker?: boolean | Prisma.player_documents$coachCheckerArgs<ExtArgs>
 }, ExtArgs["result"]["player_documents"]>
@@ -1394,7 +1394,7 @@ export type player_documentsSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   coachCheckedAt?: boolean
   coachCheckedBy?: boolean
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.player_documents$uploaderArgs<ExtArgs>
   reviewer?: boolean | Prisma.player_documents$reviewerArgs<ExtArgs>
   coachChecker?: boolean | Prisma.player_documents$coachCheckerArgs<ExtArgs>
 }, ExtArgs["result"]["player_documents"]>
@@ -1417,7 +1417,7 @@ export type player_documentsSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   coachCheckedAt?: boolean
   coachCheckedBy?: boolean
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.player_documents$uploaderArgs<ExtArgs>
   reviewer?: boolean | Prisma.player_documents$reviewerArgs<ExtArgs>
   coachChecker?: boolean | Prisma.player_documents$coachCheckerArgs<ExtArgs>
 }, ExtArgs["result"]["player_documents"]>
@@ -1444,19 +1444,19 @@ export type player_documentsSelectScalar = {
 export type player_documentsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "playerId" | "type" | "storageKey" | "contentType" | "sizeBytes" | "uploadedBy" | "createdAt" | "updatedAt" | "deletedAt" | "status" | "reviewNote" | "reviewedAt" | "reviewedBy" | "coachCheckedAt" | "coachCheckedBy", ExtArgs["result"]["player_documents"]>
 export type player_documentsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.player_documents$uploaderArgs<ExtArgs>
   reviewer?: boolean | Prisma.player_documents$reviewerArgs<ExtArgs>
   coachChecker?: boolean | Prisma.player_documents$coachCheckerArgs<ExtArgs>
 }
 export type player_documentsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.player_documents$uploaderArgs<ExtArgs>
   reviewer?: boolean | Prisma.player_documents$reviewerArgs<ExtArgs>
   coachChecker?: boolean | Prisma.player_documents$coachCheckerArgs<ExtArgs>
 }
 export type player_documentsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   player?: boolean | Prisma.player_profilesDefaultArgs<ExtArgs>
-  uploader?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  uploader?: boolean | Prisma.player_documents$uploaderArgs<ExtArgs>
   reviewer?: boolean | Prisma.player_documents$reviewerArgs<ExtArgs>
   coachChecker?: boolean | Prisma.player_documents$coachCheckerArgs<ExtArgs>
 }
@@ -1465,7 +1465,7 @@ export type $player_documentsPayload<ExtArgs extends runtime.Types.Extensions.In
   name: "player_documents"
   objects: {
     player: Prisma.$player_profilesPayload<ExtArgs>
-    uploader: Prisma.$usersPayload<ExtArgs>
+    uploader: Prisma.$usersPayload<ExtArgs> | null
     reviewer: Prisma.$usersPayload<ExtArgs> | null
     coachChecker: Prisma.$usersPayload<ExtArgs> | null
   }
@@ -1476,7 +1476,7 @@ export type $player_documentsPayload<ExtArgs extends runtime.Types.Extensions.In
     storageKey: string
     contentType: string
     sizeBytes: number
-    uploadedBy: string
+    uploadedBy: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1881,7 +1881,7 @@ readonly fields: player_documentsFieldRefs;
 export interface Prisma__player_documentsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   player<T extends Prisma.player_profilesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.player_profilesDefaultArgs<ExtArgs>>): Prisma.Prisma__player_profilesClient<runtime.Types.Result.GetResult<Prisma.$player_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  uploader<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  uploader<T extends Prisma.player_documents$uploaderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.player_documents$uploaderArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewer<T extends Prisma.player_documents$reviewerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.player_documents$reviewerArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   coachChecker<T extends Prisma.player_documents$coachCheckerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.player_documents$coachCheckerArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -2327,6 +2327,25 @@ export type player_documentsDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many player_documents to delete.
    */
   limit?: number
+}
+
+/**
+ * player_documents.uploader
+ */
+export type player_documents$uploaderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

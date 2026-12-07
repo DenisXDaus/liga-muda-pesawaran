@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { getSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
+import PasswordInput from "@/components/ui/password-input";
+import { ValidationPopup } from "@/components/ui/validation-popup";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Masukkan alamat email yang valid.").max(254),
@@ -25,6 +27,12 @@ export default function LoginForm() {
   );
   const [loginError, setLoginError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [validationVersion, setValidationVersion] = useState(0);
+
+  function reportLoginError() {
+    setLoginError(true);
+    setValidationVersion((version) => version + 1);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,6 +45,7 @@ export default function LoginForm() {
         email: fieldErrors.email?.[0],
         password: fieldErrors.password?.[0],
       });
+      setValidationVersion((version) => version + 1);
       return;
     }
 
@@ -50,7 +59,7 @@ export default function LoginForm() {
       });
 
       if (!result || result.error || !result.ok) {
-        setLoginError(true);
+        reportLoginError();
         return;
       }
 
@@ -61,13 +70,13 @@ export default function LoginForm() {
           ? dashboardByRole[role as keyof typeof dashboardByRole]
           : null;
       if (!destination) {
-        setLoginError(true);
+        reportLoginError();
         return;
       }
 
       router.replace(destination);
     } catch {
-      setLoginError(true);
+      reportLoginError();
     } finally {
       setIsLoading(false);
     }
@@ -114,7 +123,7 @@ export default function LoginForm() {
         >
           Kata sandi
         </label>
-        <input
+        <PasswordInput
           autoComplete="current-password"
           className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={isLoading}
@@ -127,7 +136,6 @@ export default function LoginForm() {
           }}
           placeholder="Masukkan kata sandi"
           required
-          type="password"
           value={password}
           aria-invalid={Boolean(errors.password)}
           aria-describedby={errors.password ? "password-error" : undefined}
@@ -163,6 +171,7 @@ export default function LoginForm() {
           {isLoading ? "Memeriksa akun…" : "Masuk"}
         </span>{" "}
       </button>
+      <ValidationPopup fieldErrors={errors} message={loginError ? "Email atau kata sandi tidak sesuai. Periksa kembali lalu coba lagi." : null} trigger={validationVersion} />
     </form>
   );
 }

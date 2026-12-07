@@ -12,6 +12,9 @@ export const coachSchema = z.object({
   phone: optionalPhone,
   clubId: z.string().uuid("Pilih klub yang valid."),
   assignmentRole: z.nativeEnum(AssignmentRole),
+  ageCategoryIds: z.array(z.string().uuid("Pilih kategori usia yang valid."))
+    .min(1, "Pilih minimal satu kategori usia.")
+    .refine((ids) => new Set(ids).size === ids.length, "Kategori usia tidak boleh dipilih lebih dari sekali."),
 });
 
 export const createCoachSchema = coachSchema.extend({
