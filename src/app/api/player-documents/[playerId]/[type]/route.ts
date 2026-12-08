@@ -231,10 +231,16 @@ export async function PATCH(request: Request, { params }: RouteContext) {
         where: { playerId, type: documentType, deletedAt: null },
         select: { id: true, status: true, reviewNote: true, coachCheckedAt: true },
       });
-      if (!current) return false;
+      if (!current) return "missing" as const;
 
       if (parsed.data.action === "COACH_CHECK") {
-        await tx.player_documents.update({ where: { id: current.id }, data: { coachCheckedAt: new Date(), coachCheckedBy: access.actor.id } });
+        if (current.status !== PlayerDocumentStatus.PENDING) return "already-reviewed" as const;
+        if (current.coachCheckedAt) return "already-checked" as const;
+        const checked = await tx.player_documents.updateMany({
+          where: { id: current.id, status: PlayerDocumentStatus.PENDING, coachCheckedAt: null },
+          data: { coachCheckedAt: new Date(), coachCheckedBy: access.actor.id },
+        });
+        if (checked.count !== 1) return "already-checked" as const;
         await tx.audit_logs.create({
           data: {
             actorId: access.actor.id,
@@ -245,15 +251,17 @@ export async function PATCH(request: Request, { params }: RouteContext) {
             afterData: { coachChecked: true },
           },
         });
-        return true;
+        return "updated" as const;
       }
 
+      if (current.status !== PlayerDocumentStatus.PENDING) return "already-reviewed" as const;
       const status = parsed.data.action === "APPROVE" ? PlayerDocumentStatus.APPROVED : PlayerDocumentStatus.REJECTED;
       const reviewNote = parsed.data.action === "REJECT" ? parsed.data.note : null;
-      await tx.player_documents.update({
-        where: { id: current.id },
+      const reviewed = await tx.player_documents.updateMany({
+        where: { id: current.id, status: PlayerDocumentStatus.PENDING },
         data: { status, reviewNote, reviewedAt: new Date(), reviewedBy: access.actor.id },
       });
+      if (reviewed.count !== 1) return "already-reviewed" as const;
       await tx.audit_logs.create({
         data: {
           actorId: access.actor.id,
@@ -264,9 +272,11 @@ export async function PATCH(request: Request, { params }: RouteContext) {
           afterData: { status, reviewNote },
         },
       });
-      return true;
+      return "updated" as const;
     });
-    if (!updated) return error("Dokumen tidak ditemukan.", 404);
+    if (updated === "missing") return error("Dokumen tidak ditemukan.", 404);
+    if (updated === "already-reviewed") return error("Dokumen sudah diverifikasi. Unggah dokumen pengganti jika perlu pemeriksaan ulang.", 409);
+    if (updated === "already-checked") return error("Dokumen sudah ditandai diperiksa Coach.", 409);
   } catch {
     return error("Pemeriksaan dokumen belum berhasil disimpan.", 500);
   }
