@@ -2637,14 +2637,14 @@ export type ListEnumCompetitionStatusFieldRefInput<$PrismaModel> = FieldRefInput
  * Reference to a field of type 'MatchSystem'
  */
 export type EnumMatchSystemFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchSystem'>
-
+    
 
 
 /**
  * Reference to a field of type 'MatchSystem[]'
  */
 export type ListEnumMatchSystemFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MatchSystem[]'>
-
+    
 
 
 /**
