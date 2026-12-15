@@ -251,7 +251,11 @@ export const CompetitionsScalarFieldEnum = {
   drawPoints: 'drawPoints',
   lossPoints: 'lossPoints',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  description: 'description',
+  matchSystem: 'matchSystem',
+  registrationStartAt: 'registrationStartAt',
+  registrationEndAt: 'registrationEndAt'
 } as const
 
 export type CompetitionsScalarFieldEnum = (typeof CompetitionsScalarFieldEnum)[keyof typeof CompetitionsScalarFieldEnum]
@@ -262,6 +266,9 @@ export const Competition_clubsScalarFieldEnum = {
   competitionId: 'competitionId',
   clubId: 'clubId',
   status: 'status',
+  rejectionReason: 'rejectionReason',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
   registeredAt: 'registeredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -281,6 +288,9 @@ export const Competition_playersScalarFieldEnum = {
   registeredAt: 'registeredAt',
   ageAtRegistration: 'ageAtRegistration',
   status: 'status',
+  rejectionReason: 'rejectionReason',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

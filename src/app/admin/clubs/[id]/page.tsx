@@ -242,16 +242,16 @@ async function ClubDetailContent({ params, searchParams }: ClubDetailPageProps) 
             <EmptyState message="Klub ini belum terdaftar pada kompetisi mana pun." />
           ) : (
             <div className="space-y-3">
-              {club.entries.map((entry, index) => (
+              {club.entries.map((entry) => (
                 <article
-                  key={`${entry.competition.name}-${entry.competition.season.name}-${index}`}
+                  key={entry.id}
                   className="rounded-xl border border-slate-100 bg-slate-50/70 p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-slate-800">
+                      <Link className="text-sm font-semibold text-slate-800 hover:text-emerald-800 hover:underline" href={`/admin/competitions/${entry.competition.id}`}>
                         {entry.competition.name}
-                      </h3>
+                      </Link>
                       <p className="mt-1 text-xs text-slate-500">
                         {entry.competition.season.name}{" "}
                         <span aria-hidden="true">·</span>{" "}

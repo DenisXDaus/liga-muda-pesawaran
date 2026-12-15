@@ -8,7 +8,7 @@ export async function getAdminDashboardData() {
   const admin = await requireRole(UserRole.ADMIN);
 
   const [clubCount, activeClubCount, inactiveClubCount, playerCount, coachCount, competitionCount, matchCount, auditLogs] =
-    await prisma.$transaction([
+    await Promise.all([
       prisma.clubs.count(),
       prisma.clubs.count({ where: { isActive: true } }),
       prisma.clubs.count({ where: { isActive: false } }),

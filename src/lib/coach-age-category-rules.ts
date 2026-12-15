@@ -6,6 +6,7 @@ export type CoachAgeCategoryCode = string;
 export type CoachAssignmentAgeScope = {
   clubId: string;
   ageCategories: {
+    id?: string;
     code: string | null;
     name: string;
     minAge: number;

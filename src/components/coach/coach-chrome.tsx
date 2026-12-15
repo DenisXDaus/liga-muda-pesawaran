@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 const navigation = [
   { href: "/coach", label: "Dashboard", shortLabel: "Beranda", icon: "home" },
+  { href: "/coach/competitions", label: "Pendaftaran Kompetisi", shortLabel: "Kompetisi", icon: "competitions" },
   { href: "/coach/players", label: "Pemain", shortLabel: "Pemain", icon: "players" },
   { href: "/coach/profile", label: "Profil saya", shortLabel: "Profil", icon: "profile" },
 ] as const;
@@ -109,7 +110,7 @@ export default function CoachChrome({
       </div>
 
       <nav aria-label="Navigasi Coach" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] shadow-[0_-8px_24px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-3 gap-1">
+        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
           {navigation.map((item) => {
             const active = isActivePath(pathname, item.href);
             return (
@@ -151,6 +152,7 @@ function Avatar({ initials, small = false }: { initials: string; small?: boolean
 function NavIcon({ name }: { name: (typeof navigation)[number]["icon"] }) {
   const paths = {
     home: "m3 9 9-7 9 7v11a1 1 0 0 1-1 1h-6v-7H10v7H4a1 1 0 0 1-1-1z",
+    competitions: "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 0 1-10 0V4z M7 6H4v2a4 4 0 0 0 4 4 M17 6h3v2a4 4 0 0 1-4 4",
     players: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7-3h6m-3-3v6",
     profile: "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
   };
@@ -164,6 +166,8 @@ function isActivePath(pathname: string, href: string) {
 
 function getPageTitle(pathname: string) {
   if (pathname === "/coach") return "Dashboard";
+  if (pathname === "/coach/competitions") return "Pendaftaran Kompetisi";
+  if (pathname.startsWith("/coach/competitions/")) return "Detail kompetisi";
   if (pathname === "/coach/players") return "Pemain";
   if (pathname === "/coach/players/new") return "Tambah pemain";
   if (pathname.endsWith("/edit")) return "Edit pemain";

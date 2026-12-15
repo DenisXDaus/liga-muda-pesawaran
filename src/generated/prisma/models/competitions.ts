@@ -49,6 +49,10 @@ export type CompetitionsMinAggregateOutputType = {
   lossPoints: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  description: string | null
+  matchSystem: $Enums.MatchSystem | null
+  registrationStartAt: Date | null
+  registrationEndAt: Date | null
 }
 
 export type CompetitionsMaxAggregateOutputType = {
@@ -62,6 +66,10 @@ export type CompetitionsMaxAggregateOutputType = {
   lossPoints: number | null
   createdAt: Date | null
   updatedAt: Date | null
+  description: string | null
+  matchSystem: $Enums.MatchSystem | null
+  registrationStartAt: Date | null
+  registrationEndAt: Date | null
 }
 
 export type CompetitionsCountAggregateOutputType = {
@@ -75,6 +83,10 @@ export type CompetitionsCountAggregateOutputType = {
   lossPoints: number
   createdAt: number
   updatedAt: number
+  description: number
+  matchSystem: number
+  registrationStartAt: number
+  registrationEndAt: number
   _all: number
 }
 
@@ -102,6 +114,10 @@ export type CompetitionsMinAggregateInputType = {
   lossPoints?: true
   createdAt?: true
   updatedAt?: true
+  description?: true
+  matchSystem?: true
+  registrationStartAt?: true
+  registrationEndAt?: true
 }
 
 export type CompetitionsMaxAggregateInputType = {
@@ -115,6 +131,10 @@ export type CompetitionsMaxAggregateInputType = {
   lossPoints?: true
   createdAt?: true
   updatedAt?: true
+  description?: true
+  matchSystem?: true
+  registrationStartAt?: true
+  registrationEndAt?: true
 }
 
 export type CompetitionsCountAggregateInputType = {
@@ -128,6 +148,10 @@ export type CompetitionsCountAggregateInputType = {
   lossPoints?: true
   createdAt?: true
   updatedAt?: true
+  description?: true
+  matchSystem?: true
+  registrationStartAt?: true
+  registrationEndAt?: true
   _all?: true
 }
 
@@ -228,6 +252,10 @@ export type CompetitionsGroupByOutputType = {
   lossPoints: number
   createdAt: Date
   updatedAt: Date
+  description: string | null
+  matchSystem: $Enums.MatchSystem
+  registrationStartAt: Date | null
+  registrationEndAt: Date | null
   _count: CompetitionsCountAggregateOutputType | null
   _avg: CompetitionsAvgAggregateOutputType | null
   _sum: CompetitionsSumAggregateOutputType | null
@@ -264,6 +292,10 @@ export type competitionsWhereInput = {
   lossPoints?: Prisma.IntFilter<"competitions"> | number
   createdAt?: Prisma.DateTimeFilter<"competitions"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"competitions"> | Date | string
+  description?: Prisma.StringNullableFilter<"competitions"> | string | null
+  matchSystem?: Prisma.EnumMatchSystemFilter<"competitions"> | $Enums.MatchSystem
+  registrationStartAt?: Prisma.DateTimeNullableFilter<"competitions"> | Date | string | null
+  registrationEndAt?: Prisma.DateTimeNullableFilter<"competitions"> | Date | string | null
   season?: Prisma.XOR<Prisma.SeasonsScalarRelationFilter, Prisma.seasonsWhereInput>
   ageCategory?: Prisma.XOR<Prisma.Age_categoriesScalarRelationFilter, Prisma.age_categoriesWhereInput>
   clubs?: Prisma.Competition_clubsListRelationFilter
@@ -284,6 +316,10 @@ export type competitionsOrderByWithRelationInput = {
   lossPoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  matchSystem?: Prisma.SortOrder
+  registrationStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  registrationEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   season?: Prisma.seasonsOrderByWithRelationInput
   ageCategory?: Prisma.age_categoriesOrderByWithRelationInput
   clubs?: Prisma.competition_clubsOrderByRelationAggregateInput
@@ -309,6 +345,10 @@ export type competitionsWhereUniqueInput = Prisma.AtLeast<{
   lossPoints?: Prisma.IntFilter<"competitions"> | number
   createdAt?: Prisma.DateTimeFilter<"competitions"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"competitions"> | Date | string
+  description?: Prisma.StringNullableFilter<"competitions"> | string | null
+  matchSystem?: Prisma.EnumMatchSystemFilter<"competitions"> | $Enums.MatchSystem
+  registrationStartAt?: Prisma.DateTimeNullableFilter<"competitions"> | Date | string | null
+  registrationEndAt?: Prisma.DateTimeNullableFilter<"competitions"> | Date | string | null
   season?: Prisma.XOR<Prisma.SeasonsScalarRelationFilter, Prisma.seasonsWhereInput>
   ageCategory?: Prisma.XOR<Prisma.Age_categoriesScalarRelationFilter, Prisma.age_categoriesWhereInput>
   clubs?: Prisma.Competition_clubsListRelationFilter
@@ -329,6 +369,10 @@ export type competitionsOrderByWithAggregationInput = {
   lossPoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  description?: Prisma.SortOrderInput | Prisma.SortOrder
+  matchSystem?: Prisma.SortOrder
+  registrationStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  registrationEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.competitionsCountOrderByAggregateInput
   _avg?: Prisma.competitionsAvgOrderByAggregateInput
   _max?: Prisma.competitionsMaxOrderByAggregateInput
@@ -350,6 +394,10 @@ export type competitionsScalarWhereWithAggregatesInput = {
   lossPoints?: Prisma.IntWithAggregatesFilter<"competitions"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"competitions"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"competitions"> | Date | string
+  description?: Prisma.StringNullableWithAggregatesFilter<"competitions"> | string | null
+  matchSystem?: Prisma.EnumMatchSystemWithAggregatesFilter<"competitions"> | $Enums.MatchSystem
+  registrationStartAt?: Prisma.DateTimeNullableWithAggregatesFilter<"competitions"> | Date | string | null
+  registrationEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"competitions"> | Date | string | null
 }
 
 export type competitionsCreateInput = {
@@ -361,6 +409,10 @@ export type competitionsCreateInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
@@ -381,6 +433,10 @@ export type competitionsUncheckedCreateInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
@@ -397,6 +453,10 @@ export type competitionsUpdateInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
@@ -417,6 +477,10 @@ export type competitionsUncheckedUpdateInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -435,6 +499,10 @@ export type competitionsCreateManyInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
 }
 
 export type competitionsUpdateManyMutationInput = {
@@ -446,6 +514,10 @@ export type competitionsUpdateManyMutationInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type competitionsUncheckedUpdateManyInput = {
@@ -459,6 +531,10 @@ export type competitionsUncheckedUpdateManyInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CompetitionsListRelationFilter = {
@@ -492,6 +568,10 @@ export type competitionsCountOrderByAggregateInput = {
   lossPoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  matchSystem?: Prisma.SortOrder
+  registrationStartAt?: Prisma.SortOrder
+  registrationEndAt?: Prisma.SortOrder
 }
 
 export type competitionsAvgOrderByAggregateInput = {
@@ -511,6 +591,10 @@ export type competitionsMaxOrderByAggregateInput = {
   lossPoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  matchSystem?: Prisma.SortOrder
+  registrationStartAt?: Prisma.SortOrder
+  registrationEndAt?: Prisma.SortOrder
 }
 
 export type competitionsMinOrderByAggregateInput = {
@@ -524,6 +608,10 @@ export type competitionsMinOrderByAggregateInput = {
   lossPoints?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  matchSystem?: Prisma.SortOrder
+  registrationStartAt?: Prisma.SortOrder
+  registrationEndAt?: Prisma.SortOrder
 }
 
 export type competitionsSumOrderByAggregateInput = {
@@ -625,6 +713,10 @@ export type EnumCompetitionStatusFieldUpdateOperationsInput = {
   set?: $Enums.CompetitionStatus
 }
 
+export type EnumMatchSystemFieldUpdateOperationsInput = {
+  set?: $Enums.MatchSystem
+}
+
 export type competitionsCreateNestedOneWithoutClubsInput = {
   create?: Prisma.XOR<Prisma.competitionsCreateWithoutClubsInput, Prisma.competitionsUncheckedCreateWithoutClubsInput>
   connectOrCreate?: Prisma.competitionsCreateOrConnectWithoutClubsInput
@@ -704,6 +796,10 @@ export type competitionsCreateWithoutAgeCategoryInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersCreateNestedManyWithoutCompetitionInput
@@ -722,6 +818,10 @@ export type competitionsUncheckedCreateWithoutAgeCategoryInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
@@ -769,6 +869,10 @@ export type competitionsScalarWhereInput = {
   lossPoints?: Prisma.IntFilter<"competitions"> | number
   createdAt?: Prisma.DateTimeFilter<"competitions"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"competitions"> | Date | string
+  description?: Prisma.StringNullableFilter<"competitions"> | string | null
+  matchSystem?: Prisma.EnumMatchSystemFilter<"competitions"> | $Enums.MatchSystem
+  registrationStartAt?: Prisma.DateTimeNullableFilter<"competitions"> | Date | string | null
+  registrationEndAt?: Prisma.DateTimeNullableFilter<"competitions"> | Date | string | null
 }
 
 export type competitionsCreateWithoutSeasonInput = {
@@ -780,6 +884,10 @@ export type competitionsCreateWithoutSeasonInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersCreateNestedManyWithoutCompetitionInput
@@ -798,6 +906,10 @@ export type competitionsUncheckedCreateWithoutSeasonInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
@@ -840,6 +952,10 @@ export type competitionsCreateWithoutClubsInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   players?: Prisma.competition_playersCreateNestedManyWithoutCompetitionInput
@@ -859,6 +975,10 @@ export type competitionsUncheckedCreateWithoutClubsInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
   standings?: Prisma.standingsUncheckedCreateNestedManyWithoutCompetitionInput
@@ -890,6 +1010,10 @@ export type competitionsUpdateWithoutClubsInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   players?: Prisma.competition_playersUpdateManyWithoutCompetitionNestedInput
@@ -909,6 +1033,10 @@ export type competitionsUncheckedUpdateWithoutClubsInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
   standings?: Prisma.standingsUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -924,6 +1052,10 @@ export type competitionsCreateWithoutPlayersInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
@@ -943,6 +1075,10 @@ export type competitionsUncheckedCreateWithoutPlayersInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
   standings?: Prisma.standingsUncheckedCreateNestedManyWithoutCompetitionInput
@@ -974,6 +1110,10 @@ export type competitionsUpdateWithoutPlayersInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
@@ -993,6 +1133,10 @@ export type competitionsUncheckedUpdateWithoutPlayersInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
   standings?: Prisma.standingsUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -1008,6 +1152,10 @@ export type competitionsCreateWithoutMatchesInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
@@ -1027,6 +1175,10 @@ export type competitionsUncheckedCreateWithoutMatchesInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   standings?: Prisma.standingsUncheckedCreateNestedManyWithoutCompetitionInput
@@ -1058,6 +1210,10 @@ export type competitionsUpdateWithoutMatchesInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
@@ -1077,6 +1233,10 @@ export type competitionsUncheckedUpdateWithoutMatchesInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   standings?: Prisma.standingsUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -1092,6 +1252,10 @@ export type competitionsCreateWithoutStandingsInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
@@ -1111,6 +1275,10 @@ export type competitionsUncheckedCreateWithoutStandingsInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
@@ -1142,6 +1310,10 @@ export type competitionsUpdateWithoutStandingsInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
@@ -1161,6 +1333,10 @@ export type competitionsUncheckedUpdateWithoutStandingsInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -1176,6 +1352,10 @@ export type competitionsCreateWithoutAdjustmentsInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   season: Prisma.seasonsCreateNestedOneWithoutCompetitionsInput
   ageCategory: Prisma.age_categoriesCreateNestedOneWithoutCompetitionsInput
   clubs?: Prisma.competition_clubsCreateNestedManyWithoutCompetitionInput
@@ -1195,6 +1375,10 @@ export type competitionsUncheckedCreateWithoutAdjustmentsInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
   clubs?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutCompetitionInput
   players?: Prisma.competition_playersUncheckedCreateNestedManyWithoutCompetitionInput
   matches?: Prisma.matchesUncheckedCreateNestedManyWithoutCompetitionInput
@@ -1226,6 +1410,10 @@ export type competitionsUpdateWithoutAdjustmentsInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
@@ -1245,6 +1433,10 @@ export type competitionsUncheckedUpdateWithoutAdjustmentsInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -1261,6 +1453,10 @@ export type competitionsCreateManyAgeCategoryInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
 }
 
 export type competitionsUpdateWithoutAgeCategoryInput = {
@@ -1272,6 +1468,10 @@ export type competitionsUpdateWithoutAgeCategoryInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   season?: Prisma.seasonsUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUpdateManyWithoutCompetitionNestedInput
@@ -1290,6 +1490,10 @@ export type competitionsUncheckedUpdateWithoutAgeCategoryInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -1307,6 +1511,10 @@ export type competitionsUncheckedUpdateManyWithoutAgeCategoryInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type competitionsCreateManySeasonInput = {
@@ -1319,6 +1527,10 @@ export type competitionsCreateManySeasonInput = {
   lossPoints?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  description?: string | null
+  matchSystem?: $Enums.MatchSystem
+  registrationStartAt?: Date | string | null
+  registrationEndAt?: Date | string | null
 }
 
 export type competitionsUpdateWithoutSeasonInput = {
@@ -1330,6 +1542,10 @@ export type competitionsUpdateWithoutSeasonInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ageCategory?: Prisma.age_categoriesUpdateOneRequiredWithoutCompetitionsNestedInput
   clubs?: Prisma.competition_clubsUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUpdateManyWithoutCompetitionNestedInput
@@ -1348,6 +1564,10 @@ export type competitionsUncheckedUpdateWithoutSeasonInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   clubs?: Prisma.competition_clubsUncheckedUpdateManyWithoutCompetitionNestedInput
   players?: Prisma.competition_playersUncheckedUpdateManyWithoutCompetitionNestedInput
   matches?: Prisma.matchesUncheckedUpdateManyWithoutCompetitionNestedInput
@@ -1365,6 +1585,10 @@ export type competitionsUncheckedUpdateManyWithoutSeasonInput = {
   lossPoints?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  matchSystem?: Prisma.EnumMatchSystemFieldUpdateOperationsInput | $Enums.MatchSystem
+  registrationStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1445,6 +1669,10 @@ export type competitionsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   lossPoints?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  description?: boolean
+  matchSystem?: boolean
+  registrationStartAt?: boolean
+  registrationEndAt?: boolean
   season?: boolean | Prisma.seasonsDefaultArgs<ExtArgs>
   ageCategory?: boolean | Prisma.age_categoriesDefaultArgs<ExtArgs>
   clubs?: boolean | Prisma.competitions$clubsArgs<ExtArgs>
@@ -1466,6 +1694,10 @@ export type competitionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   lossPoints?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  description?: boolean
+  matchSystem?: boolean
+  registrationStartAt?: boolean
+  registrationEndAt?: boolean
   season?: boolean | Prisma.seasonsDefaultArgs<ExtArgs>
   ageCategory?: boolean | Prisma.age_categoriesDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["competitions"]>
@@ -1481,6 +1713,10 @@ export type competitionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   lossPoints?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  description?: boolean
+  matchSystem?: boolean
+  registrationStartAt?: boolean
+  registrationEndAt?: boolean
   season?: boolean | Prisma.seasonsDefaultArgs<ExtArgs>
   ageCategory?: boolean | Prisma.age_categoriesDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["competitions"]>
@@ -1496,9 +1732,13 @@ export type competitionsSelectScalar = {
   lossPoints?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  description?: boolean
+  matchSystem?: boolean
+  registrationStartAt?: boolean
+  registrationEndAt?: boolean
 }
 
-export type competitionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "seasonId" | "ageCategoryId" | "name" | "status" | "winPoints" | "drawPoints" | "lossPoints" | "createdAt" | "updatedAt", ExtArgs["result"]["competitions"]>
+export type competitionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "seasonId" | "ageCategoryId" | "name" | "status" | "winPoints" | "drawPoints" | "lossPoints" | "createdAt" | "updatedAt" | "description" | "matchSystem" | "registrationStartAt" | "registrationEndAt", ExtArgs["result"]["competitions"]>
 export type competitionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   season?: boolean | Prisma.seasonsDefaultArgs<ExtArgs>
   ageCategory?: boolean | Prisma.age_categoriesDefaultArgs<ExtArgs>
@@ -1540,6 +1780,10 @@ export type $competitionsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     lossPoints: number
     createdAt: Date
     updatedAt: Date
+    description: string | null
+    matchSystem: $Enums.MatchSystem
+    registrationStartAt: Date | null
+    registrationEndAt: Date | null
   }, ExtArgs["result"]["competitions"]>
   composites: {}
 }
@@ -1980,6 +2224,10 @@ export interface competitionsFieldRefs {
   readonly lossPoints: Prisma.FieldRef<"competitions", 'Int'>
   readonly createdAt: Prisma.FieldRef<"competitions", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"competitions", 'DateTime'>
+  readonly description: Prisma.FieldRef<"competitions", 'String'>
+  readonly matchSystem: Prisma.FieldRef<"competitions", 'MatchSystem'>
+  readonly registrationStartAt: Prisma.FieldRef<"competitions", 'DateTime'>
+  readonly registrationEndAt: Prisma.FieldRef<"competitions", 'DateTime'>
 }
     
 

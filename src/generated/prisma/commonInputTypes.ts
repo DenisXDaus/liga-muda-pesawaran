@@ -348,6 +348,13 @@ export type EnumCompetitionStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumCompetitionStatusFilter<$PrismaModel> | $Enums.CompetitionStatus
 }
 
+export type EnumMatchSystemFilter<$PrismaModel = never> = {
+  equals?: $Enums.MatchSystem | Prisma.EnumMatchSystemFieldRefInput<$PrismaModel>
+  in?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMatchSystemFilter<$PrismaModel> | $Enums.MatchSystem
+}
+
 export type EnumCompetitionStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.CompetitionStatus | Prisma.EnumCompetitionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.CompetitionStatus[] | Prisma.ListEnumCompetitionStatusFieldRefInput<$PrismaModel>
@@ -356,6 +363,16 @@ export type EnumCompetitionStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCompetitionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCompetitionStatusFilter<$PrismaModel>
+}
+
+export type EnumMatchSystemWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MatchSystem | Prisma.EnumMatchSystemFieldRefInput<$PrismaModel>
+  in?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMatchSystemWithAggregatesFilter<$PrismaModel> | $Enums.MatchSystem
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMatchSystemFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMatchSystemFilter<$PrismaModel>
 }
 
 export type EnumRegistrationStatusFilter<$PrismaModel = never> = {
@@ -871,6 +888,13 @@ export type NestedEnumCompetitionStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumCompetitionStatusFilter<$PrismaModel> | $Enums.CompetitionStatus
 }
 
+export type NestedEnumMatchSystemFilter<$PrismaModel = never> = {
+  equals?: $Enums.MatchSystem | Prisma.EnumMatchSystemFieldRefInput<$PrismaModel>
+  in?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMatchSystemFilter<$PrismaModel> | $Enums.MatchSystem
+}
+
 export type NestedEnumCompetitionStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.CompetitionStatus | Prisma.EnumCompetitionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.CompetitionStatus[] | Prisma.ListEnumCompetitionStatusFieldRefInput<$PrismaModel>
@@ -879,6 +903,16 @@ export type NestedEnumCompetitionStatusWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCompetitionStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCompetitionStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumMatchSystemWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MatchSystem | Prisma.EnumMatchSystemFieldRefInput<$PrismaModel>
+  in?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MatchSystem[] | Prisma.ListEnumMatchSystemFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMatchSystemWithAggregatesFilter<$PrismaModel> | $Enums.MatchSystem
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMatchSystemFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMatchSystemFilter<$PrismaModel>
 }
 
 export type NestedEnumRegistrationStatusFilter<$PrismaModel = never> = {

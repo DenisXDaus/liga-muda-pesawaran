@@ -28,6 +28,10 @@ enum CompetitionStatus {
   CANCELLED
 }
 
+enum MatchSystem {
+  DOUBLE_ROUND_ROBIN
+}
+
 enum RegistrationStatus {
   PENDING
   APPROVED
@@ -36,6 +40,9 @@ enum RegistrationStatus {
 }
 
 enum CompetitionPlayerStatus {
+  PENDING
+  APPROVED
+  REJECTED
   ACTIVE
   SUSPENDED
   WITHDRAWN
@@ -142,8 +149,8 @@ model coach_assignments {
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
 
-  coach coach_profiles @relation(fields: [coachId], references: [id], onDelete: Cascade)
-  club  clubs          @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  coach         coach_profiles                    @relation(fields: [coachId], references: [id], onDelete: Cascade)
+  club          clubs                             @relation(fields: [clubId], references: [id], onDelete: Cascade)
   ageCategories coach_assignment_age_categories[]
 
   // Enforced by a PostgreSQL partial unique index in migration; only one row per Coach may have endedAt IS NULL.
@@ -252,8 +259,8 @@ model age_categories {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  competitions  competitions[]
-  assignments   coach_assignment_age_categories[]
+  competitions competitions[]
+  assignments  coach_assignment_age_categories[]
 
   @@index([minAge, maxAge])
 }
@@ -286,16 +293,20 @@ model seasons {
 }
 
 model competitions {
-  id            String            @id @default(uuid()) @db.Uuid
-  seasonId      String            @db.Uuid
-  ageCategoryId String            @db.Uuid
-  name          String
-  status        CompetitionStatus @default(DRAFT)
-  winPoints     Int               @default(3)
-  drawPoints    Int               @default(1)
-  lossPoints    Int               @default(0)
-  createdAt     DateTime          @default(now())
-  updatedAt     DateTime          @updatedAt
+  id                  String            @id @default(uuid()) @db.Uuid
+  seasonId            String            @db.Uuid
+  ageCategoryId       String            @db.Uuid
+  name                String
+  status              CompetitionStatus @default(DRAFT)
+  winPoints           Int               @default(3)
+  drawPoints          Int               @default(1)
+  lossPoints          Int               @default(0)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  description         String?           @db.Text
+  matchSystem         MatchSystem       @default(DOUBLE_ROUND_ROBIN)
+  registrationStartAt DateTime?         @db.Date
+  registrationEndAt   DateTime?         @db.Date
 
   season      seasons                @relation(fields: [seasonId], references: [id], onDelete: Restrict)
   ageCategory age_categories         @relation(fields: [ageCategoryId], references: [id], onDelete: Restrict)
@@ -311,15 +322,18 @@ model competitions {
 }
 
 model competition_clubs {
-  id            String             @id @default(uuid()) @db.Uuid
-  competitionId String             @db.Uuid
-  clubId        String             @db.Uuid
-  status        RegistrationStatus @default(PENDING)
-  registeredAt  DateTime           @default(now())
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
+  id              String             @id @default(uuid()) @db.Uuid
+  competitionId   String             @db.Uuid
+  clubId          String             @db.Uuid
+  status          RegistrationStatus @default(PENDING)
+  rejectionReason String?            @db.Text
+  reviewedAt      DateTime?
+  reviewedBy      String?            @db.Uuid
+  registeredAt    DateTime           @default(now())
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
 
-  competition competitions           @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  competition competitions           @relation(fields: [competitionId], references: [id], onDelete: Restrict)
   club        clubs                  @relation(fields: [clubId], references: [id], onDelete: Restrict)
   players     competition_players[]
   homeMatches matches[]              @relation("HomeEntry")
@@ -343,12 +357,15 @@ model competition_players {
   jerseyNumber      Int?
   registeredAt      DateTime                @default(now())
   ageAtRegistration Int
-  status            CompetitionPlayerStatus @default(ACTIVE)
+  status            CompetitionPlayerStatus @default(PENDING)
+  rejectionReason   String?                 @db.Text
+  reviewedAt        DateTime?
+  reviewedBy        String?                 @db.Uuid
   createdAt         DateTime                @default(now())
   updatedAt         DateTime                @updatedAt
 
-  competition     competitions      @relation(fields: [competitionId, seasonId], references: [id, seasonId], onDelete: Cascade)
-  competitionClub competition_clubs @relation(fields: [competitionClubId, competitionId, clubId], references: [id, competitionId, clubId], onDelete: Cascade)
+  competition     competitions      @relation(fields: [competitionId, seasonId], references: [id, seasonId], onDelete: Restrict)
+  competitionClub competition_clubs @relation(fields: [competitionClubId, competitionId, clubId], references: [id, competitionId, clubId], onDelete: Restrict)
   season          seasons           @relation(fields: [seasonId], references: [id], onDelete: Restrict)
   playerProfile   player_profiles   @relation(fields: [playerProfileId, clubId], references: [id, clubId], onDelete: Restrict)
   matchPlayers    match_players[]
@@ -377,7 +394,7 @@ model matches {
   createdAt             DateTime    @default(now())
   updatedAt             DateTime    @updatedAt
 
-  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Restrict)
   homeEntry   competition_clubs @relation("HomeEntry", fields: [homeCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
   awayEntry   competition_clubs @relation("AwayEntry", fields: [awayCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
   approver    users?            @relation("MatchApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
@@ -470,8 +487,8 @@ model standings {
   points            Int      @default(0)
   updatedAt         DateTime @updatedAt
 
-  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
-  entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Restrict)
+  entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
 
   @@unique([competitionId, competitionClubId])
   @@index([competitionId, points, goalsFor, goalsAgainst])
@@ -486,8 +503,8 @@ model standing_adjustments {
   createdBy         String?  @db.Uuid
   createdAt         DateTime @default(now())
 
-  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Cascade)
-  entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Restrict)
+  entry       competition_clubs @relation(fields: [competitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
   creator     users?            @relation("AdjustmentCreator", fields: [createdBy], references: [id], onDelete: SetNull)
 
   @@index([competitionId, competitionClubId, createdAt])

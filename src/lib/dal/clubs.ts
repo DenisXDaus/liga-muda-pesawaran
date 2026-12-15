@@ -100,9 +100,11 @@ export async function getClubById(id: string) {
       entries: {
         orderBy: { registeredAt: "desc" },
         select: {
+          id: true,
           status: true,
           competition: {
             select: {
+              id: true,
               name: true,
               ageCategory: { select: { name: true } },
               season: { select: { name: true } },

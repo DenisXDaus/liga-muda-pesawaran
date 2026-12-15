@@ -61,7 +61,7 @@ export async function getActiveCoachAgeScopes(
       club: { select: { isActive: true } },
       ageCategories: {
         select: {
-          ageCategory: { select: { code: true, name: true, minAge: true, maxAge: true, isActive: true } },
+          ageCategory: { select: { id: true, code: true, name: true, minAge: true, maxAge: true, isActive: true } },
         },
       },
     },

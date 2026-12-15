@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-type ActiveSection = "overview" | "clubs" | "coaches" | "players" | "ageCategories" | "other";
+type ActiveSection = "overview" | "clubs" | "coaches" | "players" | "ageCategories" | "seasons" | "competitions" | "other";
 
 type IconName =
   | "overview"
@@ -22,7 +22,8 @@ const navigation: { label: string; icon: IconName; href?: string }[] = [
   { label: "Manajemen Coach", icon: "coaches", href: "/admin/coaches" },
   { label: "Manajemen Pemain", icon: "players", href: "/admin/players" },
   { label: "Kategori Usia", icon: "categories", href: "/admin/age-categories" },
-  { label: "Musim & Kompetisi", icon: "competitions" },
+  { label: "Manajemen Musim", icon: "competitions", href: "/admin/seasons" },
+  { label: "Kompetisi", icon: "competitions", href: "/admin/competitions" },
   { label: "Jadwal & Pertandingan", icon: "matches" },
   { label: "Berita", icon: "news" },
   { label: "Galeri", icon: "gallery" },
@@ -58,7 +59,9 @@ export default function AdminSidebar({
             (item.href === "/admin/clubs" && activeSection === "clubs") ||
             (item.href === "/admin/coaches" && activeSection === "coaches") ||
             (item.href === "/admin/players" && activeSection === "players") ||
-            (item.href === "/admin/age-categories" && activeSection === "ageCategories");
+            (item.href === "/admin/age-categories" && activeSection === "ageCategories") ||
+            (item.href === "/admin/seasons" && activeSection === "seasons") ||
+            (item.href === "/admin/competitions" && activeSection === "competitions");
 
           return (
             <div key={item.label} className="shrink-0 lg:block">

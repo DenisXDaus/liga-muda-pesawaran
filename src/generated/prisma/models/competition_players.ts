@@ -47,6 +47,9 @@ export type Competition_playersMinAggregateOutputType = {
   registeredAt: Date | null
   ageAtRegistration: number | null
   status: $Enums.CompetitionPlayerStatus | null
+  rejectionReason: string | null
+  reviewedAt: Date | null
+  reviewedBy: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +65,9 @@ export type Competition_playersMaxAggregateOutputType = {
   registeredAt: Date | null
   ageAtRegistration: number | null
   status: $Enums.CompetitionPlayerStatus | null
+  rejectionReason: string | null
+  reviewedAt: Date | null
+  reviewedBy: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -77,6 +83,9 @@ export type Competition_playersCountAggregateOutputType = {
   registeredAt: number
   ageAtRegistration: number
   status: number
+  rejectionReason: number
+  reviewedAt: number
+  reviewedBy: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +113,9 @@ export type Competition_playersMinAggregateInputType = {
   registeredAt?: true
   ageAtRegistration?: true
   status?: true
+  rejectionReason?: true
+  reviewedAt?: true
+  reviewedBy?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -119,6 +131,9 @@ export type Competition_playersMaxAggregateInputType = {
   registeredAt?: true
   ageAtRegistration?: true
   status?: true
+  rejectionReason?: true
+  reviewedAt?: true
+  reviewedBy?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -134,6 +149,9 @@ export type Competition_playersCountAggregateInputType = {
   registeredAt?: true
   ageAtRegistration?: true
   status?: true
+  rejectionReason?: true
+  reviewedAt?: true
+  reviewedBy?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -236,6 +254,9 @@ export type Competition_playersGroupByOutputType = {
   registeredAt: Date
   ageAtRegistration: number
   status: $Enums.CompetitionPlayerStatus
+  rejectionReason: string | null
+  reviewedAt: Date | null
+  reviewedBy: string | null
   createdAt: Date
   updatedAt: Date
   _count: Competition_playersCountAggregateOutputType | null
@@ -274,6 +295,9 @@ export type competition_playersWhereInput = {
   registeredAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   ageAtRegistration?: Prisma.IntFilter<"competition_players"> | number
   status?: Prisma.EnumCompetitionPlayerStatusFilter<"competition_players"> | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.StringNullableFilter<"competition_players"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"competition_players"> | Date | string | null
+  reviewedBy?: Prisma.UuidNullableFilter<"competition_players"> | string | null
   createdAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   competition?: Prisma.XOR<Prisma.CompetitionsScalarRelationFilter, Prisma.competitionsWhereInput>
@@ -294,6 +318,9 @@ export type competition_playersOrderByWithRelationInput = {
   registeredAt?: Prisma.SortOrder
   ageAtRegistration?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   competition?: Prisma.competitionsOrderByWithRelationInput
@@ -320,6 +347,9 @@ export type competition_playersWhereUniqueInput = Prisma.AtLeast<{
   registeredAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   ageAtRegistration?: Prisma.IntFilter<"competition_players"> | number
   status?: Prisma.EnumCompetitionPlayerStatusFilter<"competition_players"> | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.StringNullableFilter<"competition_players"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"competition_players"> | Date | string | null
+  reviewedBy?: Prisma.UuidNullableFilter<"competition_players"> | string | null
   createdAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   competition?: Prisma.XOR<Prisma.CompetitionsScalarRelationFilter, Prisma.competitionsWhereInput>
@@ -340,6 +370,9 @@ export type competition_playersOrderByWithAggregationInput = {
   registeredAt?: Prisma.SortOrder
   ageAtRegistration?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.competition_playersCountOrderByAggregateInput
@@ -363,6 +396,9 @@ export type competition_playersScalarWhereWithAggregatesInput = {
   registeredAt?: Prisma.DateTimeWithAggregatesFilter<"competition_players"> | Date | string
   ageAtRegistration?: Prisma.IntWithAggregatesFilter<"competition_players"> | number
   status?: Prisma.EnumCompetitionPlayerStatusWithAggregatesFilter<"competition_players"> | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"competition_players"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"competition_players"> | Date | string | null
+  reviewedBy?: Prisma.UuidNullableWithAggregatesFilter<"competition_players"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"competition_players"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"competition_players"> | Date | string
 }
@@ -373,6 +409,9 @@ export type competition_playersCreateInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutPlayersInput
@@ -393,6 +432,9 @@ export type competition_playersUncheckedCreateInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   matchPlayers?: Prisma.match_playersUncheckedCreateNestedManyWithoutCompetitionPlayerInput
@@ -404,6 +446,9 @@ export type competition_playersUpdateInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutPlayersNestedInput
@@ -424,6 +469,9 @@ export type competition_playersUncheckedUpdateInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   matchPlayers?: Prisma.match_playersUncheckedUpdateManyWithoutCompetitionPlayerNestedInput
@@ -440,6 +488,9 @@ export type competition_playersCreateManyInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -450,6 +501,9 @@ export type competition_playersUpdateManyMutationInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -465,6 +519,9 @@ export type competition_playersUncheckedUpdateManyInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -506,6 +563,9 @@ export type competition_playersCountOrderByAggregateInput = {
   registeredAt?: Prisma.SortOrder
   ageAtRegistration?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -526,6 +586,9 @@ export type competition_playersMaxOrderByAggregateInput = {
   registeredAt?: Prisma.SortOrder
   ageAtRegistration?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -541,6 +604,9 @@ export type competition_playersMinOrderByAggregateInput = {
   registeredAt?: Prisma.SortOrder
   ageAtRegistration?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -747,6 +813,9 @@ export type competition_playersCreateWithoutPlayerProfileInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutPlayersInput
@@ -764,6 +833,9 @@ export type competition_playersUncheckedCreateWithoutPlayerProfileInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   matchPlayers?: Prisma.match_playersUncheckedCreateNestedManyWithoutCompetitionPlayerInput
@@ -809,6 +881,9 @@ export type competition_playersScalarWhereInput = {
   registeredAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   ageAtRegistration?: Prisma.IntFilter<"competition_players"> | number
   status?: Prisma.EnumCompetitionPlayerStatusFilter<"competition_players"> | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.StringNullableFilter<"competition_players"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"competition_players"> | Date | string | null
+  reviewedBy?: Prisma.UuidNullableFilter<"competition_players"> | string | null
   createdAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"competition_players"> | Date | string
 }
@@ -819,6 +894,9 @@ export type competition_playersCreateWithoutSeasonInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutPlayersInput
@@ -837,6 +915,9 @@ export type competition_playersUncheckedCreateWithoutSeasonInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   matchPlayers?: Prisma.match_playersUncheckedCreateNestedManyWithoutCompetitionPlayerInput
@@ -874,6 +955,9 @@ export type competition_playersCreateWithoutCompetitionInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competitionClub: Prisma.competition_clubsCreateNestedOneWithoutPlayersInput
@@ -891,6 +975,9 @@ export type competition_playersUncheckedCreateWithoutCompetitionInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   matchPlayers?: Prisma.match_playersUncheckedCreateNestedManyWithoutCompetitionPlayerInput
@@ -928,6 +1015,9 @@ export type competition_playersCreateWithoutCompetitionClubInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutPlayersInput
@@ -944,6 +1034,9 @@ export type competition_playersUncheckedCreateWithoutCompetitionClubInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   matchPlayers?: Prisma.match_playersUncheckedCreateNestedManyWithoutCompetitionPlayerInput
@@ -981,6 +1074,9 @@ export type competition_playersCreateWithoutMatchPlayersInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutPlayersInput
@@ -1000,6 +1096,9 @@ export type competition_playersUncheckedCreateWithoutMatchPlayersInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1026,6 +1125,9 @@ export type competition_playersUpdateWithoutMatchPlayersInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutPlayersNestedInput
@@ -1045,6 +1147,9 @@ export type competition_playersUncheckedUpdateWithoutMatchPlayersInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1058,6 +1163,9 @@ export type competition_playersCreateManyPlayerProfileInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1068,6 +1176,9 @@ export type competition_playersUpdateWithoutPlayerProfileInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutPlayersNestedInput
@@ -1085,6 +1196,9 @@ export type competition_playersUncheckedUpdateWithoutPlayerProfileInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   matchPlayers?: Prisma.match_playersUncheckedUpdateManyWithoutCompetitionPlayerNestedInput
@@ -1099,6 +1213,9 @@ export type competition_playersUncheckedUpdateManyWithoutPlayerProfileInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1113,6 +1230,9 @@ export type competition_playersCreateManySeasonInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1123,6 +1243,9 @@ export type competition_playersUpdateWithoutSeasonInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutPlayersNestedInput
@@ -1141,6 +1264,9 @@ export type competition_playersUncheckedUpdateWithoutSeasonInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   matchPlayers?: Prisma.match_playersUncheckedUpdateManyWithoutCompetitionPlayerNestedInput
@@ -1156,6 +1282,9 @@ export type competition_playersUncheckedUpdateManyWithoutSeasonInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1169,6 +1298,9 @@ export type competition_playersCreateManyCompetitionInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1179,6 +1311,9 @@ export type competition_playersUpdateWithoutCompetitionInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competitionClub?: Prisma.competition_clubsUpdateOneRequiredWithoutPlayersNestedInput
@@ -1196,6 +1331,9 @@ export type competition_playersUncheckedUpdateWithoutCompetitionInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   matchPlayers?: Prisma.match_playersUncheckedUpdateManyWithoutCompetitionPlayerNestedInput
@@ -1210,6 +1348,9 @@ export type competition_playersUncheckedUpdateManyWithoutCompetitionInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1222,6 +1363,9 @@ export type competition_playersCreateManyCompetitionClubInput = {
   registeredAt?: Date | string
   ageAtRegistration: number
   status?: $Enums.CompetitionPlayerStatus
+  rejectionReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1232,6 +1376,9 @@ export type competition_playersUpdateWithoutCompetitionClubInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutPlayersNestedInput
@@ -1248,6 +1395,9 @@ export type competition_playersUncheckedUpdateWithoutCompetitionClubInput = {
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   matchPlayers?: Prisma.match_playersUncheckedUpdateManyWithoutCompetitionPlayerNestedInput
@@ -1261,6 +1411,9 @@ export type competition_playersUncheckedUpdateManyWithoutCompetitionClubInput = 
   registeredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ageAtRegistration?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCompetitionPlayerStatusFieldUpdateOperationsInput | $Enums.CompetitionPlayerStatus
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1307,6 +1460,9 @@ export type competition_playersSelect<ExtArgs extends runtime.Types.Extensions.I
   registeredAt?: boolean
   ageAtRegistration?: boolean
   status?: boolean
+  rejectionReason?: boolean
+  reviewedAt?: boolean
+  reviewedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
@@ -1328,6 +1484,9 @@ export type competition_playersSelectCreateManyAndReturn<ExtArgs extends runtime
   registeredAt?: boolean
   ageAtRegistration?: boolean
   status?: boolean
+  rejectionReason?: boolean
+  reviewedAt?: boolean
+  reviewedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
@@ -1347,6 +1506,9 @@ export type competition_playersSelectUpdateManyAndReturn<ExtArgs extends runtime
   registeredAt?: boolean
   ageAtRegistration?: boolean
   status?: boolean
+  rejectionReason?: boolean
+  reviewedAt?: boolean
+  reviewedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
@@ -1366,11 +1528,14 @@ export type competition_playersSelectScalar = {
   registeredAt?: boolean
   ageAtRegistration?: boolean
   status?: boolean
+  rejectionReason?: boolean
+  reviewedAt?: boolean
+  reviewedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type competition_playersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "competitionId" | "competitionClubId" | "clubId" | "playerProfileId" | "seasonId" | "jerseyNumber" | "registeredAt" | "ageAtRegistration" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["competition_players"]>
+export type competition_playersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "competitionId" | "competitionClubId" | "clubId" | "playerProfileId" | "seasonId" | "jerseyNumber" | "registeredAt" | "ageAtRegistration" | "status" | "rejectionReason" | "reviewedAt" | "reviewedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["competition_players"]>
 export type competition_playersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   competitionClub?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
@@ -1412,6 +1577,9 @@ export type $competition_playersPayload<ExtArgs extends runtime.Types.Extensions
     registeredAt: Date
     ageAtRegistration: number
     status: $Enums.CompetitionPlayerStatus
+    rejectionReason: string | null
+    reviewedAt: Date | null
+    reviewedBy: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["competition_players"]>
@@ -1852,6 +2020,9 @@ export interface competition_playersFieldRefs {
   readonly registeredAt: Prisma.FieldRef<"competition_players", 'DateTime'>
   readonly ageAtRegistration: Prisma.FieldRef<"competition_players", 'Int'>
   readonly status: Prisma.FieldRef<"competition_players", 'CompetitionPlayerStatus'>
+  readonly rejectionReason: Prisma.FieldRef<"competition_players", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"competition_players", 'DateTime'>
+  readonly reviewedBy: Prisma.FieldRef<"competition_players", 'String'>
   readonly createdAt: Prisma.FieldRef<"competition_players", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"competition_players", 'DateTime'>
 }

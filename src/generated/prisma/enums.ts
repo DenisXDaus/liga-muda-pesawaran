@@ -39,6 +39,13 @@ export const CompetitionStatus = {
 export type CompetitionStatus = (typeof CompetitionStatus)[keyof typeof CompetitionStatus]
 
 
+export const MatchSystem = {
+  DOUBLE_ROUND_ROBIN: 'DOUBLE_ROUND_ROBIN'
+} as const
+
+export type MatchSystem = (typeof MatchSystem)[keyof typeof MatchSystem]
+
+
 export const RegistrationStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
@@ -50,6 +57,9 @@ export type RegistrationStatus = (typeof RegistrationStatus)[keyof typeof Regist
 
 
 export const CompetitionPlayerStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
   ACTIVE: 'ACTIVE',
   SUSPENDED: 'SUSPENDED',
   WITHDRAWN: 'WITHDRAWN'
