@@ -21,6 +21,8 @@ export default function AdminRouteChrome({
         ? "clubs"
         : pathname === "/admin/coaches" || pathname.startsWith("/admin/coaches/")
           ? "coaches"
+          : pathname === "/admin/referees" || pathname.startsWith("/admin/referees/")
+            ? "referees"
           : pathname === "/admin/players" || pathname.startsWith("/admin/players/")
             ? "players"
             : pathname === "/admin/age-categories" || pathname.startsWith("/admin/age-categories/")
@@ -29,7 +31,9 @@ export default function AdminRouteChrome({
                 ? "seasons"
                 : pathname === "/admin/competitions" || pathname.startsWith("/admin/competitions/")
                   ? "competitions"
-        : "other";
+                  : pathname === "/admin/matches" || pathname.startsWith("/admin/matches/")
+                    ? "matches"
+                    : "other";
 
   return (
     <>

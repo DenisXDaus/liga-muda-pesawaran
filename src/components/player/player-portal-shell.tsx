@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 const navigation = [
   { href: "/player", label: "Dashboard", shortLabel: "Beranda", icon: "home" },
+  { href: "/player/matches", label: "Pertandingan", shortLabel: "Jadwal", icon: "matches" },
   { href: "/player/profile", label: "Profil Saya", shortLabel: "Profil", icon: "profile" },
   { href: "/player/documents", label: "Dokumen Saya", shortLabel: "Dokumen", icon: "documents" },
   { href: "/player/account", label: "Akun", shortLabel: "Akun", icon: "account" },
@@ -113,7 +114,7 @@ export default function PlayerPortalShell({
       </div>
 
       <nav aria-label="Navigasi Player" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 pt-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] shadow-[0_-8px_24px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden">
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+        <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
           {navigation.map((item) => {
             const active = isActivePath(pathname, item.href);
             return (
@@ -155,6 +156,7 @@ function Avatar({ initials, small = false }: { initials: string; small?: boolean
 function NavIcon({ name }: { name: (typeof navigation)[number]["icon"] }) {
   const paths = {
     home: "m3 9 9-7 9 7v11a1 1 0 0 1-1 1h-6v-7H10v7H4a1 1 0 0 1-1-1z",
+    matches: "M8 3v4 M16 3v4 M4 9h16 M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
     profile: "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
     documents: "M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 0v5h5M8 13h8M8 17h8",
     account: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0",

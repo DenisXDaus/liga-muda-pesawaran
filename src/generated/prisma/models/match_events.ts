@@ -40,6 +40,7 @@ export type Match_eventsMinAggregateOutputType = {
   id: string | null
   matchId: string | null
   competitionId: string | null
+  clubId: string | null
   playerMatchId: string | null
   relatedPlayerMatchId: string | null
   assistMatchPlayerId: string | null
@@ -47,13 +48,18 @@ export type Match_eventsMinAggregateOutputType = {
   minute: number | null
   addedTime: number | null
   notes: string | null
+  recordedBy: string | null
+  updatedBy: string | null
   createdAt: Date | null
+  updatedAt: Date | null
+  deletedAt: Date | null
 }
 
 export type Match_eventsMaxAggregateOutputType = {
   id: string | null
   matchId: string | null
   competitionId: string | null
+  clubId: string | null
   playerMatchId: string | null
   relatedPlayerMatchId: string | null
   assistMatchPlayerId: string | null
@@ -61,13 +67,18 @@ export type Match_eventsMaxAggregateOutputType = {
   minute: number | null
   addedTime: number | null
   notes: string | null
+  recordedBy: string | null
+  updatedBy: string | null
   createdAt: Date | null
+  updatedAt: Date | null
+  deletedAt: Date | null
 }
 
 export type Match_eventsCountAggregateOutputType = {
   id: number
   matchId: number
   competitionId: number
+  clubId: number
   playerMatchId: number
   relatedPlayerMatchId: number
   assistMatchPlayerId: number
@@ -75,7 +86,11 @@ export type Match_eventsCountAggregateOutputType = {
   minute: number
   addedTime: number
   notes: number
+  recordedBy: number
+  updatedBy: number
   createdAt: number
+  updatedAt: number
+  deletedAt: number
   _all: number
 }
 
@@ -94,6 +109,7 @@ export type Match_eventsMinAggregateInputType = {
   id?: true
   matchId?: true
   competitionId?: true
+  clubId?: true
   playerMatchId?: true
   relatedPlayerMatchId?: true
   assistMatchPlayerId?: true
@@ -101,13 +117,18 @@ export type Match_eventsMinAggregateInputType = {
   minute?: true
   addedTime?: true
   notes?: true
+  recordedBy?: true
+  updatedBy?: true
   createdAt?: true
+  updatedAt?: true
+  deletedAt?: true
 }
 
 export type Match_eventsMaxAggregateInputType = {
   id?: true
   matchId?: true
   competitionId?: true
+  clubId?: true
   playerMatchId?: true
   relatedPlayerMatchId?: true
   assistMatchPlayerId?: true
@@ -115,13 +136,18 @@ export type Match_eventsMaxAggregateInputType = {
   minute?: true
   addedTime?: true
   notes?: true
+  recordedBy?: true
+  updatedBy?: true
   createdAt?: true
+  updatedAt?: true
+  deletedAt?: true
 }
 
 export type Match_eventsCountAggregateInputType = {
   id?: true
   matchId?: true
   competitionId?: true
+  clubId?: true
   playerMatchId?: true
   relatedPlayerMatchId?: true
   assistMatchPlayerId?: true
@@ -129,7 +155,11 @@ export type Match_eventsCountAggregateInputType = {
   minute?: true
   addedTime?: true
   notes?: true
+  recordedBy?: true
+  updatedBy?: true
   createdAt?: true
+  updatedAt?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -223,6 +253,7 @@ export type Match_eventsGroupByOutputType = {
   id: string
   matchId: string
   competitionId: string
+  clubId: string | null
   playerMatchId: string | null
   relatedPlayerMatchId: string | null
   assistMatchPlayerId: string | null
@@ -230,7 +261,11 @@ export type Match_eventsGroupByOutputType = {
   minute: number
   addedTime: number
   notes: string | null
+  recordedBy: string | null
+  updatedBy: string | null
   createdAt: Date
+  updatedAt: Date
+  deletedAt: Date | null
   _count: Match_eventsCountAggregateOutputType | null
   _avg: Match_eventsAvgAggregateOutputType | null
   _sum: Match_eventsSumAggregateOutputType | null
@@ -260,6 +295,7 @@ export type match_eventsWhereInput = {
   id?: Prisma.UuidFilter<"match_events"> | string
   matchId?: Prisma.UuidFilter<"match_events"> | string
   competitionId?: Prisma.UuidFilter<"match_events"> | string
+  clubId?: Prisma.UuidNullableFilter<"match_events"> | string | null
   playerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
   relatedPlayerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
   assistMatchPlayerId?: Prisma.UuidNullableFilter<"match_events"> | string | null
@@ -267,8 +303,15 @@ export type match_eventsWhereInput = {
   minute?: Prisma.IntFilter<"match_events"> | number
   addedTime?: Prisma.IntFilter<"match_events"> | number
   notes?: Prisma.StringNullableFilter<"match_events"> | string | null
+  recordedBy?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  updatedBy?: Prisma.UuidNullableFilter<"match_events"> | string | null
   createdAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"match_events"> | Date | string | null
   match?: Prisma.XOR<Prisma.MatchesScalarRelationFilter, Prisma.matchesWhereInput>
+  club?: Prisma.XOR<Prisma.ClubsNullableScalarRelationFilter, Prisma.clubsWhereInput> | null
+  recorder?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  updater?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   player?: Prisma.XOR<Prisma.Match_playersNullableScalarRelationFilter, Prisma.match_playersWhereInput> | null
   relatedPlayer?: Prisma.XOR<Prisma.Match_playersNullableScalarRelationFilter, Prisma.match_playersWhereInput> | null
   assistPlayer?: Prisma.XOR<Prisma.Match_playersNullableScalarRelationFilter, Prisma.match_playersWhereInput> | null
@@ -278,6 +321,7 @@ export type match_eventsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
+  clubId?: Prisma.SortOrderInput | Prisma.SortOrder
   playerMatchId?: Prisma.SortOrderInput | Prisma.SortOrder
   relatedPlayerMatchId?: Prisma.SortOrderInput | Prisma.SortOrder
   assistMatchPlayerId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,8 +329,15 @@ export type match_eventsOrderByWithRelationInput = {
   minute?: Prisma.SortOrder
   addedTime?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  recordedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   match?: Prisma.matchesOrderByWithRelationInput
+  club?: Prisma.clubsOrderByWithRelationInput
+  recorder?: Prisma.usersOrderByWithRelationInput
+  updater?: Prisma.usersOrderByWithRelationInput
   player?: Prisma.match_playersOrderByWithRelationInput
   relatedPlayer?: Prisma.match_playersOrderByWithRelationInput
   assistPlayer?: Prisma.match_playersOrderByWithRelationInput
@@ -299,6 +350,7 @@ export type match_eventsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.match_eventsWhereInput | Prisma.match_eventsWhereInput[]
   matchId?: Prisma.UuidFilter<"match_events"> | string
   competitionId?: Prisma.UuidFilter<"match_events"> | string
+  clubId?: Prisma.UuidNullableFilter<"match_events"> | string | null
   playerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
   relatedPlayerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
   assistMatchPlayerId?: Prisma.UuidNullableFilter<"match_events"> | string | null
@@ -306,8 +358,15 @@ export type match_eventsWhereUniqueInput = Prisma.AtLeast<{
   minute?: Prisma.IntFilter<"match_events"> | number
   addedTime?: Prisma.IntFilter<"match_events"> | number
   notes?: Prisma.StringNullableFilter<"match_events"> | string | null
+  recordedBy?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  updatedBy?: Prisma.UuidNullableFilter<"match_events"> | string | null
   createdAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"match_events"> | Date | string | null
   match?: Prisma.XOR<Prisma.MatchesScalarRelationFilter, Prisma.matchesWhereInput>
+  club?: Prisma.XOR<Prisma.ClubsNullableScalarRelationFilter, Prisma.clubsWhereInput> | null
+  recorder?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  updater?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   player?: Prisma.XOR<Prisma.Match_playersNullableScalarRelationFilter, Prisma.match_playersWhereInput> | null
   relatedPlayer?: Prisma.XOR<Prisma.Match_playersNullableScalarRelationFilter, Prisma.match_playersWhereInput> | null
   assistPlayer?: Prisma.XOR<Prisma.Match_playersNullableScalarRelationFilter, Prisma.match_playersWhereInput> | null
@@ -317,6 +376,7 @@ export type match_eventsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
+  clubId?: Prisma.SortOrderInput | Prisma.SortOrder
   playerMatchId?: Prisma.SortOrderInput | Prisma.SortOrder
   relatedPlayerMatchId?: Prisma.SortOrderInput | Prisma.SortOrder
   assistMatchPlayerId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -324,7 +384,11 @@ export type match_eventsOrderByWithAggregationInput = {
   minute?: Prisma.SortOrder
   addedTime?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  recordedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.match_eventsCountOrderByAggregateInput
   _avg?: Prisma.match_eventsAvgOrderByAggregateInput
   _max?: Prisma.match_eventsMaxOrderByAggregateInput
@@ -339,6 +403,7 @@ export type match_eventsScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"match_events"> | string
   matchId?: Prisma.UuidWithAggregatesFilter<"match_events"> | string
   competitionId?: Prisma.UuidWithAggregatesFilter<"match_events"> | string
+  clubId?: Prisma.UuidNullableWithAggregatesFilter<"match_events"> | string | null
   playerMatchId?: Prisma.UuidNullableWithAggregatesFilter<"match_events"> | string | null
   relatedPlayerMatchId?: Prisma.UuidNullableWithAggregatesFilter<"match_events"> | string | null
   assistMatchPlayerId?: Prisma.UuidNullableWithAggregatesFilter<"match_events"> | string | null
@@ -346,7 +411,11 @@ export type match_eventsScalarWhereWithAggregatesInput = {
   minute?: Prisma.IntWithAggregatesFilter<"match_events"> | number
   addedTime?: Prisma.IntWithAggregatesFilter<"match_events"> | number
   notes?: Prisma.StringNullableWithAggregatesFilter<"match_events"> | string | null
+  recordedBy?: Prisma.UuidNullableWithAggregatesFilter<"match_events"> | string | null
+  updatedBy?: Prisma.UuidNullableWithAggregatesFilter<"match_events"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"match_events"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"match_events"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"match_events"> | Date | string | null
 }
 
 export type match_eventsCreateInput = {
@@ -356,7 +425,12 @@ export type match_eventsCreateInput = {
   addedTime?: number
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
   match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
   player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
   relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
   assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
@@ -366,6 +440,7 @@ export type match_eventsUncheckedCreateInput = {
   id?: string
   matchId: string
   competitionId: string
+  clubId?: string | null
   playerMatchId?: string | null
   relatedPlayerMatchId?: string | null
   assistMatchPlayerId?: string | null
@@ -373,7 +448,11 @@ export type match_eventsUncheckedCreateInput = {
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsUpdateInput = {
@@ -383,7 +462,12 @@ export type match_eventsUpdateInput = {
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
   player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
   relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
   assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
@@ -393,6 +477,7 @@ export type match_eventsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -400,13 +485,18 @@ export type match_eventsUncheckedUpdateInput = {
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsCreateManyInput = {
   id?: string
   matchId: string
   competitionId: string
+  clubId?: string | null
   playerMatchId?: string | null
   relatedPlayerMatchId?: string | null
   assistMatchPlayerId?: string | null
@@ -414,7 +504,11 @@ export type match_eventsCreateManyInput = {
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsUpdateManyMutationInput = {
@@ -424,12 +518,15 @@ export type match_eventsUpdateManyMutationInput = {
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -437,7 +534,11 @@ export type match_eventsUncheckedUpdateManyInput = {
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type Match_eventsListRelationFilter = {
@@ -454,6 +555,7 @@ export type match_eventsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
+  clubId?: Prisma.SortOrder
   playerMatchId?: Prisma.SortOrder
   relatedPlayerMatchId?: Prisma.SortOrder
   assistMatchPlayerId?: Prisma.SortOrder
@@ -461,7 +563,11 @@ export type match_eventsCountOrderByAggregateInput = {
   minute?: Prisma.SortOrder
   addedTime?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recordedBy?: Prisma.SortOrder
+  updatedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type match_eventsAvgOrderByAggregateInput = {
@@ -473,6 +579,7 @@ export type match_eventsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
+  clubId?: Prisma.SortOrder
   playerMatchId?: Prisma.SortOrder
   relatedPlayerMatchId?: Prisma.SortOrder
   assistMatchPlayerId?: Prisma.SortOrder
@@ -480,13 +587,18 @@ export type match_eventsMaxOrderByAggregateInput = {
   minute?: Prisma.SortOrder
   addedTime?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recordedBy?: Prisma.SortOrder
+  updatedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type match_eventsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   matchId?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
+  clubId?: Prisma.SortOrder
   playerMatchId?: Prisma.SortOrder
   relatedPlayerMatchId?: Prisma.SortOrder
   assistMatchPlayerId?: Prisma.SortOrder
@@ -494,12 +606,142 @@ export type match_eventsMinOrderByAggregateInput = {
   minute?: Prisma.SortOrder
   addedTime?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recordedBy?: Prisma.SortOrder
+  updatedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type match_eventsSumOrderByAggregateInput = {
   minute?: Prisma.SortOrder
   addedTime?: Prisma.SortOrder
+}
+
+export type match_eventsCreateNestedManyWithoutRecorderInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutRecorderInput, Prisma.match_eventsUncheckedCreateWithoutRecorderInput> | Prisma.match_eventsCreateWithoutRecorderInput[] | Prisma.match_eventsUncheckedCreateWithoutRecorderInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutRecorderInput | Prisma.match_eventsCreateOrConnectWithoutRecorderInput[]
+  createMany?: Prisma.match_eventsCreateManyRecorderInputEnvelope
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+}
+
+export type match_eventsCreateNestedManyWithoutUpdaterInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutUpdaterInput, Prisma.match_eventsUncheckedCreateWithoutUpdaterInput> | Prisma.match_eventsCreateWithoutUpdaterInput[] | Prisma.match_eventsUncheckedCreateWithoutUpdaterInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutUpdaterInput | Prisma.match_eventsCreateOrConnectWithoutUpdaterInput[]
+  createMany?: Prisma.match_eventsCreateManyUpdaterInputEnvelope
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+}
+
+export type match_eventsUncheckedCreateNestedManyWithoutRecorderInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutRecorderInput, Prisma.match_eventsUncheckedCreateWithoutRecorderInput> | Prisma.match_eventsCreateWithoutRecorderInput[] | Prisma.match_eventsUncheckedCreateWithoutRecorderInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutRecorderInput | Prisma.match_eventsCreateOrConnectWithoutRecorderInput[]
+  createMany?: Prisma.match_eventsCreateManyRecorderInputEnvelope
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+}
+
+export type match_eventsUncheckedCreateNestedManyWithoutUpdaterInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutUpdaterInput, Prisma.match_eventsUncheckedCreateWithoutUpdaterInput> | Prisma.match_eventsCreateWithoutUpdaterInput[] | Prisma.match_eventsUncheckedCreateWithoutUpdaterInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutUpdaterInput | Prisma.match_eventsCreateOrConnectWithoutUpdaterInput[]
+  createMany?: Prisma.match_eventsCreateManyUpdaterInputEnvelope
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+}
+
+export type match_eventsUpdateManyWithoutRecorderNestedInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutRecorderInput, Prisma.match_eventsUncheckedCreateWithoutRecorderInput> | Prisma.match_eventsCreateWithoutRecorderInput[] | Prisma.match_eventsUncheckedCreateWithoutRecorderInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutRecorderInput | Prisma.match_eventsCreateOrConnectWithoutRecorderInput[]
+  upsert?: Prisma.match_eventsUpsertWithWhereUniqueWithoutRecorderInput | Prisma.match_eventsUpsertWithWhereUniqueWithoutRecorderInput[]
+  createMany?: Prisma.match_eventsCreateManyRecorderInputEnvelope
+  set?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  disconnect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  delete?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  update?: Prisma.match_eventsUpdateWithWhereUniqueWithoutRecorderInput | Prisma.match_eventsUpdateWithWhereUniqueWithoutRecorderInput[]
+  updateMany?: Prisma.match_eventsUpdateManyWithWhereWithoutRecorderInput | Prisma.match_eventsUpdateManyWithWhereWithoutRecorderInput[]
+  deleteMany?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+}
+
+export type match_eventsUpdateManyWithoutUpdaterNestedInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutUpdaterInput, Prisma.match_eventsUncheckedCreateWithoutUpdaterInput> | Prisma.match_eventsCreateWithoutUpdaterInput[] | Prisma.match_eventsUncheckedCreateWithoutUpdaterInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutUpdaterInput | Prisma.match_eventsCreateOrConnectWithoutUpdaterInput[]
+  upsert?: Prisma.match_eventsUpsertWithWhereUniqueWithoutUpdaterInput | Prisma.match_eventsUpsertWithWhereUniqueWithoutUpdaterInput[]
+  createMany?: Prisma.match_eventsCreateManyUpdaterInputEnvelope
+  set?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  disconnect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  delete?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  update?: Prisma.match_eventsUpdateWithWhereUniqueWithoutUpdaterInput | Prisma.match_eventsUpdateWithWhereUniqueWithoutUpdaterInput[]
+  updateMany?: Prisma.match_eventsUpdateManyWithWhereWithoutUpdaterInput | Prisma.match_eventsUpdateManyWithWhereWithoutUpdaterInput[]
+  deleteMany?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+}
+
+export type match_eventsUncheckedUpdateManyWithoutRecorderNestedInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutRecorderInput, Prisma.match_eventsUncheckedCreateWithoutRecorderInput> | Prisma.match_eventsCreateWithoutRecorderInput[] | Prisma.match_eventsUncheckedCreateWithoutRecorderInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutRecorderInput | Prisma.match_eventsCreateOrConnectWithoutRecorderInput[]
+  upsert?: Prisma.match_eventsUpsertWithWhereUniqueWithoutRecorderInput | Prisma.match_eventsUpsertWithWhereUniqueWithoutRecorderInput[]
+  createMany?: Prisma.match_eventsCreateManyRecorderInputEnvelope
+  set?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  disconnect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  delete?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  update?: Prisma.match_eventsUpdateWithWhereUniqueWithoutRecorderInput | Prisma.match_eventsUpdateWithWhereUniqueWithoutRecorderInput[]
+  updateMany?: Prisma.match_eventsUpdateManyWithWhereWithoutRecorderInput | Prisma.match_eventsUpdateManyWithWhereWithoutRecorderInput[]
+  deleteMany?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+}
+
+export type match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutUpdaterInput, Prisma.match_eventsUncheckedCreateWithoutUpdaterInput> | Prisma.match_eventsCreateWithoutUpdaterInput[] | Prisma.match_eventsUncheckedCreateWithoutUpdaterInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutUpdaterInput | Prisma.match_eventsCreateOrConnectWithoutUpdaterInput[]
+  upsert?: Prisma.match_eventsUpsertWithWhereUniqueWithoutUpdaterInput | Prisma.match_eventsUpsertWithWhereUniqueWithoutUpdaterInput[]
+  createMany?: Prisma.match_eventsCreateManyUpdaterInputEnvelope
+  set?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  disconnect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  delete?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  update?: Prisma.match_eventsUpdateWithWhereUniqueWithoutUpdaterInput | Prisma.match_eventsUpdateWithWhereUniqueWithoutUpdaterInput[]
+  updateMany?: Prisma.match_eventsUpdateManyWithWhereWithoutUpdaterInput | Prisma.match_eventsUpdateManyWithWhereWithoutUpdaterInput[]
+  deleteMany?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+}
+
+export type match_eventsCreateNestedManyWithoutClubInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutClubInput, Prisma.match_eventsUncheckedCreateWithoutClubInput> | Prisma.match_eventsCreateWithoutClubInput[] | Prisma.match_eventsUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutClubInput | Prisma.match_eventsCreateOrConnectWithoutClubInput[]
+  createMany?: Prisma.match_eventsCreateManyClubInputEnvelope
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+}
+
+export type match_eventsUncheckedCreateNestedManyWithoutClubInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutClubInput, Prisma.match_eventsUncheckedCreateWithoutClubInput> | Prisma.match_eventsCreateWithoutClubInput[] | Prisma.match_eventsUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutClubInput | Prisma.match_eventsCreateOrConnectWithoutClubInput[]
+  createMany?: Prisma.match_eventsCreateManyClubInputEnvelope
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+}
+
+export type match_eventsUpdateManyWithoutClubNestedInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutClubInput, Prisma.match_eventsUncheckedCreateWithoutClubInput> | Prisma.match_eventsCreateWithoutClubInput[] | Prisma.match_eventsUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutClubInput | Prisma.match_eventsCreateOrConnectWithoutClubInput[]
+  upsert?: Prisma.match_eventsUpsertWithWhereUniqueWithoutClubInput | Prisma.match_eventsUpsertWithWhereUniqueWithoutClubInput[]
+  createMany?: Prisma.match_eventsCreateManyClubInputEnvelope
+  set?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  disconnect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  delete?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  update?: Prisma.match_eventsUpdateWithWhereUniqueWithoutClubInput | Prisma.match_eventsUpdateWithWhereUniqueWithoutClubInput[]
+  updateMany?: Prisma.match_eventsUpdateManyWithWhereWithoutClubInput | Prisma.match_eventsUpdateManyWithWhereWithoutClubInput[]
+  deleteMany?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+}
+
+export type match_eventsUncheckedUpdateManyWithoutClubNestedInput = {
+  create?: Prisma.XOR<Prisma.match_eventsCreateWithoutClubInput, Prisma.match_eventsUncheckedCreateWithoutClubInput> | Prisma.match_eventsCreateWithoutClubInput[] | Prisma.match_eventsUncheckedCreateWithoutClubInput[]
+  connectOrCreate?: Prisma.match_eventsCreateOrConnectWithoutClubInput | Prisma.match_eventsCreateOrConnectWithoutClubInput[]
+  upsert?: Prisma.match_eventsUpsertWithWhereUniqueWithoutClubInput | Prisma.match_eventsUpsertWithWhereUniqueWithoutClubInput[]
+  createMany?: Prisma.match_eventsCreateManyClubInputEnvelope
+  set?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  disconnect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  delete?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  connect?: Prisma.match_eventsWhereUniqueInput | Prisma.match_eventsWhereUniqueInput[]
+  update?: Prisma.match_eventsUpdateWithWhereUniqueWithoutClubInput | Prisma.match_eventsUpdateWithWhereUniqueWithoutClubInput[]
+  updateMany?: Prisma.match_eventsUpdateManyWithWhereWithoutClubInput | Prisma.match_eventsUpdateManyWithWhereWithoutClubInput[]
+  deleteMany?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
 }
 
 export type match_eventsCreateNestedManyWithoutMatchInput = {
@@ -674,20 +916,28 @@ export type EnumMatchEventTypeFieldUpdateOperationsInput = {
   set?: $Enums.MatchEventType
 }
 
-export type match_eventsCreateWithoutMatchInput = {
+export type match_eventsCreateWithoutRecorderInput = {
   id?: string
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
   player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
   relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
   assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
 }
 
-export type match_eventsUncheckedCreateWithoutMatchInput = {
+export type match_eventsUncheckedCreateWithoutRecorderInput = {
   id?: string
+  matchId: string
+  competitionId: string
+  clubId?: string | null
   playerMatchId?: string | null
   relatedPlayerMatchId?: string | null
   assistMatchPlayerId?: string | null
@@ -695,7 +945,214 @@ export type match_eventsUncheckedCreateWithoutMatchInput = {
   minute: number
   addedTime?: number
   notes?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type match_eventsCreateOrConnectWithoutRecorderInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  create: Prisma.XOR<Prisma.match_eventsCreateWithoutRecorderInput, Prisma.match_eventsUncheckedCreateWithoutRecorderInput>
+}
+
+export type match_eventsCreateManyRecorderInputEnvelope = {
+  data: Prisma.match_eventsCreateManyRecorderInput | Prisma.match_eventsCreateManyRecorderInput[]
+  skipDuplicates?: boolean
+}
+
+export type match_eventsCreateWithoutUpdaterInput = {
+  id?: string
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
+  relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
+  assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
+}
+
+export type match_eventsUncheckedCreateWithoutUpdaterInput = {
+  id?: string
+  matchId: string
+  competitionId: string
+  clubId?: string | null
+  playerMatchId?: string | null
+  relatedPlayerMatchId?: string | null
+  assistMatchPlayerId?: string | null
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  recordedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type match_eventsCreateOrConnectWithoutUpdaterInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  create: Prisma.XOR<Prisma.match_eventsCreateWithoutUpdaterInput, Prisma.match_eventsUncheckedCreateWithoutUpdaterInput>
+}
+
+export type match_eventsCreateManyUpdaterInputEnvelope = {
+  data: Prisma.match_eventsCreateManyUpdaterInput | Prisma.match_eventsCreateManyUpdaterInput[]
+  skipDuplicates?: boolean
+}
+
+export type match_eventsUpsertWithWhereUniqueWithoutRecorderInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  update: Prisma.XOR<Prisma.match_eventsUpdateWithoutRecorderInput, Prisma.match_eventsUncheckedUpdateWithoutRecorderInput>
+  create: Prisma.XOR<Prisma.match_eventsCreateWithoutRecorderInput, Prisma.match_eventsUncheckedCreateWithoutRecorderInput>
+}
+
+export type match_eventsUpdateWithWhereUniqueWithoutRecorderInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  data: Prisma.XOR<Prisma.match_eventsUpdateWithoutRecorderInput, Prisma.match_eventsUncheckedUpdateWithoutRecorderInput>
+}
+
+export type match_eventsUpdateManyWithWhereWithoutRecorderInput = {
+  where: Prisma.match_eventsScalarWhereInput
+  data: Prisma.XOR<Prisma.match_eventsUpdateManyMutationInput, Prisma.match_eventsUncheckedUpdateManyWithoutRecorderInput>
+}
+
+export type match_eventsScalarWhereInput = {
+  AND?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+  OR?: Prisma.match_eventsScalarWhereInput[]
+  NOT?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
+  id?: Prisma.UuidFilter<"match_events"> | string
+  matchId?: Prisma.UuidFilter<"match_events"> | string
+  competitionId?: Prisma.UuidFilter<"match_events"> | string
+  clubId?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  playerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  relatedPlayerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  assistMatchPlayerId?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  eventType?: Prisma.EnumMatchEventTypeFilter<"match_events"> | $Enums.MatchEventType
+  minute?: Prisma.IntFilter<"match_events"> | number
+  addedTime?: Prisma.IntFilter<"match_events"> | number
+  notes?: Prisma.StringNullableFilter<"match_events"> | string | null
+  recordedBy?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  updatedBy?: Prisma.UuidNullableFilter<"match_events"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"match_events"> | Date | string | null
+}
+
+export type match_eventsUpsertWithWhereUniqueWithoutUpdaterInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  update: Prisma.XOR<Prisma.match_eventsUpdateWithoutUpdaterInput, Prisma.match_eventsUncheckedUpdateWithoutUpdaterInput>
+  create: Prisma.XOR<Prisma.match_eventsCreateWithoutUpdaterInput, Prisma.match_eventsUncheckedCreateWithoutUpdaterInput>
+}
+
+export type match_eventsUpdateWithWhereUniqueWithoutUpdaterInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  data: Prisma.XOR<Prisma.match_eventsUpdateWithoutUpdaterInput, Prisma.match_eventsUncheckedUpdateWithoutUpdaterInput>
+}
+
+export type match_eventsUpdateManyWithWhereWithoutUpdaterInput = {
+  where: Prisma.match_eventsScalarWhereInput
+  data: Prisma.XOR<Prisma.match_eventsUpdateManyMutationInput, Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterInput>
+}
+
+export type match_eventsCreateWithoutClubInput = {
+  id?: string
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
+  player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
+  relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
+  assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
+}
+
+export type match_eventsUncheckedCreateWithoutClubInput = {
+  id?: string
+  matchId: string
+  competitionId: string
+  playerMatchId?: string | null
+  relatedPlayerMatchId?: string | null
+  assistMatchPlayerId?: string | null
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type match_eventsCreateOrConnectWithoutClubInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  create: Prisma.XOR<Prisma.match_eventsCreateWithoutClubInput, Prisma.match_eventsUncheckedCreateWithoutClubInput>
+}
+
+export type match_eventsCreateManyClubInputEnvelope = {
+  data: Prisma.match_eventsCreateManyClubInput | Prisma.match_eventsCreateManyClubInput[]
+  skipDuplicates?: boolean
+}
+
+export type match_eventsUpsertWithWhereUniqueWithoutClubInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  update: Prisma.XOR<Prisma.match_eventsUpdateWithoutClubInput, Prisma.match_eventsUncheckedUpdateWithoutClubInput>
+  create: Prisma.XOR<Prisma.match_eventsCreateWithoutClubInput, Prisma.match_eventsUncheckedCreateWithoutClubInput>
+}
+
+export type match_eventsUpdateWithWhereUniqueWithoutClubInput = {
+  where: Prisma.match_eventsWhereUniqueInput
+  data: Prisma.XOR<Prisma.match_eventsUpdateWithoutClubInput, Prisma.match_eventsUncheckedUpdateWithoutClubInput>
+}
+
+export type match_eventsUpdateManyWithWhereWithoutClubInput = {
+  where: Prisma.match_eventsScalarWhereInput
+  data: Prisma.XOR<Prisma.match_eventsUpdateManyMutationInput, Prisma.match_eventsUncheckedUpdateManyWithoutClubInput>
+}
+
+export type match_eventsCreateWithoutMatchInput = {
+  id?: string
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
+  player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
+  relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
+  assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
+}
+
+export type match_eventsUncheckedCreateWithoutMatchInput = {
+  id?: string
+  clubId?: string | null
+  playerMatchId?: string | null
+  relatedPlayerMatchId?: string | null
+  assistMatchPlayerId?: string | null
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsCreateOrConnectWithoutMatchInput = {
@@ -724,23 +1181,6 @@ export type match_eventsUpdateManyWithWhereWithoutMatchInput = {
   data: Prisma.XOR<Prisma.match_eventsUpdateManyMutationInput, Prisma.match_eventsUncheckedUpdateManyWithoutMatchInput>
 }
 
-export type match_eventsScalarWhereInput = {
-  AND?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
-  OR?: Prisma.match_eventsScalarWhereInput[]
-  NOT?: Prisma.match_eventsScalarWhereInput | Prisma.match_eventsScalarWhereInput[]
-  id?: Prisma.UuidFilter<"match_events"> | string
-  matchId?: Prisma.UuidFilter<"match_events"> | string
-  competitionId?: Prisma.UuidFilter<"match_events"> | string
-  playerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
-  relatedPlayerMatchId?: Prisma.UuidNullableFilter<"match_events"> | string | null
-  assistMatchPlayerId?: Prisma.UuidNullableFilter<"match_events"> | string | null
-  eventType?: Prisma.EnumMatchEventTypeFilter<"match_events"> | $Enums.MatchEventType
-  minute?: Prisma.IntFilter<"match_events"> | number
-  addedTime?: Prisma.IntFilter<"match_events"> | number
-  notes?: Prisma.StringNullableFilter<"match_events"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"match_events"> | Date | string
-}
-
 export type match_eventsCreateWithoutPlayerInput = {
   id?: string
   eventType: $Enums.MatchEventType
@@ -748,20 +1188,30 @@ export type match_eventsCreateWithoutPlayerInput = {
   addedTime?: number
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
   match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
   relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
   assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
 }
 
 export type match_eventsUncheckedCreateWithoutPlayerInput = {
   id?: string
+  clubId?: string | null
   relatedPlayerMatchId?: string | null
   assistMatchPlayerId?: string | null
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsCreateOrConnectWithoutPlayerInput = {
@@ -781,20 +1231,30 @@ export type match_eventsCreateWithoutRelatedPlayerInput = {
   addedTime?: number
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
   match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
   player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
   assistPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsAssistInput
 }
 
 export type match_eventsUncheckedCreateWithoutRelatedPlayerInput = {
   id?: string
+  clubId?: string | null
   playerMatchId?: string | null
   assistMatchPlayerId?: string | null
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsCreateOrConnectWithoutRelatedPlayerInput = {
@@ -814,20 +1274,30 @@ export type match_eventsCreateWithoutAssistPlayerInput = {
   addedTime?: number
   notes?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
   match: Prisma.matchesCreateNestedOneWithoutEventsInput
+  club?: Prisma.clubsCreateNestedOneWithoutMatchEventsInput
+  recorder?: Prisma.usersCreateNestedOneWithoutRecordedMatchEventsInput
+  updater?: Prisma.usersCreateNestedOneWithoutUpdatedMatchEventsInput
   player?: Prisma.match_playersCreateNestedOneWithoutEventsAsPlayerInput
   relatedPlayer?: Prisma.match_playersCreateNestedOneWithoutEventsAsRelatedInput
 }
 
 export type match_eventsUncheckedCreateWithoutAssistPlayerInput = {
   id?: string
+  clubId?: string | null
   playerMatchId?: string | null
   relatedPlayerMatchId?: string | null
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsCreateOrConnectWithoutAssistPlayerInput = {
@@ -888,8 +1358,11 @@ export type match_eventsUpdateManyWithWhereWithoutAssistPlayerInput = {
   data: Prisma.XOR<Prisma.match_eventsUpdateManyMutationInput, Prisma.match_eventsUncheckedUpdateManyWithoutAssistPlayerInput>
 }
 
-export type match_eventsCreateManyMatchInput = {
+export type match_eventsCreateManyRecorderInput = {
   id?: string
+  matchId: string
+  competitionId: string
+  clubId?: string | null
   playerMatchId?: string | null
   relatedPlayerMatchId?: string | null
   assistMatchPlayerId?: string | null
@@ -897,7 +1370,222 @@ export type match_eventsCreateManyMatchInput = {
   minute: number
   addedTime?: number
   notes?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type match_eventsCreateManyUpdaterInput = {
+  id?: string
+  matchId: string
+  competitionId: string
+  clubId?: string | null
+  playerMatchId?: string | null
+  relatedPlayerMatchId?: string | null
+  assistMatchPlayerId?: string | null
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  recordedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type match_eventsUpdateWithoutRecorderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
+  player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
+  relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
+  assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
+}
+
+export type match_eventsUncheckedUpdateWithoutRecorderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type match_eventsUncheckedUpdateManyWithoutRecorderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type match_eventsUpdateWithoutUpdaterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
+  relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
+  assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
+}
+
+export type match_eventsUncheckedUpdateWithoutUpdaterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type match_eventsUncheckedUpdateManyWithoutUpdaterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type match_eventsCreateManyClubInput = {
+  id?: string
+  matchId: string
+  competitionId: string
+  playerMatchId?: string | null
+  relatedPlayerMatchId?: string | null
+  assistMatchPlayerId?: string | null
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type match_eventsUpdateWithoutClubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
+  player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
+  relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
+  assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
+}
+
+export type match_eventsUncheckedUpdateWithoutClubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type match_eventsUncheckedUpdateManyWithoutClubInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  matchId?: Prisma.StringFieldUpdateOperationsInput | string
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
+  minute?: Prisma.IntFieldUpdateOperationsInput | number
+  addedTime?: Prisma.IntFieldUpdateOperationsInput | number
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type match_eventsCreateManyMatchInput = {
+  id?: string
+  clubId?: string | null
+  playerMatchId?: string | null
+  relatedPlayerMatchId?: string | null
+  assistMatchPlayerId?: string | null
+  eventType: $Enums.MatchEventType
+  minute: number
+  addedTime?: number
+  notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsUpdateWithoutMatchInput = {
@@ -907,6 +1595,11 @@ export type match_eventsUpdateWithoutMatchInput = {
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
   player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
   relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
   assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
@@ -914,6 +1607,7 @@ export type match_eventsUpdateWithoutMatchInput = {
 
 export type match_eventsUncheckedUpdateWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -921,11 +1615,16 @@ export type match_eventsUncheckedUpdateWithoutMatchInput = {
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUncheckedUpdateManyWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -933,40 +1632,59 @@ export type match_eventsUncheckedUpdateManyWithoutMatchInput = {
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsCreateManyPlayerInput = {
   id?: string
+  clubId?: string | null
   relatedPlayerMatchId?: string | null
   assistMatchPlayerId?: string | null
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsCreateManyRelatedPlayerInput = {
   id?: string
+  clubId?: string | null
   playerMatchId?: string | null
   assistMatchPlayerId?: string | null
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsCreateManyAssistPlayerInput = {
   id?: string
+  clubId?: string | null
   playerMatchId?: string | null
   relatedPlayerMatchId?: string | null
   eventType: $Enums.MatchEventType
   minute: number
   addedTime?: number
   notes?: string | null
+  recordedBy?: string | null
+  updatedBy?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
 }
 
 export type match_eventsUpdateWithoutPlayerInput = {
@@ -976,31 +1694,46 @@ export type match_eventsUpdateWithoutPlayerInput = {
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
   relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
   assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
 }
 
 export type match_eventsUncheckedUpdateWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUncheckedUpdateManyWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUpdateWithoutRelatedPlayerInput = {
@@ -1010,31 +1743,46 @@ export type match_eventsUpdateWithoutRelatedPlayerInput = {
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
   player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
   assistPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsAssistNestedInput
 }
 
 export type match_eventsUncheckedUpdateWithoutRelatedPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUncheckedUpdateManyWithoutRelatedPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assistMatchPlayerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUpdateWithoutAssistPlayerInput = {
@@ -1044,31 +1792,46 @@ export type match_eventsUpdateWithoutAssistPlayerInput = {
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   match?: Prisma.matchesUpdateOneRequiredWithoutEventsNestedInput
+  club?: Prisma.clubsUpdateOneWithoutMatchEventsNestedInput
+  recorder?: Prisma.usersUpdateOneWithoutRecordedMatchEventsNestedInput
+  updater?: Prisma.usersUpdateOneWithoutUpdatedMatchEventsNestedInput
   player?: Prisma.match_playersUpdateOneWithoutEventsAsPlayerNestedInput
   relatedPlayer?: Prisma.match_playersUpdateOneWithoutEventsAsRelatedNestedInput
 }
 
 export type match_eventsUncheckedUpdateWithoutAssistPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type match_eventsUncheckedUpdateManyWithoutAssistPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  clubId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   playerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   relatedPlayerMatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventType?: Prisma.EnumMatchEventTypeFieldUpdateOperationsInput | $Enums.MatchEventType
   minute?: Prisma.IntFieldUpdateOperationsInput | number
   addedTime?: Prisma.IntFieldUpdateOperationsInput | number
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -1077,6 +1840,7 @@ export type match_eventsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   id?: boolean
   matchId?: boolean
   competitionId?: boolean
+  clubId?: boolean
   playerMatchId?: boolean
   relatedPlayerMatchId?: boolean
   assistMatchPlayerId?: boolean
@@ -1084,8 +1848,15 @@ export type match_eventsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   minute?: boolean
   addedTime?: boolean
   notes?: boolean
+  recordedBy?: boolean
+  updatedBy?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  deletedAt?: boolean
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
+  club?: boolean | Prisma.match_events$clubArgs<ExtArgs>
+  recorder?: boolean | Prisma.match_events$recorderArgs<ExtArgs>
+  updater?: boolean | Prisma.match_events$updaterArgs<ExtArgs>
   player?: boolean | Prisma.match_events$playerArgs<ExtArgs>
   relatedPlayer?: boolean | Prisma.match_events$relatedPlayerArgs<ExtArgs>
   assistPlayer?: boolean | Prisma.match_events$assistPlayerArgs<ExtArgs>
@@ -1095,6 +1866,7 @@ export type match_eventsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   matchId?: boolean
   competitionId?: boolean
+  clubId?: boolean
   playerMatchId?: boolean
   relatedPlayerMatchId?: boolean
   assistMatchPlayerId?: boolean
@@ -1102,8 +1874,15 @@ export type match_eventsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   minute?: boolean
   addedTime?: boolean
   notes?: boolean
+  recordedBy?: boolean
+  updatedBy?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  deletedAt?: boolean
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
+  club?: boolean | Prisma.match_events$clubArgs<ExtArgs>
+  recorder?: boolean | Prisma.match_events$recorderArgs<ExtArgs>
+  updater?: boolean | Prisma.match_events$updaterArgs<ExtArgs>
   player?: boolean | Prisma.match_events$playerArgs<ExtArgs>
   relatedPlayer?: boolean | Prisma.match_events$relatedPlayerArgs<ExtArgs>
   assistPlayer?: boolean | Prisma.match_events$assistPlayerArgs<ExtArgs>
@@ -1113,6 +1892,7 @@ export type match_eventsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   matchId?: boolean
   competitionId?: boolean
+  clubId?: boolean
   playerMatchId?: boolean
   relatedPlayerMatchId?: boolean
   assistMatchPlayerId?: boolean
@@ -1120,8 +1900,15 @@ export type match_eventsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   minute?: boolean
   addedTime?: boolean
   notes?: boolean
+  recordedBy?: boolean
+  updatedBy?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  deletedAt?: boolean
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
+  club?: boolean | Prisma.match_events$clubArgs<ExtArgs>
+  recorder?: boolean | Prisma.match_events$recorderArgs<ExtArgs>
+  updater?: boolean | Prisma.match_events$updaterArgs<ExtArgs>
   player?: boolean | Prisma.match_events$playerArgs<ExtArgs>
   relatedPlayer?: boolean | Prisma.match_events$relatedPlayerArgs<ExtArgs>
   assistPlayer?: boolean | Prisma.match_events$assistPlayerArgs<ExtArgs>
@@ -1131,6 +1918,7 @@ export type match_eventsSelectScalar = {
   id?: boolean
   matchId?: boolean
   competitionId?: boolean
+  clubId?: boolean
   playerMatchId?: boolean
   relatedPlayerMatchId?: boolean
   assistMatchPlayerId?: boolean
@@ -1138,24 +1926,37 @@ export type match_eventsSelectScalar = {
   minute?: boolean
   addedTime?: boolean
   notes?: boolean
+  recordedBy?: boolean
+  updatedBy?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  deletedAt?: boolean
 }
 
-export type match_eventsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "competitionId" | "playerMatchId" | "relatedPlayerMatchId" | "assistMatchPlayerId" | "eventType" | "minute" | "addedTime" | "notes" | "createdAt", ExtArgs["result"]["match_events"]>
+export type match_eventsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "competitionId" | "clubId" | "playerMatchId" | "relatedPlayerMatchId" | "assistMatchPlayerId" | "eventType" | "minute" | "addedTime" | "notes" | "recordedBy" | "updatedBy" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["match_events"]>
 export type match_eventsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
+  club?: boolean | Prisma.match_events$clubArgs<ExtArgs>
+  recorder?: boolean | Prisma.match_events$recorderArgs<ExtArgs>
+  updater?: boolean | Prisma.match_events$updaterArgs<ExtArgs>
   player?: boolean | Prisma.match_events$playerArgs<ExtArgs>
   relatedPlayer?: boolean | Prisma.match_events$relatedPlayerArgs<ExtArgs>
   assistPlayer?: boolean | Prisma.match_events$assistPlayerArgs<ExtArgs>
 }
 export type match_eventsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
+  club?: boolean | Prisma.match_events$clubArgs<ExtArgs>
+  recorder?: boolean | Prisma.match_events$recorderArgs<ExtArgs>
+  updater?: boolean | Prisma.match_events$updaterArgs<ExtArgs>
   player?: boolean | Prisma.match_events$playerArgs<ExtArgs>
   relatedPlayer?: boolean | Prisma.match_events$relatedPlayerArgs<ExtArgs>
   assistPlayer?: boolean | Prisma.match_events$assistPlayerArgs<ExtArgs>
 }
 export type match_eventsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
+  club?: boolean | Prisma.match_events$clubArgs<ExtArgs>
+  recorder?: boolean | Prisma.match_events$recorderArgs<ExtArgs>
+  updater?: boolean | Prisma.match_events$updaterArgs<ExtArgs>
   player?: boolean | Prisma.match_events$playerArgs<ExtArgs>
   relatedPlayer?: boolean | Prisma.match_events$relatedPlayerArgs<ExtArgs>
   assistPlayer?: boolean | Prisma.match_events$assistPlayerArgs<ExtArgs>
@@ -1165,6 +1966,9 @@ export type $match_eventsPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "match_events"
   objects: {
     match: Prisma.$matchesPayload<ExtArgs>
+    club: Prisma.$clubsPayload<ExtArgs> | null
+    recorder: Prisma.$usersPayload<ExtArgs> | null
+    updater: Prisma.$usersPayload<ExtArgs> | null
     player: Prisma.$match_playersPayload<ExtArgs> | null
     relatedPlayer: Prisma.$match_playersPayload<ExtArgs> | null
     assistPlayer: Prisma.$match_playersPayload<ExtArgs> | null
@@ -1173,6 +1977,7 @@ export type $match_eventsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: string
     matchId: string
     competitionId: string
+    clubId: string | null
     playerMatchId: string | null
     relatedPlayerMatchId: string | null
     assistMatchPlayerId: string | null
@@ -1180,7 +1985,11 @@ export type $match_eventsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     minute: number
     addedTime: number
     notes: string | null
+    recordedBy: string | null
+    updatedBy: string | null
     createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
   }, ExtArgs["result"]["match_events"]>
   composites: {}
 }
@@ -1576,6 +2385,9 @@ readonly fields: match_eventsFieldRefs;
 export interface Prisma__match_eventsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   match<T extends Prisma.matchesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matchesDefaultArgs<ExtArgs>>): Prisma.Prisma__matchesClient<runtime.Types.Result.GetResult<Prisma.$matchesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  club<T extends Prisma.match_events$clubArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_events$clubArgs<ExtArgs>>): Prisma.Prisma__clubsClient<runtime.Types.Result.GetResult<Prisma.$clubsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  recorder<T extends Prisma.match_events$recorderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_events$recorderArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updater<T extends Prisma.match_events$updaterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_events$updaterArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   player<T extends Prisma.match_events$playerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_events$playerArgs<ExtArgs>>): Prisma.Prisma__match_playersClient<runtime.Types.Result.GetResult<Prisma.$match_playersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   relatedPlayer<T extends Prisma.match_events$relatedPlayerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_events$relatedPlayerArgs<ExtArgs>>): Prisma.Prisma__match_playersClient<runtime.Types.Result.GetResult<Prisma.$match_playersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   assistPlayer<T extends Prisma.match_events$assistPlayerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.match_events$assistPlayerArgs<ExtArgs>>): Prisma.Prisma__match_playersClient<runtime.Types.Result.GetResult<Prisma.$match_playersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1611,6 +2423,7 @@ export interface match_eventsFieldRefs {
   readonly id: Prisma.FieldRef<"match_events", 'String'>
   readonly matchId: Prisma.FieldRef<"match_events", 'String'>
   readonly competitionId: Prisma.FieldRef<"match_events", 'String'>
+  readonly clubId: Prisma.FieldRef<"match_events", 'String'>
   readonly playerMatchId: Prisma.FieldRef<"match_events", 'String'>
   readonly relatedPlayerMatchId: Prisma.FieldRef<"match_events", 'String'>
   readonly assistMatchPlayerId: Prisma.FieldRef<"match_events", 'String'>
@@ -1618,7 +2431,11 @@ export interface match_eventsFieldRefs {
   readonly minute: Prisma.FieldRef<"match_events", 'Int'>
   readonly addedTime: Prisma.FieldRef<"match_events", 'Int'>
   readonly notes: Prisma.FieldRef<"match_events", 'String'>
+  readonly recordedBy: Prisma.FieldRef<"match_events", 'String'>
+  readonly updatedBy: Prisma.FieldRef<"match_events", 'String'>
   readonly createdAt: Prisma.FieldRef<"match_events", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"match_events", 'DateTime'>
+  readonly deletedAt: Prisma.FieldRef<"match_events", 'DateTime'>
 }
     
 
@@ -2017,6 +2834,63 @@ export type match_eventsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many match_events to delete.
    */
   limit?: number
+}
+
+/**
+ * match_events.club
+ */
+export type match_events$clubArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the clubs
+   */
+  select?: Prisma.clubsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the clubs
+   */
+  omit?: Prisma.clubsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.clubsInclude<ExtArgs> | null
+  where?: Prisma.clubsWhereInput
+}
+
+/**
+ * match_events.recorder
+ */
+export type match_events$recorderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
+}
+
+/**
+ * match_events.updater
+ */
+export type match_events$updaterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
 }
 
 /**

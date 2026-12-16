@@ -113,23 +113,6 @@ export async function submitCompetitionRegistrationAction(
       }
 
       for (const playerId of parsed.data.playerIds) {
-        const existing = await tx.competition_players.findFirst({
-          where: { playerProfileId: playerId, seasonId: competition.seasonId },
-          select: { id: true, competitionId: true, status: true },
-        });
-        if (existing) {
-          if (existing.status === CompetitionPlayerStatus.WITHDRAWN && existing.competitionId === competition.id) {
-            await tx.competition_players.update({
-              where: { id: existing.id },
-              data: { status: CompetitionPlayerStatus.PENDING, rejectionReason: null, reviewedAt: null, reviewedBy: null },
-            });
-            continue;
-          }
-          throw new Error(existing.competitionId === competition.id
-            ? "PLAYER_ALREADY_REGISTERED"
-            : "PLAYER_IN_OTHER_CATEGORY");
-        }
-
         const player = await tx.player_profiles.findFirst({
           where: { id: playerId, clubId: club.id, isActive: true },
           select: {
@@ -159,6 +142,64 @@ export async function submitCompetitionRegistrationAction(
           age < competition.ageCategory.minAge ||
           age > competition.ageCategory.maxAge) {
           throw new Error(`PLAYER_AGE_INVALID:${player.fullName}`);
+        }
+
+        const existing = await tx.competition_players.findFirst({
+          where: { playerProfileId: playerId, seasonId: competition.seasonId },
+          select: {
+            id: true,
+            competitionId: true,
+            competitionClubId: true,
+            clubId: true,
+            status: true,
+            ageAtRegistration: true,
+            jerseyNumber: true,
+          },
+        });
+        if (existing) {
+          if (
+            existing.status === CompetitionPlayerStatus.WITHDRAWN &&
+            existing.competitionId === competition.id &&
+            existing.clubId === club.id &&
+            existing.competitionClubId === clubEntry.id
+          ) {
+            const reapplied = await tx.competition_players.update({
+              where: { id: existing.id },
+              data: {
+                status: CompetitionPlayerStatus.PENDING,
+                jerseyNumber: player.jerseyNumber,
+                ageAtRegistration: age,
+                registeredAt: now,
+                rejectionReason: null,
+                reviewedAt: null,
+                reviewedBy: null,
+              },
+              select: { id: true, playerProfileId: true, ageAtRegistration: true, jerseyNumber: true, status: true },
+            });
+            await tx.audit_logs.create({
+              data: {
+                actorId: coach.id,
+                action: "REAPPLY_PLAYER_REGISTRATION",
+                entityType: "competition_player",
+                entityId: reapplied.id,
+                beforeData: {
+                  status: existing.status,
+                  ageAtRegistration: existing.ageAtRegistration,
+                  jerseyNumber: existing.jerseyNumber,
+                },
+                afterData: {
+                  ...reapplied,
+                  competitionId: competition.id,
+                  seasonId: competition.seasonId,
+                  clubId: club.id,
+                },
+              },
+            });
+            continue;
+          }
+          throw new Error(existing.competitionId === competition.id
+            ? "PLAYER_ALREADY_REGISTERED"
+            : "PLAYER_IN_OTHER_CATEGORY");
         }
 
         const registration = await tx.competition_players.create({

@@ -3,18 +3,13 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getSession } from "@/lib/auth";
+import { getDashboardPathForRole } from "@/lib/role-dashboard";
 import LoginForm from "./login-form";
 
 export const metadata: Metadata = {
   title: "Masuk | Liga Muda Pesawaran",
   description: "Masuk ke portal Liga Muda Pesawaran.",
 };
-
-const dashboardByRole = {
-  ADMIN: "/admin",
-  COACH: "/coach",
-  PLAYER: "/player",
-} as const;
 
 export default function LoginPage() {
   return (
@@ -35,8 +30,10 @@ async function LoginContent() {
   const session = await getSession();
   const role = session?.user?.role;
 
-  if (role && role in dashboardByRole) {
-    redirect(dashboardByRole[role as keyof typeof dashboardByRole]);
+  const destination = getDashboardPathForRole(role);
+
+  if (destination) {
+    redirect(destination);
   }
 
   return (

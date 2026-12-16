@@ -217,6 +217,7 @@ export type clubsWhereInput = {
   assignments?: Prisma.Coach_assignmentsListRelationFilter
   players?: Prisma.Player_profilesListRelationFilter
   entries?: Prisma.Competition_clubsListRelationFilter
+  matchEvents?: Prisma.Match_eventsListRelationFilter
 }
 
 export type clubsOrderByWithRelationInput = {
@@ -232,6 +233,7 @@ export type clubsOrderByWithRelationInput = {
   assignments?: Prisma.coach_assignmentsOrderByRelationAggregateInput
   players?: Prisma.player_profilesOrderByRelationAggregateInput
   entries?: Prisma.competition_clubsOrderByRelationAggregateInput
+  matchEvents?: Prisma.match_eventsOrderByRelationAggregateInput
 }
 
 export type clubsWhereUniqueInput = Prisma.AtLeast<{
@@ -250,6 +252,7 @@ export type clubsWhereUniqueInput = Prisma.AtLeast<{
   assignments?: Prisma.Coach_assignmentsListRelationFilter
   players?: Prisma.Player_profilesListRelationFilter
   entries?: Prisma.Competition_clubsListRelationFilter
+  matchEvents?: Prisma.Match_eventsListRelationFilter
 }, "id" | "name">
 
 export type clubsOrderByWithAggregationInput = {
@@ -295,6 +298,7 @@ export type clubsCreateInput = {
   assignments?: Prisma.coach_assignmentsCreateNestedManyWithoutClubInput
   players?: Prisma.player_profilesCreateNestedManyWithoutClubInput
   entries?: Prisma.competition_clubsCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsCreateNestedManyWithoutClubInput
 }
 
 export type clubsUncheckedCreateInput = {
@@ -310,6 +314,7 @@ export type clubsUncheckedCreateInput = {
   assignments?: Prisma.coach_assignmentsUncheckedCreateNestedManyWithoutClubInput
   players?: Prisma.player_profilesUncheckedCreateNestedManyWithoutClubInput
   entries?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type clubsUpdateInput = {
@@ -325,6 +330,7 @@ export type clubsUpdateInput = {
   assignments?: Prisma.coach_assignmentsUpdateManyWithoutClubNestedInput
   players?: Prisma.player_profilesUpdateManyWithoutClubNestedInput
   entries?: Prisma.competition_clubsUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUpdateManyWithoutClubNestedInput
 }
 
 export type clubsUncheckedUpdateInput = {
@@ -340,6 +346,7 @@ export type clubsUncheckedUpdateInput = {
   assignments?: Prisma.coach_assignmentsUncheckedUpdateManyWithoutClubNestedInput
   players?: Prisma.player_profilesUncheckedUpdateManyWithoutClubNestedInput
   entries?: Prisma.competition_clubsUncheckedUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutClubNestedInput
 }
 
 export type clubsCreateManyInput = {
@@ -419,6 +426,11 @@ export type clubsMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type ClubsNullableScalarRelationFilter = {
+  is?: Prisma.clubsWhereInput | null
+  isNot?: Prisma.clubsWhereInput | null
+}
+
 export type clubsCreateNestedOneWithoutAssignmentsInput = {
   create?: Prisma.XOR<Prisma.clubsCreateWithoutAssignmentsInput, Prisma.clubsUncheckedCreateWithoutAssignmentsInput>
   connectOrCreate?: Prisma.clubsCreateOrConnectWithoutAssignmentsInput
@@ -461,6 +473,22 @@ export type clubsUpdateOneRequiredWithoutEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.clubsUpdateToOneWithWhereWithoutEntriesInput, Prisma.clubsUpdateWithoutEntriesInput>, Prisma.clubsUncheckedUpdateWithoutEntriesInput>
 }
 
+export type clubsCreateNestedOneWithoutMatchEventsInput = {
+  create?: Prisma.XOR<Prisma.clubsCreateWithoutMatchEventsInput, Prisma.clubsUncheckedCreateWithoutMatchEventsInput>
+  connectOrCreate?: Prisma.clubsCreateOrConnectWithoutMatchEventsInput
+  connect?: Prisma.clubsWhereUniqueInput
+}
+
+export type clubsUpdateOneWithoutMatchEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.clubsCreateWithoutMatchEventsInput, Prisma.clubsUncheckedCreateWithoutMatchEventsInput>
+  connectOrCreate?: Prisma.clubsCreateOrConnectWithoutMatchEventsInput
+  upsert?: Prisma.clubsUpsertWithoutMatchEventsInput
+  disconnect?: Prisma.clubsWhereInput | boolean
+  delete?: Prisma.clubsWhereInput | boolean
+  connect?: Prisma.clubsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.clubsUpdateToOneWithWhereWithoutMatchEventsInput, Prisma.clubsUpdateWithoutMatchEventsInput>, Prisma.clubsUncheckedUpdateWithoutMatchEventsInput>
+}
+
 export type clubsCreateWithoutAssignmentsInput = {
   id?: string
   name: string
@@ -473,6 +501,7 @@ export type clubsCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string
   players?: Prisma.player_profilesCreateNestedManyWithoutClubInput
   entries?: Prisma.competition_clubsCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsCreateNestedManyWithoutClubInput
 }
 
 export type clubsUncheckedCreateWithoutAssignmentsInput = {
@@ -487,6 +516,7 @@ export type clubsUncheckedCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string
   players?: Prisma.player_profilesUncheckedCreateNestedManyWithoutClubInput
   entries?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type clubsCreateOrConnectWithoutAssignmentsInput = {
@@ -517,6 +547,7 @@ export type clubsUpdateWithoutAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.player_profilesUpdateManyWithoutClubNestedInput
   entries?: Prisma.competition_clubsUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUpdateManyWithoutClubNestedInput
 }
 
 export type clubsUncheckedUpdateWithoutAssignmentsInput = {
@@ -531,6 +562,7 @@ export type clubsUncheckedUpdateWithoutAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.player_profilesUncheckedUpdateManyWithoutClubNestedInput
   entries?: Prisma.competition_clubsUncheckedUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutClubNestedInput
 }
 
 export type clubsCreateWithoutPlayersInput = {
@@ -545,6 +577,7 @@ export type clubsCreateWithoutPlayersInput = {
   updatedAt?: Date | string
   assignments?: Prisma.coach_assignmentsCreateNestedManyWithoutClubInput
   entries?: Prisma.competition_clubsCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsCreateNestedManyWithoutClubInput
 }
 
 export type clubsUncheckedCreateWithoutPlayersInput = {
@@ -559,6 +592,7 @@ export type clubsUncheckedCreateWithoutPlayersInput = {
   updatedAt?: Date | string
   assignments?: Prisma.coach_assignmentsUncheckedCreateNestedManyWithoutClubInput
   entries?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type clubsCreateOrConnectWithoutPlayersInput = {
@@ -589,6 +623,7 @@ export type clubsUpdateWithoutPlayersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.coach_assignmentsUpdateManyWithoutClubNestedInput
   entries?: Prisma.competition_clubsUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUpdateManyWithoutClubNestedInput
 }
 
 export type clubsUncheckedUpdateWithoutPlayersInput = {
@@ -603,6 +638,7 @@ export type clubsUncheckedUpdateWithoutPlayersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.coach_assignmentsUncheckedUpdateManyWithoutClubNestedInput
   entries?: Prisma.competition_clubsUncheckedUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutClubNestedInput
 }
 
 export type clubsCreateWithoutEntriesInput = {
@@ -617,6 +653,7 @@ export type clubsCreateWithoutEntriesInput = {
   updatedAt?: Date | string
   assignments?: Prisma.coach_assignmentsCreateNestedManyWithoutClubInput
   players?: Prisma.player_profilesCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsCreateNestedManyWithoutClubInput
 }
 
 export type clubsUncheckedCreateWithoutEntriesInput = {
@@ -631,6 +668,7 @@ export type clubsUncheckedCreateWithoutEntriesInput = {
   updatedAt?: Date | string
   assignments?: Prisma.coach_assignmentsUncheckedCreateNestedManyWithoutClubInput
   players?: Prisma.player_profilesUncheckedCreateNestedManyWithoutClubInput
+  matchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutClubInput
 }
 
 export type clubsCreateOrConnectWithoutEntriesInput = {
@@ -661,6 +699,7 @@ export type clubsUpdateWithoutEntriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.coach_assignmentsUpdateManyWithoutClubNestedInput
   players?: Prisma.player_profilesUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUpdateManyWithoutClubNestedInput
 }
 
 export type clubsUncheckedUpdateWithoutEntriesInput = {
@@ -675,6 +714,83 @@ export type clubsUncheckedUpdateWithoutEntriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.coach_assignmentsUncheckedUpdateManyWithoutClubNestedInput
   players?: Prisma.player_profilesUncheckedUpdateManyWithoutClubNestedInput
+  matchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutClubNestedInput
+}
+
+export type clubsCreateWithoutMatchEventsInput = {
+  id?: string
+  name: string
+  logoUrl?: string | null
+  logoPublicId?: string | null
+  city?: string | null
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.coach_assignmentsCreateNestedManyWithoutClubInput
+  players?: Prisma.player_profilesCreateNestedManyWithoutClubInput
+  entries?: Prisma.competition_clubsCreateNestedManyWithoutClubInput
+}
+
+export type clubsUncheckedCreateWithoutMatchEventsInput = {
+  id?: string
+  name: string
+  logoUrl?: string | null
+  logoPublicId?: string | null
+  city?: string | null
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignments?: Prisma.coach_assignmentsUncheckedCreateNestedManyWithoutClubInput
+  players?: Prisma.player_profilesUncheckedCreateNestedManyWithoutClubInput
+  entries?: Prisma.competition_clubsUncheckedCreateNestedManyWithoutClubInput
+}
+
+export type clubsCreateOrConnectWithoutMatchEventsInput = {
+  where: Prisma.clubsWhereUniqueInput
+  create: Prisma.XOR<Prisma.clubsCreateWithoutMatchEventsInput, Prisma.clubsUncheckedCreateWithoutMatchEventsInput>
+}
+
+export type clubsUpsertWithoutMatchEventsInput = {
+  update: Prisma.XOR<Prisma.clubsUpdateWithoutMatchEventsInput, Prisma.clubsUncheckedUpdateWithoutMatchEventsInput>
+  create: Prisma.XOR<Prisma.clubsCreateWithoutMatchEventsInput, Prisma.clubsUncheckedCreateWithoutMatchEventsInput>
+  where?: Prisma.clubsWhereInput
+}
+
+export type clubsUpdateToOneWithWhereWithoutMatchEventsInput = {
+  where?: Prisma.clubsWhereInput
+  data: Prisma.XOR<Prisma.clubsUpdateWithoutMatchEventsInput, Prisma.clubsUncheckedUpdateWithoutMatchEventsInput>
+}
+
+export type clubsUpdateWithoutMatchEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.coach_assignmentsUpdateManyWithoutClubNestedInput
+  players?: Prisma.player_profilesUpdateManyWithoutClubNestedInput
+  entries?: Prisma.competition_clubsUpdateManyWithoutClubNestedInput
+}
+
+export type clubsUncheckedUpdateWithoutMatchEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.coach_assignmentsUncheckedUpdateManyWithoutClubNestedInput
+  players?: Prisma.player_profilesUncheckedUpdateManyWithoutClubNestedInput
+  entries?: Prisma.competition_clubsUncheckedUpdateManyWithoutClubNestedInput
 }
 
 
@@ -686,12 +802,14 @@ export type ClubsCountOutputType = {
   assignments: number
   players: number
   entries: number
+  matchEvents: number
 }
 
 export type ClubsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignments?: boolean | ClubsCountOutputTypeCountAssignmentsArgs
   players?: boolean | ClubsCountOutputTypeCountPlayersArgs
   entries?: boolean | ClubsCountOutputTypeCountEntriesArgs
+  matchEvents?: boolean | ClubsCountOutputTypeCountMatchEventsArgs
 }
 
 /**
@@ -725,6 +843,13 @@ export type ClubsCountOutputTypeCountEntriesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.competition_clubsWhereInput
 }
 
+/**
+ * ClubsCountOutputType without action
+ */
+export type ClubsCountOutputTypeCountMatchEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.match_eventsWhereInput
+}
+
 
 export type clubsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -739,6 +864,7 @@ export type clubsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assignments?: boolean | Prisma.clubs$assignmentsArgs<ExtArgs>
   players?: boolean | Prisma.clubs$playersArgs<ExtArgs>
   entries?: boolean | Prisma.clubs$entriesArgs<ExtArgs>
+  matchEvents?: boolean | Prisma.clubs$matchEventsArgs<ExtArgs>
   _count?: boolean | Prisma.ClubsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clubs"]>
 
@@ -783,6 +909,7 @@ export type clubsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   assignments?: boolean | Prisma.clubs$assignmentsArgs<ExtArgs>
   players?: boolean | Prisma.clubs$playersArgs<ExtArgs>
   entries?: boolean | Prisma.clubs$entriesArgs<ExtArgs>
+  matchEvents?: boolean | Prisma.clubs$matchEventsArgs<ExtArgs>
   _count?: boolean | Prisma.ClubsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type clubsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -794,6 +921,7 @@ export type $clubsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     assignments: Prisma.$coach_assignmentsPayload<ExtArgs>[]
     players: Prisma.$player_profilesPayload<ExtArgs>[]
     entries: Prisma.$competition_clubsPayload<ExtArgs>[]
+    matchEvents: Prisma.$match_eventsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1202,6 +1330,7 @@ export interface Prisma__clubsClient<T, Null = never, ExtArgs extends runtime.Ty
   assignments<T extends Prisma.clubs$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clubs$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$coach_assignmentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   players<T extends Prisma.clubs$playersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clubs$playersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$player_profilesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   entries<T extends Prisma.clubs$entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clubs$entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$competition_clubsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matchEvents<T extends Prisma.clubs$matchEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clubs$matchEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1702,6 +1831,30 @@ export type clubs$entriesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.Competition_clubsScalarFieldEnum | Prisma.Competition_clubsScalarFieldEnum[]
+}
+
+/**
+ * clubs.matchEvents
+ */
+export type clubs$matchEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the match_events
+   */
+  select?: Prisma.match_eventsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the match_events
+   */
+  omit?: Prisma.match_eventsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.match_eventsInclude<ExtArgs> | null
+  where?: Prisma.match_eventsWhereInput
+  orderBy?: Prisma.match_eventsOrderByWithRelationInput | Prisma.match_eventsOrderByWithRelationInput[]
+  cursor?: Prisma.match_eventsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Match_eventsScalarFieldEnum | Prisma.Match_eventsScalarFieldEnum[]
 }
 
 /**

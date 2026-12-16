@@ -7,6 +7,7 @@ const links = [
   { href: "#beranda", label: "Beranda" },
   { href: "#kategori", label: "Kategori usia" },
   { href: "#kompetisi", label: "Kompetisi" },
+  { href: "/matches", label: "Jadwal" },
   { href: "#klub", label: "Klub" },
   { href: "#berita", label: "Berita" },
 ] as const;

@@ -42,7 +42,12 @@ async function CompetitionDetail({ params, searchParams }: { params: Promise<{ i
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">{competition.name}</h2>
           <p className="mt-2 text-sm text-slate-500">{competition.season.name} · {competition.ageCategory.name} ({competition.ageCategory.minAge}–{competition.ageCategory.maxAge} tahun)</p>
         </div>
-        <Link className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50" href={`/admin/competitions/${id}/edit`}>Edit kompetisi</Link>
+        <div className="flex flex-wrap gap-2">
+          <Link className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50" href={`/admin/matches?competitionId=${id}`}>Jadwal pertandingan</Link>
+          <Link className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50" href={`/standings/${id}`}>Klasemen</Link>
+          <Link className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50" href={`/stats/${id}`}>Top skor</Link>
+          <Link className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50" href={`/admin/competitions/${id}/edit`}>Edit kompetisi</Link>
+        </div>
       </div>
       {query.created === "1" && <Feedback>Kompetisi berhasil dibuat.</Feedback>}
       {query.updated === "1" && <Feedback>Perubahan kompetisi berhasil disimpan.</Feedback>}

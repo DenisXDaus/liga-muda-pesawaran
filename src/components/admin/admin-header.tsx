@@ -2,7 +2,7 @@
 
 import { signOut } from "next-auth/react";
 
-type ActiveSection = "overview" | "clubs" | "coaches" | "players" | "ageCategories" | "seasons" | "competitions" | "other";
+type ActiveSection = "overview" | "clubs" | "coaches" | "referees" | "players" | "ageCategories" | "seasons" | "competitions" | "matches" | "other";
 
 type AdminHeaderProps = {
   activeSection: ActiveSection;
@@ -18,9 +18,11 @@ export default function AdminHeader({
   const pageTitle =
     activeSection === "clubs" ? "Manajemen Klub" :
       activeSection === "coaches" ? "Manajemen Coach" :
+        activeSection === "referees" ? "Manajemen Wasit" :
         activeSection === "players" ? "Manajemen Pemain" :
           activeSection === "competitions" ? "Manajemen Kompetisi" :
-            activeSection === "seasons" ? "Manajemen Musim" : "Overview";
+            activeSection === "seasons" ? "Manajemen Musim" :
+              activeSection === "matches" ? "Jadwal & Pertandingan" : "Overview";
   const resolvedPageTitle = activeSection === "ageCategories" ? "Manajemen Kategori Usia" : pageTitle;
   const displayName = name?.trim() || "Admin";
   const initials = displayName

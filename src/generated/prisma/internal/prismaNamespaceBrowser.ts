@@ -65,6 +65,7 @@ export const ModelName = {
   competition_clubs: 'competition_clubs',
   competition_players: 'competition_players',
   matches: 'matches',
+  match_result_submissions: 'match_result_submissions',
   match_players: 'match_players',
   match_events: 'match_events',
   match_mvps: 'match_mvps',
@@ -300,6 +301,7 @@ export type Competition_playersScalarFieldEnum = (typeof Competition_playersScal
 
 export const MatchesScalarFieldEnum = {
   id: 'id',
+  code: 'code',
   competitionId: 'competitionId',
   homeCompetitionClubId: 'homeCompetitionClubId',
   awayCompetitionClubId: 'awayCompetitionClubId',
@@ -310,13 +312,36 @@ export const MatchesScalarFieldEnum = {
   homeScore: 'homeScore',
   awayScore: 'awayScore',
   status: 'status',
+  refereeId: 'refereeId',
+  resultSubmittedAt: 'resultSubmittedAt',
+  resultSubmittedBy: 'resultSubmittedBy',
   approvedBy: 'approvedBy',
   approvedAt: 'approvedAt',
+  correctionReason: 'correctionReason',
+  correctedAt: 'correctedAt',
+  correctedBy: 'correctedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type MatchesScalarFieldEnum = (typeof MatchesScalarFieldEnum)[keyof typeof MatchesScalarFieldEnum]
+
+
+export const Match_result_submissionsScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  submittedBy: 'submittedBy',
+  submittedAt: 'submittedAt',
+  homeScore: 'homeScore',
+  awayScore: 'awayScore',
+  correctionReason: 'correctionReason',
+  correctedAt: 'correctedAt',
+  correctedBy: 'correctedBy',
+  correctedHomeScore: 'correctedHomeScore',
+  correctedAwayScore: 'correctedAwayScore'
+} as const
+
+export type Match_result_submissionsScalarFieldEnum = (typeof Match_result_submissionsScalarFieldEnum)[keyof typeof Match_result_submissionsScalarFieldEnum]
 
 
 export const Match_playersScalarFieldEnum = {
@@ -340,6 +365,7 @@ export const Match_eventsScalarFieldEnum = {
   id: 'id',
   matchId: 'matchId',
   competitionId: 'competitionId',
+  clubId: 'clubId',
   playerMatchId: 'playerMatchId',
   relatedPlayerMatchId: 'relatedPlayerMatchId',
   assistMatchPlayerId: 'assistMatchPlayerId',
@@ -347,7 +373,11 @@ export const Match_eventsScalarFieldEnum = {
   minute: 'minute',
   addedTime: 'addedTime',
   notes: 'notes',
-  createdAt: 'createdAt'
+  recordedBy: 'recordedBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 } as const
 
 export type Match_eventsScalarFieldEnum = (typeof Match_eventsScalarFieldEnum)[keyof typeof Match_eventsScalarFieldEnum]

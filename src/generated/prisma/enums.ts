@@ -12,7 +12,8 @@
 export const UserRole = {
   ADMIN: 'ADMIN',
   COACH: 'COACH',
-  PLAYER: 'PLAYER'
+  PLAYER: 'PLAYER',
+  REFEREE: 'REFEREE'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
@@ -69,6 +70,11 @@ export type CompetitionPlayerStatus = (typeof CompetitionPlayerStatus)[keyof typ
 
 
 export const MatchStatus = {
+  UPCOMING: 'UPCOMING',
+  LIVE: 'LIVE',
+  HALFTIME: 'HALFTIME',
+  FINISHED_PENDING_REVIEW: 'FINISHED_PENDING_REVIEW',
+  FINISHED: 'FINISHED',
   SCHEDULED: 'SCHEDULED',
   IN_PROGRESS: 'IN_PROGRESS',
   PENDING_APPROVAL: 'PENDING_APPROVAL',
@@ -87,7 +93,8 @@ export const MatchEventType = {
   RED_CARD: 'RED_CARD',
   SUBSTITUTION: 'SUBSTITUTION',
   PENALTY_SCORED: 'PENALTY_SCORED',
-  PENALTY_MISSED: 'PENALTY_MISSED'
+  PENALTY_MISSED: 'PENALTY_MISSED',
+  PENALTY_GOAL: 'PENALTY_GOAL'
 } as const
 
 export type MatchEventType = (typeof MatchEventType)[keyof typeof MatchEventType]

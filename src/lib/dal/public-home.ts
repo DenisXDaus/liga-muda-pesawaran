@@ -7,7 +7,9 @@ import {
   RegistrationStatus,
 } from "@/generated/prisma/enums";
 import { isAssignableAgeCategory } from "@/lib/coach-age-category-rules";
+import { isMissingMatchStatusEnumValueError } from "@/lib/match-rules";
 import { prisma } from "@/lib/prisma";
+import { calculateStandings } from "@/lib/standings-rules";
 
 const listedCompetitionStatuses = [
   CompetitionStatus.REGISTRATION,
@@ -15,69 +17,47 @@ const listedCompetitionStatuses = [
   CompetitionStatus.COMPLETED,
 ];
 
-const approvedResultWhere = {
-  status: MatchStatus.APPROVED,
-  approvedAt: { not: null },
-  homeScore: { not: null },
-  awayScore: { not: null },
-};
+function buildApprovedResultWhere(includeExtendedMatchStatuses: boolean) {
+  return {
+    ...(includeExtendedMatchStatuses
+      ? {
+          OR: [
+            { status: MatchStatus.APPROVED },
+            { status: MatchStatus.FINISHED },
+          ],
+        }
+      : { status: MatchStatus.APPROVED }),
+    approvedAt: { not: null },
+    homeScore: { not: null },
+    awayScore: { not: null },
+  };
+}
 
-export async function getPublicHomeData() {
-  const now = new Date();
+function loadPublicMatchSections(now: Date, includeExtendedMatchStatuses: boolean) {
+  const approvedResultWhere = buildApprovedResultWhere(includeExtendedMatchStatuses);
 
-  const [
-    activeCompetitionCount,
-    clubCount,
-    matchCount,
-    categoryRecords,
-    competitions,
-    clubs,
-    upcomingMatches,
-    recentResults,
-    news,
-    activeCompetition,
-  ] = await Promise.all([
-    prisma.competitions.count({ where: { status: CompetitionStatus.ACTIVE } }),
-    prisma.clubs.count({ where: { isActive: true } }),
+  return Promise.all([
     prisma.matches.count({
       where: {
         competition: { status: { in: listedCompetitionStatuses } },
-        OR: [
-          { status: MatchStatus.SCHEDULED },
-          { ...approvedResultWhere },
-        ],
+        OR: includeExtendedMatchStatuses
+          ? [
+              { status: MatchStatus.SCHEDULED },
+              { status: MatchStatus.UPCOMING },
+              { status: MatchStatus.APPROVED, approvedAt: { not: null }, homeScore: { not: null }, awayScore: { not: null } },
+              { status: MatchStatus.FINISHED, approvedAt: { not: null }, homeScore: { not: null }, awayScore: { not: null } },
+            ]
+          : [
+              { status: MatchStatus.SCHEDULED },
+              { status: MatchStatus.APPROVED, approvedAt: { not: null }, homeScore: { not: null }, awayScore: { not: null } },
+            ],
       },
-    }),
-    prisma.age_categories.findMany({
-      where: { isActive: true },
-      orderBy: [{ minAge: "asc" }, { code: "asc" }, { name: "asc" }],
-      select: { id: true, name: true, code: true, minAge: true, maxAge: true, isActive: true },
-    }),
-    prisma.competitions.findMany({
-      where: { status: { in: listedCompetitionStatuses } },
-      orderBy: [{ updatedAt: "desc" }, { name: "asc" }],
-      take: 4,
-      select: {
-        id: true,
-        name: true,
-        status: true,
-        season: { select: { name: true, year: true } },
-        ageCategory: { select: { name: true } },
-        clubs: {
-          where: { status: RegistrationStatus.APPROVED },
-          select: { id: true },
-        },
-      },
-    }),
-    prisma.clubs.findMany({
-      where: { isActive: true },
-      orderBy: { name: "asc" },
-      take: 6,
-      select: { id: true, name: true, logoUrl: true, city: true },
     }),
     prisma.matches.findMany({
       where: {
-        status: MatchStatus.SCHEDULED,
+        ...(includeExtendedMatchStatuses
+          ? { OR: [{ status: MatchStatus.SCHEDULED }, { status: MatchStatus.UPCOMING }] }
+          : { status: MatchStatus.SCHEDULED }),
         kickoffAt: { gte: now },
         competition: {
           status: { in: [CompetitionStatus.REGISTRATION, CompetitionStatus.ACTIVE] },
@@ -125,15 +105,6 @@ export async function getPublicHomeData() {
         },
       },
     }),
-    prisma.news.findMany({
-      where: {
-        status: NewsStatus.PUBLISHED,
-        publishedAt: { lte: now },
-      },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      take: 3,
-      select: { id: true, title: true, body: true, slug: true, publishedAt: true },
-    }),
     prisma.competitions.findFirst({
       where: { status: CompetitionStatus.ACTIVE },
       orderBy: [{ updatedAt: "desc" }, { name: "asc" }],
@@ -149,8 +120,11 @@ export async function getPublicHomeData() {
           where: { status: RegistrationStatus.APPROVED },
           select: {
             id: true,
-            club: { select: { id: true, name: true } },
+            club: { select: { id: true, name: true, logoUrl: true } },
           },
+        },
+        adjustments: {
+          select: { competitionClubId: true, pointsDelta: true },
         },
         matches: {
           where: approvedResultWhere,
@@ -163,6 +137,71 @@ export async function getPublicHomeData() {
         },
       },
     }),
+  ]);
+}
+
+async function loadPublicMatchSectionsWithFallback(now: Date) {
+  try {
+    return await loadPublicMatchSections(now, true);
+  } catch (error) {
+    if (isMissingMatchStatusEnumValueError(error)) {
+      return loadPublicMatchSections(now, false);
+    }
+    throw error;
+  }
+}
+
+export async function getPublicHomeData() {
+  const now = new Date();
+
+  const [
+    activeCompetitionCount,
+    clubCount,
+    categoryRecords,
+    competitions,
+    clubs,
+    news,
+    [matchCount, upcomingMatches, recentResults, activeCompetition],
+  ] = await Promise.all([
+    prisma.competitions.count({ where: { status: CompetitionStatus.ACTIVE } }),
+    prisma.clubs.count({ where: { isActive: true } }),
+    prisma.age_categories.findMany({
+      where: { isActive: true },
+      orderBy: [{ minAge: "asc" }, { code: "asc" }, { name: "asc" }],
+      select: { id: true, name: true, code: true, minAge: true, maxAge: true, isActive: true },
+    }),
+    prisma.competitions.findMany({
+      where: { status: { in: listedCompetitionStatuses } },
+      orderBy: [{ updatedAt: "desc" }, { name: "asc" }],
+      take: 4,
+      select: {
+        id: true,
+        name: true,
+        status: true,
+        season: { select: { name: true, year: true } },
+        ageCategory: { select: { name: true } },
+        clubs: {
+          where: { status: RegistrationStatus.APPROVED },
+          select: { id: true },
+        },
+      },
+    }),
+    prisma.clubs.findMany({
+      where: { isActive: true },
+      orderBy: { name: "asc" },
+      take: 6,
+      select: { id: true, name: true, logoUrl: true, city: true },
+    }),
+    prisma.news.findMany({
+      where: {
+        status: NewsStatus.PUBLISHED,
+        publishedAt: { lte: now },
+      },
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      take: 3,
+      select: { id: true, title: true, body: true, slug: true, publishedAt: true },
+    }),
+    loadPublicMatchSectionsWithFallback(now),
   ]);
 
   const ageCategories = categoryRecords
@@ -193,6 +232,7 @@ export async function getPublicHomeData() {
     })),
     standings: activeCompetition
       ? {
+          competitionId: activeCompetition.id,
           competitionName: activeCompetition.name,
           ageCategoryName: activeCompetition.ageCategory.name,
           seasonName: activeCompetition.season.name,
@@ -206,7 +246,8 @@ type ActiveCompetitionStandingsSource = {
   winPoints: number;
   drawPoints: number;
   lossPoints: number;
-  clubs: Array<{ id: string; club: { id: string; name: string } }>;
+  clubs: Array<{ id: string; club: { id: string; name: string; logoUrl: string | null } }>;
+  adjustments: Array<{ competitionClubId: string; pointsDelta: number }>;
   matches: Array<{
     homeCompetitionClubId: string;
     awayCompetitionClubId: string;
@@ -216,61 +257,19 @@ type ActiveCompetitionStandingsSource = {
 };
 
 function buildApprovedStandings(competition: ActiveCompetitionStandingsSource) {
-  const table = new Map(
-    competition.clubs.map((entry) => [
-      entry.id,
-      {
-        id: entry.id,
-        clubName: entry.club.name,
-        played: 0,
-        won: 0,
-        drawn: 0,
-        lost: 0,
-        goalsFor: 0,
-        goalsAgainst: 0,
-        points: 0,
-      },
-    ]),
-  );
-
-  for (const match of competition.matches) {
-    const home = table.get(match.homeCompetitionClubId);
-    const away = table.get(match.awayCompetitionClubId);
-    if (!home || !away || match.homeScore === null || match.awayScore === null) continue;
-
-    home.played += 1;
-    away.played += 1;
-    home.goalsFor += match.homeScore;
-    home.goalsAgainst += match.awayScore;
-    away.goalsFor += match.awayScore;
-    away.goalsAgainst += match.homeScore;
-
-    if (match.homeScore > match.awayScore) {
-      home.won += 1;
-      away.lost += 1;
-      home.points += competition.winPoints;
-      away.points += competition.lossPoints;
-    } else if (match.homeScore < match.awayScore) {
-      away.won += 1;
-      home.lost += 1;
-      away.points += competition.winPoints;
-      home.points += competition.lossPoints;
-    } else {
-      home.drawn += 1;
-      away.drawn += 1;
-      home.points += competition.drawPoints;
-      away.points += competition.drawPoints;
-    }
-  }
-
-  return [...table.values()]
-    .sort((left, right) =>
-      right.points - left.points ||
-      right.goalsFor - left.goalsFor ||
-      right.goalsAgainst - left.goalsAgainst ||
-      left.clubName.localeCompare(right.clubName, "id"),
-    )
-    .map((row, index) => ({ ...row, position: index + 1 }));
+  return calculateStandings({
+    clubs: competition.clubs.map((entry) => ({
+      id: entry.id,
+      clubId: entry.club.id,
+      clubName: entry.club.name,
+      logoUrl: entry.club.logoUrl,
+    })),
+    matches: competition.matches,
+    adjustments: competition.adjustments,
+    winPoints: competition.winPoints,
+    drawPoints: competition.drawPoints,
+    lossPoints: competition.lossPoints,
+  });
 }
 
 function createExcerpt(body: string) {

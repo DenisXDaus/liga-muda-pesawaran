@@ -42,6 +42,7 @@ export type MatchesSumAggregateOutputType = {
 
 export type MatchesMinAggregateOutputType = {
   id: string | null
+  code: string | null
   competitionId: string | null
   homeCompetitionClubId: string | null
   awayCompetitionClubId: string | null
@@ -52,14 +53,21 @@ export type MatchesMinAggregateOutputType = {
   homeScore: number | null
   awayScore: number | null
   status: $Enums.MatchStatus | null
+  refereeId: string | null
+  resultSubmittedAt: Date | null
+  resultSubmittedBy: string | null
   approvedBy: string | null
   approvedAt: Date | null
+  correctionReason: string | null
+  correctedAt: Date | null
+  correctedBy: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type MatchesMaxAggregateOutputType = {
   id: string | null
+  code: string | null
   competitionId: string | null
   homeCompetitionClubId: string | null
   awayCompetitionClubId: string | null
@@ -70,14 +78,21 @@ export type MatchesMaxAggregateOutputType = {
   homeScore: number | null
   awayScore: number | null
   status: $Enums.MatchStatus | null
+  refereeId: string | null
+  resultSubmittedAt: Date | null
+  resultSubmittedBy: string | null
   approvedBy: string | null
   approvedAt: Date | null
+  correctionReason: string | null
+  correctedAt: Date | null
+  correctedBy: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type MatchesCountAggregateOutputType = {
   id: number
+  code: number
   competitionId: number
   homeCompetitionClubId: number
   awayCompetitionClubId: number
@@ -88,8 +103,14 @@ export type MatchesCountAggregateOutputType = {
   homeScore: number
   awayScore: number
   status: number
+  refereeId: number
+  resultSubmittedAt: number
+  resultSubmittedBy: number
   approvedBy: number
   approvedAt: number
+  correctionReason: number
+  correctedAt: number
+  correctedBy: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -112,6 +133,7 @@ export type MatchesSumAggregateInputType = {
 
 export type MatchesMinAggregateInputType = {
   id?: true
+  code?: true
   competitionId?: true
   homeCompetitionClubId?: true
   awayCompetitionClubId?: true
@@ -122,14 +144,21 @@ export type MatchesMinAggregateInputType = {
   homeScore?: true
   awayScore?: true
   status?: true
+  refereeId?: true
+  resultSubmittedAt?: true
+  resultSubmittedBy?: true
   approvedBy?: true
   approvedAt?: true
+  correctionReason?: true
+  correctedAt?: true
+  correctedBy?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type MatchesMaxAggregateInputType = {
   id?: true
+  code?: true
   competitionId?: true
   homeCompetitionClubId?: true
   awayCompetitionClubId?: true
@@ -140,14 +169,21 @@ export type MatchesMaxAggregateInputType = {
   homeScore?: true
   awayScore?: true
   status?: true
+  refereeId?: true
+  resultSubmittedAt?: true
+  resultSubmittedBy?: true
   approvedBy?: true
   approvedAt?: true
+  correctionReason?: true
+  correctedAt?: true
+  correctedBy?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type MatchesCountAggregateInputType = {
   id?: true
+  code?: true
   competitionId?: true
   homeCompetitionClubId?: true
   awayCompetitionClubId?: true
@@ -158,8 +194,14 @@ export type MatchesCountAggregateInputType = {
   homeScore?: true
   awayScore?: true
   status?: true
+  refereeId?: true
+  resultSubmittedAt?: true
+  resultSubmittedBy?: true
   approvedBy?: true
   approvedAt?: true
+  correctionReason?: true
+  correctedAt?: true
+  correctedBy?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -253,6 +295,7 @@ export type matchesGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type MatchesGroupByOutputType = {
   id: string
+  code: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -263,8 +306,14 @@ export type MatchesGroupByOutputType = {
   homeScore: number | null
   awayScore: number | null
   status: $Enums.MatchStatus
+  refereeId: string | null
+  resultSubmittedAt: Date | null
+  resultSubmittedBy: string | null
   approvedBy: string | null
   approvedAt: Date | null
+  correctionReason: string | null
+  correctedAt: Date | null
+  correctedBy: string | null
   createdAt: Date
   updatedAt: Date
   _count: MatchesCountAggregateOutputType | null
@@ -294,6 +343,7 @@ export type matchesWhereInput = {
   OR?: Prisma.matchesWhereInput[]
   NOT?: Prisma.matchesWhereInput | Prisma.matchesWhereInput[]
   id?: Prisma.UuidFilter<"matches"> | string
+  code?: Prisma.StringNullableFilter<"matches"> | string | null
   competitionId?: Prisma.UuidFilter<"matches"> | string
   homeCompetitionClubId?: Prisma.UuidFilter<"matches"> | string
   awayCompetitionClubId?: Prisma.UuidFilter<"matches"> | string
@@ -304,22 +354,33 @@ export type matchesWhereInput = {
   homeScore?: Prisma.IntNullableFilter<"matches"> | number | null
   awayScore?: Prisma.IntNullableFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusFilter<"matches"> | $Enums.MatchStatus
+  refereeId?: Prisma.UuidNullableFilter<"matches"> | string | null
+  resultSubmittedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  resultSubmittedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  correctionReason?: Prisma.StringNullableFilter<"matches"> | string | null
+  correctedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  correctedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   createdAt?: Prisma.DateTimeFilter<"matches"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"matches"> | Date | string
   competition?: Prisma.XOR<Prisma.CompetitionsScalarRelationFilter, Prisma.competitionsWhereInput>
   homeEntry?: Prisma.XOR<Prisma.Competition_clubsScalarRelationFilter, Prisma.competition_clubsWhereInput>
   awayEntry?: Prisma.XOR<Prisma.Competition_clubsScalarRelationFilter, Prisma.competition_clubsWhereInput>
+  referee?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  resultSubmitter?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   approver?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  corrector?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   players?: Prisma.Match_playersListRelationFilter
   events?: Prisma.Match_eventsListRelationFilter
+  resultSubmissions?: Prisma.Match_result_submissionsListRelationFilter
   mvp?: Prisma.XOR<Prisma.Match_mvpsNullableScalarRelationFilter, Prisma.match_mvpsWhereInput> | null
   media?: Prisma.Match_mediaListRelationFilter
 }
 
 export type matchesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  code?: Prisma.SortOrderInput | Prisma.SortOrder
   competitionId?: Prisma.SortOrder
   homeCompetitionClubId?: Prisma.SortOrder
   awayCompetitionClubId?: Prisma.SortOrder
@@ -330,22 +391,33 @@ export type matchesOrderByWithRelationInput = {
   homeScore?: Prisma.SortOrderInput | Prisma.SortOrder
   awayScore?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  refereeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultSubmittedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  correctionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  correctedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  correctedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   competition?: Prisma.competitionsOrderByWithRelationInput
   homeEntry?: Prisma.competition_clubsOrderByWithRelationInput
   awayEntry?: Prisma.competition_clubsOrderByWithRelationInput
+  referee?: Prisma.usersOrderByWithRelationInput
+  resultSubmitter?: Prisma.usersOrderByWithRelationInput
   approver?: Prisma.usersOrderByWithRelationInput
+  corrector?: Prisma.usersOrderByWithRelationInput
   players?: Prisma.match_playersOrderByRelationAggregateInput
   events?: Prisma.match_eventsOrderByRelationAggregateInput
+  resultSubmissions?: Prisma.match_result_submissionsOrderByRelationAggregateInput
   mvp?: Prisma.match_mvpsOrderByWithRelationInput
   media?: Prisma.match_mediaOrderByRelationAggregateInput
 }
 
 export type matchesWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  code?: string
   id_competitionId?: Prisma.matchesIdCompetitionIdCompoundUniqueInput
   competitionId_round_leg_homeCompetitionClubId_awayCompetitionClubId?: Prisma.matchesCompetitionIdRoundLegHomeCompetitionClubIdAwayCompetitionClubIdCompoundUniqueInput
   AND?: Prisma.matchesWhereInput | Prisma.matchesWhereInput[]
@@ -361,22 +433,33 @@ export type matchesWhereUniqueInput = Prisma.AtLeast<{
   homeScore?: Prisma.IntNullableFilter<"matches"> | number | null
   awayScore?: Prisma.IntNullableFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusFilter<"matches"> | $Enums.MatchStatus
+  refereeId?: Prisma.UuidNullableFilter<"matches"> | string | null
+  resultSubmittedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  resultSubmittedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  correctionReason?: Prisma.StringNullableFilter<"matches"> | string | null
+  correctedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  correctedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   createdAt?: Prisma.DateTimeFilter<"matches"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"matches"> | Date | string
   competition?: Prisma.XOR<Prisma.CompetitionsScalarRelationFilter, Prisma.competitionsWhereInput>
   homeEntry?: Prisma.XOR<Prisma.Competition_clubsScalarRelationFilter, Prisma.competition_clubsWhereInput>
   awayEntry?: Prisma.XOR<Prisma.Competition_clubsScalarRelationFilter, Prisma.competition_clubsWhereInput>
+  referee?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  resultSubmitter?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   approver?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  corrector?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   players?: Prisma.Match_playersListRelationFilter
   events?: Prisma.Match_eventsListRelationFilter
+  resultSubmissions?: Prisma.Match_result_submissionsListRelationFilter
   mvp?: Prisma.XOR<Prisma.Match_mvpsNullableScalarRelationFilter, Prisma.match_mvpsWhereInput> | null
   media?: Prisma.Match_mediaListRelationFilter
-}, "id" | "id_competitionId" | "competitionId_round_leg_homeCompetitionClubId_awayCompetitionClubId">
+}, "id" | "code" | "id_competitionId" | "competitionId_round_leg_homeCompetitionClubId_awayCompetitionClubId">
 
 export type matchesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  code?: Prisma.SortOrderInput | Prisma.SortOrder
   competitionId?: Prisma.SortOrder
   homeCompetitionClubId?: Prisma.SortOrder
   awayCompetitionClubId?: Prisma.SortOrder
@@ -387,8 +470,14 @@ export type matchesOrderByWithAggregationInput = {
   homeScore?: Prisma.SortOrderInput | Prisma.SortOrder
   awayScore?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  refereeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultSubmittedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  correctionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  correctedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  correctedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.matchesCountOrderByAggregateInput
@@ -403,6 +492,7 @@ export type matchesScalarWhereWithAggregatesInput = {
   OR?: Prisma.matchesScalarWhereWithAggregatesInput[]
   NOT?: Prisma.matchesScalarWhereWithAggregatesInput | Prisma.matchesScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"matches"> | string
+  code?: Prisma.StringNullableWithAggregatesFilter<"matches"> | string | null
   competitionId?: Prisma.UuidWithAggregatesFilter<"matches"> | string
   homeCompetitionClubId?: Prisma.UuidWithAggregatesFilter<"matches"> | string
   awayCompetitionClubId?: Prisma.UuidWithAggregatesFilter<"matches"> | string
@@ -413,14 +503,21 @@ export type matchesScalarWhereWithAggregatesInput = {
   homeScore?: Prisma.IntNullableWithAggregatesFilter<"matches"> | number | null
   awayScore?: Prisma.IntNullableWithAggregatesFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusWithAggregatesFilter<"matches"> | $Enums.MatchStatus
+  refereeId?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
+  resultSubmittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"matches"> | Date | string | null
+  resultSubmittedBy?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"matches"> | Date | string | null
+  correctionReason?: Prisma.StringNullableWithAggregatesFilter<"matches"> | string | null
+  correctedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"matches"> | Date | string | null
+  correctedBy?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"matches"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"matches"> | Date | string
 }
 
 export type matchesCreateInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -428,21 +525,29 @@ export type matchesCreateInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -453,18 +558,26 @@ export type matchesUncheckedCreateInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -472,21 +585,29 @@ export type matchesUpdateInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -497,18 +618,26 @@ export type matchesUncheckedUpdateInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesCreateManyInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -519,14 +648,21 @@ export type matchesCreateManyInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type matchesUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -534,13 +670,17 @@ export type matchesUpdateManyMutationInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type matchesUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -551,8 +691,14 @@ export type matchesUncheckedUpdateManyInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -582,6 +728,7 @@ export type matchesCompetitionIdRoundLegHomeCompetitionClubIdAwayCompetitionClub
 
 export type matchesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
   homeCompetitionClubId?: Prisma.SortOrder
   awayCompetitionClubId?: Prisma.SortOrder
@@ -592,8 +739,14 @@ export type matchesCountOrderByAggregateInput = {
   homeScore?: Prisma.SortOrder
   awayScore?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  refereeId?: Prisma.SortOrder
+  resultSubmittedAt?: Prisma.SortOrder
+  resultSubmittedBy?: Prisma.SortOrder
   approvedBy?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  correctionReason?: Prisma.SortOrder
+  correctedAt?: Prisma.SortOrder
+  correctedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -607,6 +760,7 @@ export type matchesAvgOrderByAggregateInput = {
 
 export type matchesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
   homeCompetitionClubId?: Prisma.SortOrder
   awayCompetitionClubId?: Prisma.SortOrder
@@ -617,14 +771,21 @@ export type matchesMaxOrderByAggregateInput = {
   homeScore?: Prisma.SortOrder
   awayScore?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  refereeId?: Prisma.SortOrder
+  resultSubmittedAt?: Prisma.SortOrder
+  resultSubmittedBy?: Prisma.SortOrder
   approvedBy?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  correctionReason?: Prisma.SortOrder
+  correctedAt?: Prisma.SortOrder
+  correctedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type matchesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
   competitionId?: Prisma.SortOrder
   homeCompetitionClubId?: Prisma.SortOrder
   awayCompetitionClubId?: Prisma.SortOrder
@@ -635,8 +796,14 @@ export type matchesMinOrderByAggregateInput = {
   homeScore?: Prisma.SortOrder
   awayScore?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  refereeId?: Prisma.SortOrder
+  resultSubmittedAt?: Prisma.SortOrder
+  resultSubmittedBy?: Prisma.SortOrder
   approvedBy?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
+  correctionReason?: Prisma.SortOrder
+  correctedAt?: Prisma.SortOrder
+  correctedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -660,10 +827,52 @@ export type matchesCreateNestedManyWithoutApproverInput = {
   connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
 }
 
+export type matchesCreateNestedManyWithoutRefereeInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutRefereeInput, Prisma.matchesUncheckedCreateWithoutRefereeInput> | Prisma.matchesCreateWithoutRefereeInput[] | Prisma.matchesUncheckedCreateWithoutRefereeInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutRefereeInput | Prisma.matchesCreateOrConnectWithoutRefereeInput[]
+  createMany?: Prisma.matchesCreateManyRefereeInputEnvelope
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+}
+
+export type matchesCreateNestedManyWithoutResultSubmitterInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmitterInput, Prisma.matchesUncheckedCreateWithoutResultSubmitterInput> | Prisma.matchesCreateWithoutResultSubmitterInput[] | Prisma.matchesUncheckedCreateWithoutResultSubmitterInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutResultSubmitterInput | Prisma.matchesCreateOrConnectWithoutResultSubmitterInput[]
+  createMany?: Prisma.matchesCreateManyResultSubmitterInputEnvelope
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+}
+
+export type matchesCreateNestedManyWithoutCorrectorInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutCorrectorInput, Prisma.matchesUncheckedCreateWithoutCorrectorInput> | Prisma.matchesCreateWithoutCorrectorInput[] | Prisma.matchesUncheckedCreateWithoutCorrectorInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutCorrectorInput | Prisma.matchesCreateOrConnectWithoutCorrectorInput[]
+  createMany?: Prisma.matchesCreateManyCorrectorInputEnvelope
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+}
+
 export type matchesUncheckedCreateNestedManyWithoutApproverInput = {
   create?: Prisma.XOR<Prisma.matchesCreateWithoutApproverInput, Prisma.matchesUncheckedCreateWithoutApproverInput> | Prisma.matchesCreateWithoutApproverInput[] | Prisma.matchesUncheckedCreateWithoutApproverInput[]
   connectOrCreate?: Prisma.matchesCreateOrConnectWithoutApproverInput | Prisma.matchesCreateOrConnectWithoutApproverInput[]
   createMany?: Prisma.matchesCreateManyApproverInputEnvelope
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+}
+
+export type matchesUncheckedCreateNestedManyWithoutRefereeInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutRefereeInput, Prisma.matchesUncheckedCreateWithoutRefereeInput> | Prisma.matchesCreateWithoutRefereeInput[] | Prisma.matchesUncheckedCreateWithoutRefereeInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutRefereeInput | Prisma.matchesCreateOrConnectWithoutRefereeInput[]
+  createMany?: Prisma.matchesCreateManyRefereeInputEnvelope
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+}
+
+export type matchesUncheckedCreateNestedManyWithoutResultSubmitterInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmitterInput, Prisma.matchesUncheckedCreateWithoutResultSubmitterInput> | Prisma.matchesCreateWithoutResultSubmitterInput[] | Prisma.matchesUncheckedCreateWithoutResultSubmitterInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutResultSubmitterInput | Prisma.matchesCreateOrConnectWithoutResultSubmitterInput[]
+  createMany?: Prisma.matchesCreateManyResultSubmitterInputEnvelope
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+}
+
+export type matchesUncheckedCreateNestedManyWithoutCorrectorInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutCorrectorInput, Prisma.matchesUncheckedCreateWithoutCorrectorInput> | Prisma.matchesCreateWithoutCorrectorInput[] | Prisma.matchesUncheckedCreateWithoutCorrectorInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutCorrectorInput | Prisma.matchesCreateOrConnectWithoutCorrectorInput[]
+  createMany?: Prisma.matchesCreateManyCorrectorInputEnvelope
   connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
 }
 
@@ -681,6 +890,48 @@ export type matchesUpdateManyWithoutApproverNestedInput = {
   deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
 }
 
+export type matchesUpdateManyWithoutRefereeNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutRefereeInput, Prisma.matchesUncheckedCreateWithoutRefereeInput> | Prisma.matchesCreateWithoutRefereeInput[] | Prisma.matchesUncheckedCreateWithoutRefereeInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutRefereeInput | Prisma.matchesCreateOrConnectWithoutRefereeInput[]
+  upsert?: Prisma.matchesUpsertWithWhereUniqueWithoutRefereeInput | Prisma.matchesUpsertWithWhereUniqueWithoutRefereeInput[]
+  createMany?: Prisma.matchesCreateManyRefereeInputEnvelope
+  set?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  disconnect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  delete?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  update?: Prisma.matchesUpdateWithWhereUniqueWithoutRefereeInput | Prisma.matchesUpdateWithWhereUniqueWithoutRefereeInput[]
+  updateMany?: Prisma.matchesUpdateManyWithWhereWithoutRefereeInput | Prisma.matchesUpdateManyWithWhereWithoutRefereeInput[]
+  deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
+}
+
+export type matchesUpdateManyWithoutResultSubmitterNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmitterInput, Prisma.matchesUncheckedCreateWithoutResultSubmitterInput> | Prisma.matchesCreateWithoutResultSubmitterInput[] | Prisma.matchesUncheckedCreateWithoutResultSubmitterInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutResultSubmitterInput | Prisma.matchesCreateOrConnectWithoutResultSubmitterInput[]
+  upsert?: Prisma.matchesUpsertWithWhereUniqueWithoutResultSubmitterInput | Prisma.matchesUpsertWithWhereUniqueWithoutResultSubmitterInput[]
+  createMany?: Prisma.matchesCreateManyResultSubmitterInputEnvelope
+  set?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  disconnect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  delete?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  update?: Prisma.matchesUpdateWithWhereUniqueWithoutResultSubmitterInput | Prisma.matchesUpdateWithWhereUniqueWithoutResultSubmitterInput[]
+  updateMany?: Prisma.matchesUpdateManyWithWhereWithoutResultSubmitterInput | Prisma.matchesUpdateManyWithWhereWithoutResultSubmitterInput[]
+  deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
+}
+
+export type matchesUpdateManyWithoutCorrectorNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutCorrectorInput, Prisma.matchesUncheckedCreateWithoutCorrectorInput> | Prisma.matchesCreateWithoutCorrectorInput[] | Prisma.matchesUncheckedCreateWithoutCorrectorInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutCorrectorInput | Prisma.matchesCreateOrConnectWithoutCorrectorInput[]
+  upsert?: Prisma.matchesUpsertWithWhereUniqueWithoutCorrectorInput | Prisma.matchesUpsertWithWhereUniqueWithoutCorrectorInput[]
+  createMany?: Prisma.matchesCreateManyCorrectorInputEnvelope
+  set?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  disconnect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  delete?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  update?: Prisma.matchesUpdateWithWhereUniqueWithoutCorrectorInput | Prisma.matchesUpdateWithWhereUniqueWithoutCorrectorInput[]
+  updateMany?: Prisma.matchesUpdateManyWithWhereWithoutCorrectorInput | Prisma.matchesUpdateManyWithWhereWithoutCorrectorInput[]
+  deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
+}
+
 export type matchesUncheckedUpdateManyWithoutApproverNestedInput = {
   create?: Prisma.XOR<Prisma.matchesCreateWithoutApproverInput, Prisma.matchesUncheckedCreateWithoutApproverInput> | Prisma.matchesCreateWithoutApproverInput[] | Prisma.matchesUncheckedCreateWithoutApproverInput[]
   connectOrCreate?: Prisma.matchesCreateOrConnectWithoutApproverInput | Prisma.matchesCreateOrConnectWithoutApproverInput[]
@@ -692,6 +943,48 @@ export type matchesUncheckedUpdateManyWithoutApproverNestedInput = {
   connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
   update?: Prisma.matchesUpdateWithWhereUniqueWithoutApproverInput | Prisma.matchesUpdateWithWhereUniqueWithoutApproverInput[]
   updateMany?: Prisma.matchesUpdateManyWithWhereWithoutApproverInput | Prisma.matchesUpdateManyWithWhereWithoutApproverInput[]
+  deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
+}
+
+export type matchesUncheckedUpdateManyWithoutRefereeNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutRefereeInput, Prisma.matchesUncheckedCreateWithoutRefereeInput> | Prisma.matchesCreateWithoutRefereeInput[] | Prisma.matchesUncheckedCreateWithoutRefereeInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutRefereeInput | Prisma.matchesCreateOrConnectWithoutRefereeInput[]
+  upsert?: Prisma.matchesUpsertWithWhereUniqueWithoutRefereeInput | Prisma.matchesUpsertWithWhereUniqueWithoutRefereeInput[]
+  createMany?: Prisma.matchesCreateManyRefereeInputEnvelope
+  set?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  disconnect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  delete?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  update?: Prisma.matchesUpdateWithWhereUniqueWithoutRefereeInput | Prisma.matchesUpdateWithWhereUniqueWithoutRefereeInput[]
+  updateMany?: Prisma.matchesUpdateManyWithWhereWithoutRefereeInput | Prisma.matchesUpdateManyWithWhereWithoutRefereeInput[]
+  deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
+}
+
+export type matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmitterInput, Prisma.matchesUncheckedCreateWithoutResultSubmitterInput> | Prisma.matchesCreateWithoutResultSubmitterInput[] | Prisma.matchesUncheckedCreateWithoutResultSubmitterInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutResultSubmitterInput | Prisma.matchesCreateOrConnectWithoutResultSubmitterInput[]
+  upsert?: Prisma.matchesUpsertWithWhereUniqueWithoutResultSubmitterInput | Prisma.matchesUpsertWithWhereUniqueWithoutResultSubmitterInput[]
+  createMany?: Prisma.matchesCreateManyResultSubmitterInputEnvelope
+  set?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  disconnect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  delete?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  update?: Prisma.matchesUpdateWithWhereUniqueWithoutResultSubmitterInput | Prisma.matchesUpdateWithWhereUniqueWithoutResultSubmitterInput[]
+  updateMany?: Prisma.matchesUpdateManyWithWhereWithoutResultSubmitterInput | Prisma.matchesUpdateManyWithWhereWithoutResultSubmitterInput[]
+  deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
+}
+
+export type matchesUncheckedUpdateManyWithoutCorrectorNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutCorrectorInput, Prisma.matchesUncheckedCreateWithoutCorrectorInput> | Prisma.matchesCreateWithoutCorrectorInput[] | Prisma.matchesUncheckedCreateWithoutCorrectorInput[]
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutCorrectorInput | Prisma.matchesCreateOrConnectWithoutCorrectorInput[]
+  upsert?: Prisma.matchesUpsertWithWhereUniqueWithoutCorrectorInput | Prisma.matchesUpsertWithWhereUniqueWithoutCorrectorInput[]
+  createMany?: Prisma.matchesCreateManyCorrectorInputEnvelope
+  set?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  disconnect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  delete?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  connect?: Prisma.matchesWhereUniqueInput | Prisma.matchesWhereUniqueInput[]
+  update?: Prisma.matchesUpdateWithWhereUniqueWithoutCorrectorInput | Prisma.matchesUpdateWithWhereUniqueWithoutCorrectorInput[]
+  updateMany?: Prisma.matchesUpdateManyWithWhereWithoutCorrectorInput | Prisma.matchesUpdateManyWithWhereWithoutCorrectorInput[]
   deleteMany?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
 }
 
@@ -825,6 +1118,20 @@ export type EnumMatchStatusFieldUpdateOperationsInput = {
   set?: $Enums.MatchStatus
 }
 
+export type matchesCreateNestedOneWithoutResultSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmissionsInput, Prisma.matchesUncheckedCreateWithoutResultSubmissionsInput>
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutResultSubmissionsInput
+  connect?: Prisma.matchesWhereUniqueInput
+}
+
+export type matchesUpdateOneRequiredWithoutResultSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmissionsInput, Prisma.matchesUncheckedCreateWithoutResultSubmissionsInput>
+  connectOrCreate?: Prisma.matchesCreateOrConnectWithoutResultSubmissionsInput
+  upsert?: Prisma.matchesUpsertWithoutResultSubmissionsInput
+  connect?: Prisma.matchesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.matchesUpdateToOneWithWhereWithoutResultSubmissionsInput, Prisma.matchesUpdateWithoutResultSubmissionsInput>, Prisma.matchesUncheckedUpdateWithoutResultSubmissionsInput>
+}
+
 export type matchesCreateNestedOneWithoutPlayersInput = {
   create?: Prisma.XOR<Prisma.matchesCreateWithoutPlayersInput, Prisma.matchesUncheckedCreateWithoutPlayersInput>
   connectOrCreate?: Prisma.matchesCreateOrConnectWithoutPlayersInput
@@ -883,6 +1190,7 @@ export type matchesUpdateOneRequiredWithoutMediaNestedInput = {
 
 export type matchesCreateWithoutApproverInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -890,20 +1198,28 @@ export type matchesCreateWithoutApproverInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutApproverInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -914,11 +1230,18 @@ export type matchesUncheckedCreateWithoutApproverInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -930,6 +1253,210 @@ export type matchesCreateOrConnectWithoutApproverInput = {
 
 export type matchesCreateManyApproverInputEnvelope = {
   data: Prisma.matchesCreateManyApproverInput | Prisma.matchesCreateManyApproverInput[]
+  skipDuplicates?: boolean
+}
+
+export type matchesCreateWithoutRefereeInput = {
+  id?: string
+  code?: string | null
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
+  homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
+  awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
+  approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
+  players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
+}
+
+export type matchesUncheckedCreateWithoutRefereeInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
+}
+
+export type matchesCreateOrConnectWithoutRefereeInput = {
+  where: Prisma.matchesWhereUniqueInput
+  create: Prisma.XOR<Prisma.matchesCreateWithoutRefereeInput, Prisma.matchesUncheckedCreateWithoutRefereeInput>
+}
+
+export type matchesCreateManyRefereeInputEnvelope = {
+  data: Prisma.matchesCreateManyRefereeInput | Prisma.matchesCreateManyRefereeInput[]
+  skipDuplicates?: boolean
+}
+
+export type matchesCreateWithoutResultSubmitterInput = {
+  id?: string
+  code?: string | null
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
+  homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
+  awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
+  players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
+}
+
+export type matchesUncheckedCreateWithoutResultSubmitterInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
+}
+
+export type matchesCreateOrConnectWithoutResultSubmitterInput = {
+  where: Prisma.matchesWhereUniqueInput
+  create: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmitterInput, Prisma.matchesUncheckedCreateWithoutResultSubmitterInput>
+}
+
+export type matchesCreateManyResultSubmitterInputEnvelope = {
+  data: Prisma.matchesCreateManyResultSubmitterInput | Prisma.matchesCreateManyResultSubmitterInput[]
+  skipDuplicates?: boolean
+}
+
+export type matchesCreateWithoutCorrectorInput = {
+  id?: string
+  code?: string | null
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
+  homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
+  awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
+  approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
+}
+
+export type matchesUncheckedCreateWithoutCorrectorInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
+}
+
+export type matchesCreateOrConnectWithoutCorrectorInput = {
+  where: Prisma.matchesWhereUniqueInput
+  create: Prisma.XOR<Prisma.matchesCreateWithoutCorrectorInput, Prisma.matchesUncheckedCreateWithoutCorrectorInput>
+}
+
+export type matchesCreateManyCorrectorInputEnvelope = {
+  data: Prisma.matchesCreateManyCorrectorInput | Prisma.matchesCreateManyCorrectorInput[]
   skipDuplicates?: boolean
 }
 
@@ -954,6 +1481,7 @@ export type matchesScalarWhereInput = {
   OR?: Prisma.matchesScalarWhereInput[]
   NOT?: Prisma.matchesScalarWhereInput | Prisma.matchesScalarWhereInput[]
   id?: Prisma.UuidFilter<"matches"> | string
+  code?: Prisma.StringNullableFilter<"matches"> | string | null
   competitionId?: Prisma.UuidFilter<"matches"> | string
   homeCompetitionClubId?: Prisma.UuidFilter<"matches"> | string
   awayCompetitionClubId?: Prisma.UuidFilter<"matches"> | string
@@ -964,14 +1492,69 @@ export type matchesScalarWhereInput = {
   homeScore?: Prisma.IntNullableFilter<"matches"> | number | null
   awayScore?: Prisma.IntNullableFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusFilter<"matches"> | $Enums.MatchStatus
+  refereeId?: Prisma.UuidNullableFilter<"matches"> | string | null
+  resultSubmittedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  resultSubmittedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  correctionReason?: Prisma.StringNullableFilter<"matches"> | string | null
+  correctedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
+  correctedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   createdAt?: Prisma.DateTimeFilter<"matches"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"matches"> | Date | string
 }
 
+export type matchesUpsertWithWhereUniqueWithoutRefereeInput = {
+  where: Prisma.matchesWhereUniqueInput
+  update: Prisma.XOR<Prisma.matchesUpdateWithoutRefereeInput, Prisma.matchesUncheckedUpdateWithoutRefereeInput>
+  create: Prisma.XOR<Prisma.matchesCreateWithoutRefereeInput, Prisma.matchesUncheckedCreateWithoutRefereeInput>
+}
+
+export type matchesUpdateWithWhereUniqueWithoutRefereeInput = {
+  where: Prisma.matchesWhereUniqueInput
+  data: Prisma.XOR<Prisma.matchesUpdateWithoutRefereeInput, Prisma.matchesUncheckedUpdateWithoutRefereeInput>
+}
+
+export type matchesUpdateManyWithWhereWithoutRefereeInput = {
+  where: Prisma.matchesScalarWhereInput
+  data: Prisma.XOR<Prisma.matchesUpdateManyMutationInput, Prisma.matchesUncheckedUpdateManyWithoutRefereeInput>
+}
+
+export type matchesUpsertWithWhereUniqueWithoutResultSubmitterInput = {
+  where: Prisma.matchesWhereUniqueInput
+  update: Prisma.XOR<Prisma.matchesUpdateWithoutResultSubmitterInput, Prisma.matchesUncheckedUpdateWithoutResultSubmitterInput>
+  create: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmitterInput, Prisma.matchesUncheckedCreateWithoutResultSubmitterInput>
+}
+
+export type matchesUpdateWithWhereUniqueWithoutResultSubmitterInput = {
+  where: Prisma.matchesWhereUniqueInput
+  data: Prisma.XOR<Prisma.matchesUpdateWithoutResultSubmitterInput, Prisma.matchesUncheckedUpdateWithoutResultSubmitterInput>
+}
+
+export type matchesUpdateManyWithWhereWithoutResultSubmitterInput = {
+  where: Prisma.matchesScalarWhereInput
+  data: Prisma.XOR<Prisma.matchesUpdateManyMutationInput, Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterInput>
+}
+
+export type matchesUpsertWithWhereUniqueWithoutCorrectorInput = {
+  where: Prisma.matchesWhereUniqueInput
+  update: Prisma.XOR<Prisma.matchesUpdateWithoutCorrectorInput, Prisma.matchesUncheckedUpdateWithoutCorrectorInput>
+  create: Prisma.XOR<Prisma.matchesCreateWithoutCorrectorInput, Prisma.matchesUncheckedCreateWithoutCorrectorInput>
+}
+
+export type matchesUpdateWithWhereUniqueWithoutCorrectorInput = {
+  where: Prisma.matchesWhereUniqueInput
+  data: Prisma.XOR<Prisma.matchesUpdateWithoutCorrectorInput, Prisma.matchesUncheckedUpdateWithoutCorrectorInput>
+}
+
+export type matchesUpdateManyWithWhereWithoutCorrectorInput = {
+  where: Prisma.matchesScalarWhereInput
+  data: Prisma.XOR<Prisma.matchesUpdateManyMutationInput, Prisma.matchesUncheckedUpdateManyWithoutCorrectorInput>
+}
+
 export type matchesCreateWithoutCompetitionInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -979,20 +1562,28 @@ export type matchesCreateWithoutCompetitionInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutCompetitionInput = {
   id?: string
+  code?: string | null
   homeCompetitionClubId: string
   awayCompetitionClubId: string
   kickoffAt: Date | string
@@ -1002,12 +1593,19 @@ export type matchesUncheckedCreateWithoutCompetitionInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -1040,6 +1638,7 @@ export type matchesUpdateManyWithWhereWithoutCompetitionInput = {
 
 export type matchesCreateWithoutHomeEntryInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -1047,20 +1646,28 @@ export type matchesCreateWithoutHomeEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutHomeEntryInput = {
   id?: string
+  code?: string | null
   awayCompetitionClubId: string
   kickoffAt: Date | string
   venue?: string | null
@@ -1069,12 +1676,19 @@ export type matchesUncheckedCreateWithoutHomeEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -1091,6 +1705,7 @@ export type matchesCreateManyHomeEntryInputEnvelope = {
 
 export type matchesCreateWithoutAwayEntryInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -1098,20 +1713,28 @@ export type matchesCreateWithoutAwayEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutAwayEntryInput = {
   id?: string
+  code?: string | null
   homeCompetitionClubId: string
   kickoffAt: Date | string
   venue?: string | null
@@ -1120,12 +1743,19 @@ export type matchesUncheckedCreateWithoutAwayEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -1172,8 +1802,9 @@ export type matchesUpdateManyWithWhereWithoutAwayEntryInput = {
   data: Prisma.XOR<Prisma.matchesUpdateManyMutationInput, Prisma.matchesUncheckedUpdateManyWithoutAwayEntryInput>
 }
 
-export type matchesCreateWithoutPlayersInput = {
+export type matchesCreateWithoutResultSubmissionsInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -1181,20 +1812,28 @@ export type matchesCreateWithoutPlayersInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
+  players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
-export type matchesUncheckedCreateWithoutPlayersInput = {
+export type matchesUncheckedCreateWithoutResultSubmissionsInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -1205,11 +1844,150 @@ export type matchesUncheckedCreateWithoutPlayersInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
+  events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
+}
+
+export type matchesCreateOrConnectWithoutResultSubmissionsInput = {
+  where: Prisma.matchesWhereUniqueInput
+  create: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmissionsInput, Prisma.matchesUncheckedCreateWithoutResultSubmissionsInput>
+}
+
+export type matchesUpsertWithoutResultSubmissionsInput = {
+  update: Prisma.XOR<Prisma.matchesUpdateWithoutResultSubmissionsInput, Prisma.matchesUncheckedUpdateWithoutResultSubmissionsInput>
+  create: Prisma.XOR<Prisma.matchesCreateWithoutResultSubmissionsInput, Prisma.matchesUncheckedCreateWithoutResultSubmissionsInput>
+  where?: Prisma.matchesWhereInput
+}
+
+export type matchesUpdateToOneWithWhereWithoutResultSubmissionsInput = {
+  where?: Prisma.matchesWhereInput
+  data: Prisma.XOR<Prisma.matchesUpdateWithoutResultSubmissionsInput, Prisma.matchesUncheckedUpdateWithoutResultSubmissionsInput>
+}
+
+export type matchesUpdateWithoutResultSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
+  homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
+  awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
+  approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
+  players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateWithoutResultSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesCreateWithoutPlayersInput = {
+  id?: string
+  code?: string | null
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
+  homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
+  awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
+  approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
+  events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
+  mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
+  media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
+}
+
+export type matchesUncheckedCreateWithoutPlayersInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -1232,6 +2010,7 @@ export type matchesUpdateToOneWithWhereWithoutPlayersInput = {
 
 export type matchesUpdateWithoutPlayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1239,20 +2018,28 @@ export type matchesUpdateWithoutPlayersInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutPlayersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1263,17 +2050,25 @@ export type matchesUncheckedUpdateWithoutPlayersInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesCreateWithoutEventsInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -1281,20 +2076,28 @@ export type matchesCreateWithoutEventsInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutEventsInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -1305,11 +2108,18 @@ export type matchesUncheckedCreateWithoutEventsInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
@@ -1332,6 +2142,7 @@ export type matchesUpdateToOneWithWhereWithoutEventsInput = {
 
 export type matchesUpdateWithoutEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1339,20 +2150,28 @@ export type matchesUpdateWithoutEventsInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1363,17 +2182,25 @@ export type matchesUncheckedUpdateWithoutEventsInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesCreateWithoutMvpInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -1381,20 +2208,28 @@ export type matchesCreateWithoutMvpInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   media?: Prisma.match_mediaCreateNestedManyWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutMvpInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -1405,12 +2240,19 @@ export type matchesUncheckedCreateWithoutMvpInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   media?: Prisma.match_mediaUncheckedCreateNestedManyWithoutMatchInput
 }
 
@@ -1432,6 +2274,7 @@ export type matchesUpdateToOneWithWhereWithoutMvpInput = {
 
 export type matchesUpdateWithoutMvpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1439,20 +2282,28 @@ export type matchesUpdateWithoutMvpInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutMvpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1463,17 +2314,25 @@ export type matchesUncheckedUpdateWithoutMvpInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesCreateWithoutMediaInput = {
   id?: string
+  code?: string | null
   kickoffAt: Date | string
   venue?: string | null
   round?: number | null
@@ -1481,20 +2340,28 @@ export type matchesCreateWithoutMediaInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   competition: Prisma.competitionsCreateNestedOneWithoutMatchesInput
   homeEntry: Prisma.competition_clubsCreateNestedOneWithoutHomeMatchesInput
   awayEntry: Prisma.competition_clubsCreateNestedOneWithoutAwayMatchesInput
+  referee?: Prisma.usersCreateNestedOneWithoutRefereeMatchesInput
+  resultSubmitter?: Prisma.usersCreateNestedOneWithoutSubmittedMatchesInput
   approver?: Prisma.usersCreateNestedOneWithoutApprovedMatchesInput
+  corrector?: Prisma.usersCreateNestedOneWithoutCorrectedMatchesDirectInput
   players?: Prisma.match_playersCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsCreateNestedOneWithoutMatchInput
 }
 
 export type matchesUncheckedCreateWithoutMediaInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -1505,12 +2372,19 @@ export type matchesUncheckedCreateWithoutMediaInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   players?: Prisma.match_playersUncheckedCreateNestedManyWithoutMatchInput
   events?: Prisma.match_eventsUncheckedCreateNestedManyWithoutMatchInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutMatchInput
   mvp?: Prisma.match_mvpsUncheckedCreateNestedOneWithoutMatchInput
 }
 
@@ -1532,6 +2406,7 @@ export type matchesUpdateToOneWithWhereWithoutMediaInput = {
 
 export type matchesUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1539,20 +2414,28 @@ export type matchesUpdateWithoutMediaInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutMediaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1563,17 +2446,25 @@ export type matchesUncheckedUpdateWithoutMediaInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
 }
 
 export type matchesCreateManyApproverInput = {
   id?: string
+  code?: string | null
   competitionId: string
   homeCompetitionClubId: string
   awayCompetitionClubId: string
@@ -1584,13 +2475,92 @@ export type matchesCreateManyApproverInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type matchesCreateManyRefereeInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type matchesCreateManyResultSubmitterInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type matchesCreateManyCorrectorInput = {
+  id?: string
+  code?: string | null
+  competitionId: string
+  homeCompetitionClubId: string
+  awayCompetitionClubId: string
+  kickoffAt: Date | string
+  venue?: string | null
+  round?: number | null
+  leg?: number
+  homeScore?: number | null
+  awayScore?: number | null
+  status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
+  approvedBy?: string | null
+  approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type matchesUpdateWithoutApproverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1598,20 +2568,28 @@ export type matchesUpdateWithoutApproverInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutApproverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1622,17 +2600,25 @@ export type matchesUncheckedUpdateWithoutApproverInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateManyWithoutApproverInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   competitionId?: Prisma.StringFieldUpdateOperationsInput | string
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1643,13 +2629,266 @@ export type matchesUncheckedUpdateManyWithoutApproverInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type matchesUpdateWithoutRefereeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
+  homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
+  awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
+  approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
+  players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateWithoutRefereeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateManyWithoutRefereeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type matchesUpdateWithoutResultSubmitterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
+  homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
+  awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
+  players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateWithoutResultSubmitterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateManyWithoutResultSubmitterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type matchesUpdateWithoutCorrectorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
+  homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
+  awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
+  approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateWithoutCorrectorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
+  events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
+  mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
+  media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
+}
+
+export type matchesUncheckedUpdateManyWithoutCorrectorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  competitionId?: Prisma.StringFieldUpdateOperationsInput | string
+  homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
+  kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leg?: Prisma.IntFieldUpdateOperationsInput | number
+  homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type matchesCreateManyCompetitionInput = {
   id?: string
+  code?: string | null
   homeCompetitionClubId: string
   awayCompetitionClubId: string
   kickoffAt: Date | string
@@ -1659,14 +2898,21 @@ export type matchesCreateManyCompetitionInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type matchesUpdateWithoutCompetitionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1674,20 +2920,28 @@ export type matchesUpdateWithoutCompetitionInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutCompetitionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1697,18 +2951,26 @@ export type matchesUncheckedUpdateWithoutCompetitionInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateManyWithoutCompetitionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1718,14 +2980,21 @@ export type matchesUncheckedUpdateManyWithoutCompetitionInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type matchesCreateManyHomeEntryInput = {
   id?: string
+  code?: string | null
   awayCompetitionClubId: string
   kickoffAt: Date | string
   venue?: string | null
@@ -1734,14 +3003,21 @@ export type matchesCreateManyHomeEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type matchesCreateManyAwayEntryInput = {
   id?: string
+  code?: string | null
   homeCompetitionClubId: string
   kickoffAt: Date | string
   venue?: string | null
@@ -1750,14 +3026,21 @@ export type matchesCreateManyAwayEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeId?: string | null
+  resultSubmittedAt?: Date | string | null
+  resultSubmittedBy?: string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
+  correctionReason?: string | null
+  correctedAt?: Date | string | null
+  correctedBy?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type matchesUpdateWithoutHomeEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1765,20 +3048,28 @@ export type matchesUpdateWithoutHomeEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   awayEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutAwayMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutHomeEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1787,18 +3078,26 @@ export type matchesUncheckedUpdateWithoutHomeEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateManyWithoutHomeEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   awayCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1807,14 +3106,21 @@ export type matchesUncheckedUpdateManyWithoutHomeEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type matchesUpdateWithoutAwayEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   round?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1822,20 +3128,28 @@ export type matchesUpdateWithoutAwayEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   competition?: Prisma.competitionsUpdateOneRequiredWithoutMatchesNestedInput
   homeEntry?: Prisma.competition_clubsUpdateOneRequiredWithoutHomeMatchesNestedInput
+  referee?: Prisma.usersUpdateOneWithoutRefereeMatchesNestedInput
+  resultSubmitter?: Prisma.usersUpdateOneWithoutSubmittedMatchesNestedInput
   approver?: Prisma.usersUpdateOneWithoutApprovedMatchesNestedInput
+  corrector?: Prisma.usersUpdateOneWithoutCorrectedMatchesDirectNestedInput
   players?: Prisma.match_playersUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateWithoutAwayEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1844,18 +3158,26 @@ export type matchesUncheckedUpdateWithoutAwayEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   players?: Prisma.match_playersUncheckedUpdateManyWithoutMatchNestedInput
   events?: Prisma.match_eventsUncheckedUpdateManyWithoutMatchNestedInput
+  resultSubmissions?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutMatchNestedInput
   mvp?: Prisma.match_mvpsUncheckedUpdateOneWithoutMatchNestedInput
   media?: Prisma.match_mediaUncheckedUpdateManyWithoutMatchNestedInput
 }
 
 export type matchesUncheckedUpdateManyWithoutAwayEntryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homeCompetitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   kickoffAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venue?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1864,8 +3186,14 @@ export type matchesUncheckedUpdateManyWithoutAwayEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correctedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  correctedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1878,12 +3206,14 @@ export type matchesUncheckedUpdateManyWithoutAwayEntryInput = {
 export type MatchesCountOutputType = {
   players: number
   events: number
+  resultSubmissions: number
   media: number
 }
 
 export type MatchesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   players?: boolean | MatchesCountOutputTypeCountPlayersArgs
   events?: boolean | MatchesCountOutputTypeCountEventsArgs
+  resultSubmissions?: boolean | MatchesCountOutputTypeCountResultSubmissionsArgs
   media?: boolean | MatchesCountOutputTypeCountMediaArgs
 }
 
@@ -1914,6 +3244,13 @@ export type MatchesCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.
 /**
  * MatchesCountOutputType without action
  */
+export type MatchesCountOutputTypeCountResultSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.match_result_submissionsWhereInput
+}
+
+/**
+ * MatchesCountOutputType without action
+ */
 export type MatchesCountOutputTypeCountMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.match_mediaWhereInput
 }
@@ -1921,6 +3258,7 @@ export type MatchesCountOutputTypeCountMediaArgs<ExtArgs extends runtime.Types.E
 
 export type matchesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  code?: boolean
   competitionId?: boolean
   homeCompetitionClubId?: boolean
   awayCompetitionClubId?: boolean
@@ -1931,16 +3269,26 @@ export type matchesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   homeScore?: boolean
   awayScore?: boolean
   status?: boolean
+  refereeId?: boolean
+  resultSubmittedAt?: boolean
+  resultSubmittedBy?: boolean
   approvedBy?: boolean
   approvedAt?: boolean
+  correctionReason?: boolean
+  correctedAt?: boolean
+  correctedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
   awayEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
+  referee?: boolean | Prisma.matches$refereeArgs<ExtArgs>
+  resultSubmitter?: boolean | Prisma.matches$resultSubmitterArgs<ExtArgs>
   approver?: boolean | Prisma.matches$approverArgs<ExtArgs>
+  corrector?: boolean | Prisma.matches$correctorArgs<ExtArgs>
   players?: boolean | Prisma.matches$playersArgs<ExtArgs>
   events?: boolean | Prisma.matches$eventsArgs<ExtArgs>
+  resultSubmissions?: boolean | Prisma.matches$resultSubmissionsArgs<ExtArgs>
   mvp?: boolean | Prisma.matches$mvpArgs<ExtArgs>
   media?: boolean | Prisma.matches$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.MatchesCountOutputTypeDefaultArgs<ExtArgs>
@@ -1948,6 +3296,7 @@ export type matchesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type matchesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  code?: boolean
   competitionId?: boolean
   homeCompetitionClubId?: boolean
   awayCompetitionClubId?: boolean
@@ -1958,18 +3307,28 @@ export type matchesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   homeScore?: boolean
   awayScore?: boolean
   status?: boolean
+  refereeId?: boolean
+  resultSubmittedAt?: boolean
+  resultSubmittedBy?: boolean
   approvedBy?: boolean
   approvedAt?: boolean
+  correctionReason?: boolean
+  correctedAt?: boolean
+  correctedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
   awayEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
+  referee?: boolean | Prisma.matches$refereeArgs<ExtArgs>
+  resultSubmitter?: boolean | Prisma.matches$resultSubmitterArgs<ExtArgs>
   approver?: boolean | Prisma.matches$approverArgs<ExtArgs>
+  corrector?: boolean | Prisma.matches$correctorArgs<ExtArgs>
 }, ExtArgs["result"]["matches"]>
 
 export type matchesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  code?: boolean
   competitionId?: boolean
   homeCompetitionClubId?: boolean
   awayCompetitionClubId?: boolean
@@ -1980,18 +3339,28 @@ export type matchesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   homeScore?: boolean
   awayScore?: boolean
   status?: boolean
+  refereeId?: boolean
+  resultSubmittedAt?: boolean
+  resultSubmittedBy?: boolean
   approvedBy?: boolean
   approvedAt?: boolean
+  correctionReason?: boolean
+  correctedAt?: boolean
+  correctedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
   awayEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
+  referee?: boolean | Prisma.matches$refereeArgs<ExtArgs>
+  resultSubmitter?: boolean | Prisma.matches$resultSubmitterArgs<ExtArgs>
   approver?: boolean | Prisma.matches$approverArgs<ExtArgs>
+  corrector?: boolean | Prisma.matches$correctorArgs<ExtArgs>
 }, ExtArgs["result"]["matches"]>
 
 export type matchesSelectScalar = {
   id?: boolean
+  code?: boolean
   competitionId?: boolean
   homeCompetitionClubId?: boolean
   awayCompetitionClubId?: boolean
@@ -2002,20 +3371,30 @@ export type matchesSelectScalar = {
   homeScore?: boolean
   awayScore?: boolean
   status?: boolean
+  refereeId?: boolean
+  resultSubmittedAt?: boolean
+  resultSubmittedBy?: boolean
   approvedBy?: boolean
   approvedAt?: boolean
+  correctionReason?: boolean
+  correctedAt?: boolean
+  correctedBy?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type matchesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "competitionId" | "homeCompetitionClubId" | "awayCompetitionClubId" | "kickoffAt" | "venue" | "round" | "leg" | "homeScore" | "awayScore" | "status" | "approvedBy" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["matches"]>
+export type matchesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "competitionId" | "homeCompetitionClubId" | "awayCompetitionClubId" | "kickoffAt" | "venue" | "round" | "leg" | "homeScore" | "awayScore" | "status" | "refereeId" | "resultSubmittedAt" | "resultSubmittedBy" | "approvedBy" | "approvedAt" | "correctionReason" | "correctedAt" | "correctedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["matches"]>
 export type matchesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
   awayEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
+  referee?: boolean | Prisma.matches$refereeArgs<ExtArgs>
+  resultSubmitter?: boolean | Prisma.matches$resultSubmitterArgs<ExtArgs>
   approver?: boolean | Prisma.matches$approverArgs<ExtArgs>
+  corrector?: boolean | Prisma.matches$correctorArgs<ExtArgs>
   players?: boolean | Prisma.matches$playersArgs<ExtArgs>
   events?: boolean | Prisma.matches$eventsArgs<ExtArgs>
+  resultSubmissions?: boolean | Prisma.matches$resultSubmissionsArgs<ExtArgs>
   mvp?: boolean | Prisma.matches$mvpArgs<ExtArgs>
   media?: boolean | Prisma.matches$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.MatchesCountOutputTypeDefaultArgs<ExtArgs>
@@ -2024,13 +3403,19 @@ export type matchesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
   awayEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
+  referee?: boolean | Prisma.matches$refereeArgs<ExtArgs>
+  resultSubmitter?: boolean | Prisma.matches$resultSubmitterArgs<ExtArgs>
   approver?: boolean | Prisma.matches$approverArgs<ExtArgs>
+  corrector?: boolean | Prisma.matches$correctorArgs<ExtArgs>
 }
 export type matchesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
   awayEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
+  referee?: boolean | Prisma.matches$refereeArgs<ExtArgs>
+  resultSubmitter?: boolean | Prisma.matches$resultSubmitterArgs<ExtArgs>
   approver?: boolean | Prisma.matches$approverArgs<ExtArgs>
+  corrector?: boolean | Prisma.matches$correctorArgs<ExtArgs>
 }
 
 export type $matchesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2039,14 +3424,19 @@ export type $matchesPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     competition: Prisma.$competitionsPayload<ExtArgs>
     homeEntry: Prisma.$competition_clubsPayload<ExtArgs>
     awayEntry: Prisma.$competition_clubsPayload<ExtArgs>
+    referee: Prisma.$usersPayload<ExtArgs> | null
+    resultSubmitter: Prisma.$usersPayload<ExtArgs> | null
     approver: Prisma.$usersPayload<ExtArgs> | null
+    corrector: Prisma.$usersPayload<ExtArgs> | null
     players: Prisma.$match_playersPayload<ExtArgs>[]
     events: Prisma.$match_eventsPayload<ExtArgs>[]
+    resultSubmissions: Prisma.$match_result_submissionsPayload<ExtArgs>[]
     mvp: Prisma.$match_mvpsPayload<ExtArgs> | null
     media: Prisma.$match_mediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    code: string | null
     competitionId: string
     homeCompetitionClubId: string
     awayCompetitionClubId: string
@@ -2057,8 +3447,14 @@ export type $matchesPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     homeScore: number | null
     awayScore: number | null
     status: $Enums.MatchStatus
+    refereeId: string | null
+    resultSubmittedAt: Date | null
+    resultSubmittedBy: string | null
     approvedBy: string | null
     approvedAt: Date | null
+    correctionReason: string | null
+    correctedAt: Date | null
+    correctedBy: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["matches"]>
@@ -2458,9 +3854,13 @@ export interface Prisma__matchesClient<T, Null = never, ExtArgs extends runtime.
   competition<T extends Prisma.competitionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.competitionsDefaultArgs<ExtArgs>>): Prisma.Prisma__competitionsClient<runtime.Types.Result.GetResult<Prisma.$competitionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   homeEntry<T extends Prisma.competition_clubsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.competition_clubsDefaultArgs<ExtArgs>>): Prisma.Prisma__competition_clubsClient<runtime.Types.Result.GetResult<Prisma.$competition_clubsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   awayEntry<T extends Prisma.competition_clubsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.competition_clubsDefaultArgs<ExtArgs>>): Prisma.Prisma__competition_clubsClient<runtime.Types.Result.GetResult<Prisma.$competition_clubsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  referee<T extends Prisma.matches$refereeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$refereeArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  resultSubmitter<T extends Prisma.matches$resultSubmitterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$resultSubmitterArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approver<T extends Prisma.matches$approverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$approverArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  corrector<T extends Prisma.matches$correctorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$correctorArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   players<T extends Prisma.matches$playersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$playersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_playersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.matches$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resultSubmissions<T extends Prisma.matches$resultSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$resultSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_result_submissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mvp<T extends Prisma.matches$mvpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$mvpArgs<ExtArgs>>): Prisma.Prisma__match_mvpsClient<runtime.Types.Result.GetResult<Prisma.$match_mvpsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   media<T extends Prisma.matches$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.matches$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2493,6 +3893,7 @@ export interface Prisma__matchesClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface matchesFieldRefs {
   readonly id: Prisma.FieldRef<"matches", 'String'>
+  readonly code: Prisma.FieldRef<"matches", 'String'>
   readonly competitionId: Prisma.FieldRef<"matches", 'String'>
   readonly homeCompetitionClubId: Prisma.FieldRef<"matches", 'String'>
   readonly awayCompetitionClubId: Prisma.FieldRef<"matches", 'String'>
@@ -2503,8 +3904,14 @@ export interface matchesFieldRefs {
   readonly homeScore: Prisma.FieldRef<"matches", 'Int'>
   readonly awayScore: Prisma.FieldRef<"matches", 'Int'>
   readonly status: Prisma.FieldRef<"matches", 'MatchStatus'>
+  readonly refereeId: Prisma.FieldRef<"matches", 'String'>
+  readonly resultSubmittedAt: Prisma.FieldRef<"matches", 'DateTime'>
+  readonly resultSubmittedBy: Prisma.FieldRef<"matches", 'String'>
   readonly approvedBy: Prisma.FieldRef<"matches", 'String'>
   readonly approvedAt: Prisma.FieldRef<"matches", 'DateTime'>
+  readonly correctionReason: Prisma.FieldRef<"matches", 'String'>
+  readonly correctedAt: Prisma.FieldRef<"matches", 'DateTime'>
+  readonly correctedBy: Prisma.FieldRef<"matches", 'String'>
   readonly createdAt: Prisma.FieldRef<"matches", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"matches", 'DateTime'>
 }
@@ -2908,9 +4315,66 @@ export type matchesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * matches.referee
+ */
+export type matches$refereeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
+}
+
+/**
+ * matches.resultSubmitter
+ */
+export type matches$resultSubmitterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
+}
+
+/**
  * matches.approver
  */
 export type matches$approverArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
+}
+
+/**
+ * matches.corrector
+ */
+export type matches$correctorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the users
    */
@@ -2972,6 +4436,30 @@ export type matches$eventsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.Match_eventsScalarFieldEnum | Prisma.Match_eventsScalarFieldEnum[]
+}
+
+/**
+ * matches.resultSubmissions
+ */
+export type matches$resultSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the match_result_submissions
+   */
+  select?: Prisma.match_result_submissionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the match_result_submissions
+   */
+  omit?: Prisma.match_result_submissionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.match_result_submissionsInclude<ExtArgs> | null
+  where?: Prisma.match_result_submissionsWhereInput
+  orderBy?: Prisma.match_result_submissionsOrderByWithRelationInput | Prisma.match_result_submissionsOrderByWithRelationInput[]
+  cursor?: Prisma.match_result_submissionsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Match_result_submissionsScalarFieldEnum | Prisma.Match_result_submissionsScalarFieldEnum[]
 }
 
 /**

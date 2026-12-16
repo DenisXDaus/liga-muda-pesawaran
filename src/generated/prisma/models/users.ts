@@ -212,6 +212,13 @@ export type usersWhereInput = {
   authoredNews?: Prisma.NewsListRelationFilter
   auditLogs?: Prisma.Audit_logsListRelationFilter
   approvedMatches?: Prisma.MatchesListRelationFilter
+  refereeMatches?: Prisma.MatchesListRelationFilter
+  submittedMatches?: Prisma.MatchesListRelationFilter
+  correctedMatchesDirect?: Prisma.MatchesListRelationFilter
+  submittedMatchResults?: Prisma.Match_result_submissionsListRelationFilter
+  correctedMatches?: Prisma.Match_result_submissionsListRelationFilter
+  recordedMatchEvents?: Prisma.Match_eventsListRelationFilter
+  updatedMatchEvents?: Prisma.Match_eventsListRelationFilter
   uploadedMedia?: Prisma.Match_mediaListRelationFilter
   uploadedPlayerDocuments?: Prisma.Player_documentsListRelationFilter
   reviewedPlayerDocuments?: Prisma.Player_documentsListRelationFilter
@@ -234,6 +241,13 @@ export type usersOrderByWithRelationInput = {
   authoredNews?: Prisma.newsOrderByRelationAggregateInput
   auditLogs?: Prisma.audit_logsOrderByRelationAggregateInput
   approvedMatches?: Prisma.matchesOrderByRelationAggregateInput
+  refereeMatches?: Prisma.matchesOrderByRelationAggregateInput
+  submittedMatches?: Prisma.matchesOrderByRelationAggregateInput
+  correctedMatchesDirect?: Prisma.matchesOrderByRelationAggregateInput
+  submittedMatchResults?: Prisma.match_result_submissionsOrderByRelationAggregateInput
+  correctedMatches?: Prisma.match_result_submissionsOrderByRelationAggregateInput
+  recordedMatchEvents?: Prisma.match_eventsOrderByRelationAggregateInput
+  updatedMatchEvents?: Prisma.match_eventsOrderByRelationAggregateInput
   uploadedMedia?: Prisma.match_mediaOrderByRelationAggregateInput
   uploadedPlayerDocuments?: Prisma.player_documentsOrderByRelationAggregateInput
   reviewedPlayerDocuments?: Prisma.player_documentsOrderByRelationAggregateInput
@@ -259,6 +273,13 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   authoredNews?: Prisma.NewsListRelationFilter
   auditLogs?: Prisma.Audit_logsListRelationFilter
   approvedMatches?: Prisma.MatchesListRelationFilter
+  refereeMatches?: Prisma.MatchesListRelationFilter
+  submittedMatches?: Prisma.MatchesListRelationFilter
+  correctedMatchesDirect?: Prisma.MatchesListRelationFilter
+  submittedMatchResults?: Prisma.Match_result_submissionsListRelationFilter
+  correctedMatches?: Prisma.Match_result_submissionsListRelationFilter
+  recordedMatchEvents?: Prisma.Match_eventsListRelationFilter
+  updatedMatchEvents?: Prisma.Match_eventsListRelationFilter
   uploadedMedia?: Prisma.Match_mediaListRelationFilter
   uploadedPlayerDocuments?: Prisma.Player_documentsListRelationFilter
   reviewedPlayerDocuments?: Prisma.Player_documentsListRelationFilter
@@ -309,6 +330,13 @@ export type usersCreateInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -331,6 +359,13 @@ export type usersUncheckedCreateInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -353,6 +388,13 @@ export type usersUpdateInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -375,6 +417,13 @@ export type usersUncheckedUpdateInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -568,10 +617,48 @@ export type usersUpdateOneWithoutCreatedInvitationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCreatedInvitationsInput, Prisma.usersUpdateWithoutCreatedInvitationsInput>, Prisma.usersUncheckedUpdateWithoutCreatedInvitationsInput>
 }
 
+export type usersCreateNestedOneWithoutRefereeMatchesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRefereeMatchesInput, Prisma.usersUncheckedCreateWithoutRefereeMatchesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRefereeMatchesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutSubmittedMatchesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchesInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmittedMatchesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
 export type usersCreateNestedOneWithoutApprovedMatchesInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutApprovedMatchesInput, Prisma.usersUncheckedCreateWithoutApprovedMatchesInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutApprovedMatchesInput
   connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutCorrectedMatchesDirectInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesDirectInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesDirectInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCorrectedMatchesDirectInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneWithoutRefereeMatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRefereeMatchesInput, Prisma.usersUncheckedCreateWithoutRefereeMatchesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRefereeMatchesInput
+  upsert?: Prisma.usersUpsertWithoutRefereeMatchesInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutRefereeMatchesInput, Prisma.usersUpdateWithoutRefereeMatchesInput>, Prisma.usersUncheckedUpdateWithoutRefereeMatchesInput>
+}
+
+export type usersUpdateOneWithoutSubmittedMatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchesInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmittedMatchesInput
+  upsert?: Prisma.usersUpsertWithoutSubmittedMatchesInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutSubmittedMatchesInput, Prisma.usersUpdateWithoutSubmittedMatchesInput>, Prisma.usersUncheckedUpdateWithoutSubmittedMatchesInput>
 }
 
 export type usersUpdateOneWithoutApprovedMatchesNestedInput = {
@@ -582,6 +669,78 @@ export type usersUpdateOneWithoutApprovedMatchesNestedInput = {
   delete?: Prisma.usersWhereInput | boolean
   connect?: Prisma.usersWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutApprovedMatchesInput, Prisma.usersUpdateWithoutApprovedMatchesInput>, Prisma.usersUncheckedUpdateWithoutApprovedMatchesInput>
+}
+
+export type usersUpdateOneWithoutCorrectedMatchesDirectNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesDirectInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesDirectInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCorrectedMatchesDirectInput
+  upsert?: Prisma.usersUpsertWithoutCorrectedMatchesDirectInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCorrectedMatchesDirectInput, Prisma.usersUpdateWithoutCorrectedMatchesDirectInput>, Prisma.usersUncheckedUpdateWithoutCorrectedMatchesDirectInput>
+}
+
+export type usersCreateNestedOneWithoutSubmittedMatchResultsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchResultsInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchResultsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmittedMatchResultsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutCorrectedMatchesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCorrectedMatchesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutSubmittedMatchResultsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchResultsInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchResultsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutSubmittedMatchResultsInput
+  upsert?: Prisma.usersUpsertWithoutSubmittedMatchResultsInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutSubmittedMatchResultsInput, Prisma.usersUpdateWithoutSubmittedMatchResultsInput>, Prisma.usersUncheckedUpdateWithoutSubmittedMatchResultsInput>
+}
+
+export type usersUpdateOneWithoutCorrectedMatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCorrectedMatchesInput
+  upsert?: Prisma.usersUpsertWithoutCorrectedMatchesInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCorrectedMatchesInput, Prisma.usersUpdateWithoutCorrectedMatchesInput>, Prisma.usersUncheckedUpdateWithoutCorrectedMatchesInput>
+}
+
+export type usersCreateNestedOneWithoutRecordedMatchEventsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRecordedMatchEventsInput, Prisma.usersUncheckedCreateWithoutRecordedMatchEventsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRecordedMatchEventsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutUpdatedMatchEventsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutUpdatedMatchEventsInput, Prisma.usersUncheckedCreateWithoutUpdatedMatchEventsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutUpdatedMatchEventsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneWithoutRecordedMatchEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRecordedMatchEventsInput, Prisma.usersUncheckedCreateWithoutRecordedMatchEventsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRecordedMatchEventsInput
+  upsert?: Prisma.usersUpsertWithoutRecordedMatchEventsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutRecordedMatchEventsInput, Prisma.usersUpdateWithoutRecordedMatchEventsInput>, Prisma.usersUncheckedUpdateWithoutRecordedMatchEventsInput>
+}
+
+export type usersUpdateOneWithoutUpdatedMatchEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutUpdatedMatchEventsInput, Prisma.usersUncheckedCreateWithoutUpdatedMatchEventsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutUpdatedMatchEventsInput
+  upsert?: Prisma.usersUpsertWithoutUpdatedMatchEventsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutUpdatedMatchEventsInput, Prisma.usersUpdateWithoutUpdatedMatchEventsInput>, Prisma.usersUncheckedUpdateWithoutUpdatedMatchEventsInput>
 }
 
 export type usersCreateNestedOneWithoutCreatedAdjustmentsInput = {
@@ -662,6 +821,13 @@ export type usersCreateWithoutCoachProfileInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -683,6 +849,13 @@ export type usersUncheckedCreateWithoutCoachProfileInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -720,6 +893,13 @@ export type usersUpdateWithoutCoachProfileInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -741,6 +921,13 @@ export type usersUncheckedUpdateWithoutCoachProfileInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -762,6 +949,13 @@ export type usersCreateWithoutPlayerProfileInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -783,6 +977,13 @@ export type usersUncheckedCreateWithoutPlayerProfileInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -820,6 +1021,13 @@ export type usersUpdateWithoutPlayerProfileInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -841,6 +1049,13 @@ export type usersUncheckedUpdateWithoutPlayerProfileInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -863,6 +1078,13 @@ export type usersCreateWithoutUploadedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
   checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
@@ -884,6 +1106,13 @@ export type usersUncheckedCreateWithoutUploadedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
@@ -910,6 +1139,13 @@ export type usersCreateWithoutReviewedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
@@ -931,6 +1167,13 @@ export type usersUncheckedCreateWithoutReviewedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
@@ -957,6 +1200,13 @@ export type usersCreateWithoutCheckedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -978,6 +1228,13 @@ export type usersUncheckedCreateWithoutCheckedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -1015,6 +1272,13 @@ export type usersUpdateWithoutUploadedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
@@ -1036,6 +1300,13 @@ export type usersUncheckedUpdateWithoutUploadedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
@@ -1068,6 +1339,13 @@ export type usersUpdateWithoutReviewedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
@@ -1089,6 +1367,13 @@ export type usersUncheckedUpdateWithoutReviewedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
@@ -1121,6 +1406,13 @@ export type usersUpdateWithoutCheckedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -1142,6 +1434,13 @@ export type usersUncheckedUpdateWithoutCheckedPlayerDocumentsInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1162,6 +1461,13 @@ export type usersCreateWithoutCreatedInvitationsInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -1183,6 +1489,13 @@ export type usersUncheckedCreateWithoutCreatedInvitationsInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -1220,6 +1533,13 @@ export type usersUpdateWithoutCreatedInvitationsInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -1241,11 +1561,140 @@ export type usersUncheckedUpdateWithoutCreatedInvitationsInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
   createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersCreateWithoutRefereeMatchesInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutRefereeMatchesInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutRefereeMatchesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutRefereeMatchesInput, Prisma.usersUncheckedCreateWithoutRefereeMatchesInput>
+}
+
+export type usersCreateWithoutSubmittedMatchesInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutSubmittedMatchesInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutSubmittedMatchesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchesInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchesInput>
 }
 
 export type usersCreateWithoutApprovedMatchesInput = {
@@ -1262,6 +1711,13 @@ export type usersCreateWithoutApprovedMatchesInput = {
   createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -1283,6 +1739,13 @@ export type usersUncheckedCreateWithoutApprovedMatchesInput = {
   createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -1293,6 +1756,201 @@ export type usersUncheckedCreateWithoutApprovedMatchesInput = {
 export type usersCreateOrConnectWithoutApprovedMatchesInput = {
   where: Prisma.usersWhereUniqueInput
   create: Prisma.XOR<Prisma.usersCreateWithoutApprovedMatchesInput, Prisma.usersUncheckedCreateWithoutApprovedMatchesInput>
+}
+
+export type usersCreateWithoutCorrectedMatchesDirectInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutCorrectedMatchesDirectInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutCorrectedMatchesDirectInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesDirectInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesDirectInput>
+}
+
+export type usersUpsertWithoutRefereeMatchesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutRefereeMatchesInput, Prisma.usersUncheckedUpdateWithoutRefereeMatchesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutRefereeMatchesInput, Prisma.usersUncheckedCreateWithoutRefereeMatchesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutRefereeMatchesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutRefereeMatchesInput, Prisma.usersUncheckedUpdateWithoutRefereeMatchesInput>
+}
+
+export type usersUpdateWithoutRefereeMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutRefereeMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUpsertWithoutSubmittedMatchesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutSubmittedMatchesInput, Prisma.usersUncheckedUpdateWithoutSubmittedMatchesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchesInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutSubmittedMatchesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutSubmittedMatchesInput, Prisma.usersUncheckedUpdateWithoutSubmittedMatchesInput>
+}
+
+export type usersUpdateWithoutSubmittedMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutSubmittedMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
 }
 
 export type usersUpsertWithoutApprovedMatchesInput = {
@@ -1320,6 +1978,13 @@ export type usersUpdateWithoutApprovedMatchesInput = {
   createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -1341,6 +2006,592 @@ export type usersUncheckedUpdateWithoutApprovedMatchesInput = {
   createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUpsertWithoutCorrectedMatchesDirectInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutCorrectedMatchesDirectInput, Prisma.usersUncheckedUpdateWithoutCorrectedMatchesDirectInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesDirectInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesDirectInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutCorrectedMatchesDirectInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutCorrectedMatchesDirectInput, Prisma.usersUncheckedUpdateWithoutCorrectedMatchesDirectInput>
+}
+
+export type usersUpdateWithoutCorrectedMatchesDirectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutCorrectedMatchesDirectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersCreateWithoutSubmittedMatchResultsInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutSubmittedMatchResultsInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutSubmittedMatchResultsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchResultsInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchResultsInput>
+}
+
+export type usersCreateWithoutCorrectedMatchesInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutCorrectedMatchesInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutCorrectedMatchesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesInput>
+}
+
+export type usersUpsertWithoutSubmittedMatchResultsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutSubmittedMatchResultsInput, Prisma.usersUncheckedUpdateWithoutSubmittedMatchResultsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutSubmittedMatchResultsInput, Prisma.usersUncheckedCreateWithoutSubmittedMatchResultsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutSubmittedMatchResultsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutSubmittedMatchResultsInput, Prisma.usersUncheckedUpdateWithoutSubmittedMatchResultsInput>
+}
+
+export type usersUpdateWithoutSubmittedMatchResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutSubmittedMatchResultsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUpsertWithoutCorrectedMatchesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutCorrectedMatchesInput, Prisma.usersUncheckedUpdateWithoutCorrectedMatchesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutCorrectedMatchesInput, Prisma.usersUncheckedCreateWithoutCorrectedMatchesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutCorrectedMatchesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutCorrectedMatchesInput, Prisma.usersUncheckedUpdateWithoutCorrectedMatchesInput>
+}
+
+export type usersUpdateWithoutCorrectedMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutCorrectedMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersCreateWithoutRecordedMatchEventsInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutRecordedMatchEventsInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutRecordedMatchEventsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutRecordedMatchEventsInput, Prisma.usersUncheckedCreateWithoutRecordedMatchEventsInput>
+}
+
+export type usersCreateWithoutUpdatedMatchEventsInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsCreateNestedManyWithoutCreatorInput
+}
+
+export type usersUncheckedCreateWithoutUpdatedMatchEventsInput = {
+  id?: string
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedCreateNestedOneWithoutUserInput
+  playerProfile?: Prisma.player_profilesUncheckedCreateNestedOneWithoutUserInput
+  createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
+  authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
+  approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type usersCreateOrConnectWithoutUpdatedMatchEventsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutUpdatedMatchEventsInput, Prisma.usersUncheckedCreateWithoutUpdatedMatchEventsInput>
+}
+
+export type usersUpsertWithoutRecordedMatchEventsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutRecordedMatchEventsInput, Prisma.usersUncheckedUpdateWithoutRecordedMatchEventsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutRecordedMatchEventsInput, Prisma.usersUncheckedCreateWithoutRecordedMatchEventsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutRecordedMatchEventsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutRecordedMatchEventsInput, Prisma.usersUncheckedUpdateWithoutRecordedMatchEventsInput>
+}
+
+export type usersUpdateWithoutRecordedMatchEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutRecordedMatchEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
+  uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUncheckedUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUpsertWithoutUpdatedMatchEventsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutUpdatedMatchEventsInput, Prisma.usersUncheckedUpdateWithoutUpdatedMatchEventsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutUpdatedMatchEventsInput, Prisma.usersUncheckedCreateWithoutUpdatedMatchEventsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutUpdatedMatchEventsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutUpdatedMatchEventsInput, Prisma.usersUncheckedUpdateWithoutUpdatedMatchEventsInput>
+}
+
+export type usersUpdateWithoutUpdatedMatchEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
+  uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
+  reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
+  checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
+  createdAdjustments?: Prisma.standing_adjustmentsUpdateManyWithoutCreatorNestedInput
+}
+
+export type usersUncheckedUpdateWithoutUpdatedMatchEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  coachProfile?: Prisma.coach_profilesUncheckedUpdateOneWithoutUserNestedInput
+  playerProfile?: Prisma.player_profilesUncheckedUpdateOneWithoutUserNestedInput
+  createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
+  authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
+  approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1363,6 +2614,13 @@ export type usersCreateWithoutCreatedAdjustmentsInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -1384,6 +2642,13 @@ export type usersUncheckedCreateWithoutCreatedAdjustmentsInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -1421,6 +2686,13 @@ export type usersUpdateWithoutCreatedAdjustmentsInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -1442,6 +2714,13 @@ export type usersUncheckedUpdateWithoutCreatedAdjustmentsInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1462,6 +2741,13 @@ export type usersCreateWithoutAuthoredNewsInput = {
   createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -1483,6 +2769,13 @@ export type usersUncheckedCreateWithoutAuthoredNewsInput = {
   createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -1520,6 +2813,13 @@ export type usersUpdateWithoutAuthoredNewsInput = {
   createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -1541,6 +2841,13 @@ export type usersUncheckedUpdateWithoutAuthoredNewsInput = {
   createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1563,6 +2870,13 @@ export type usersCreateWithoutUploadedMediaInput = {
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
   checkedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutCoachCheckerInput
@@ -1584,6 +2898,13 @@ export type usersUncheckedCreateWithoutUploadedMediaInput = {
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.audit_logsUncheckedCreateNestedManyWithoutActorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutCoachCheckerInput
@@ -1621,6 +2942,13 @@ export type usersUpdateWithoutUploadedMediaInput = {
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutCoachCheckerNestedInput
@@ -1642,6 +2970,13 @@ export type usersUncheckedUpdateWithoutUploadedMediaInput = {
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.audit_logsUncheckedUpdateManyWithoutActorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
   checkedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutCoachCheckerNestedInput
@@ -1662,6 +2997,13 @@ export type usersCreateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.player_invitationsCreateNestedManyWithoutCreatorInput
   authoredNews?: Prisma.newsCreateNestedManyWithoutAuthorInput
   approvedMatches?: Prisma.matchesCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsCreateNestedManyWithoutReviewerInput
@@ -1683,6 +3025,13 @@ export type usersUncheckedCreateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.player_invitationsUncheckedCreateNestedManyWithoutCreatorInput
   authoredNews?: Prisma.newsUncheckedCreateNestedManyWithoutAuthorInput
   approvedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutApproverInput
+  refereeMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutRefereeInput
+  submittedMatches?: Prisma.matchesUncheckedCreateNestedManyWithoutResultSubmitterInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedCreateNestedManyWithoutCorrectorInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutSubmitterInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedCreateNestedManyWithoutCorrectorInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutRecorderInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedCreateNestedManyWithoutUpdaterInput
   uploadedMedia?: Prisma.match_mediaUncheckedCreateNestedManyWithoutUploaderInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutUploaderInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedCreateNestedManyWithoutReviewerInput
@@ -1720,6 +3069,13 @@ export type usersUpdateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.player_invitationsUpdateManyWithoutCreatorNestedInput
   authoredNews?: Prisma.newsUpdateManyWithoutAuthorNestedInput
   approvedMatches?: Prisma.matchesUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUpdateManyWithoutReviewerNestedInput
@@ -1741,6 +3097,13 @@ export type usersUncheckedUpdateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.player_invitationsUncheckedUpdateManyWithoutCreatorNestedInput
   authoredNews?: Prisma.newsUncheckedUpdateManyWithoutAuthorNestedInput
   approvedMatches?: Prisma.matchesUncheckedUpdateManyWithoutApproverNestedInput
+  refereeMatches?: Prisma.matchesUncheckedUpdateManyWithoutRefereeNestedInput
+  submittedMatches?: Prisma.matchesUncheckedUpdateManyWithoutResultSubmitterNestedInput
+  correctedMatchesDirect?: Prisma.matchesUncheckedUpdateManyWithoutCorrectorNestedInput
+  submittedMatchResults?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutSubmitterNestedInput
+  correctedMatches?: Prisma.match_result_submissionsUncheckedUpdateManyWithoutCorrectorNestedInput
+  recordedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutRecorderNestedInput
+  updatedMatchEvents?: Prisma.match_eventsUncheckedUpdateManyWithoutUpdaterNestedInput
   uploadedMedia?: Prisma.match_mediaUncheckedUpdateManyWithoutUploaderNestedInput
   uploadedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutUploaderNestedInput
   reviewedPlayerDocuments?: Prisma.player_documentsUncheckedUpdateManyWithoutReviewerNestedInput
@@ -1758,6 +3121,13 @@ export type UsersCountOutputType = {
   authoredNews: number
   auditLogs: number
   approvedMatches: number
+  refereeMatches: number
+  submittedMatches: number
+  correctedMatchesDirect: number
+  submittedMatchResults: number
+  correctedMatches: number
+  recordedMatchEvents: number
+  updatedMatchEvents: number
   uploadedMedia: number
   uploadedPlayerDocuments: number
   reviewedPlayerDocuments: number
@@ -1770,6 +3140,13 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   authoredNews?: boolean | UsersCountOutputTypeCountAuthoredNewsArgs
   auditLogs?: boolean | UsersCountOutputTypeCountAuditLogsArgs
   approvedMatches?: boolean | UsersCountOutputTypeCountApprovedMatchesArgs
+  refereeMatches?: boolean | UsersCountOutputTypeCountRefereeMatchesArgs
+  submittedMatches?: boolean | UsersCountOutputTypeCountSubmittedMatchesArgs
+  correctedMatchesDirect?: boolean | UsersCountOutputTypeCountCorrectedMatchesDirectArgs
+  submittedMatchResults?: boolean | UsersCountOutputTypeCountSubmittedMatchResultsArgs
+  correctedMatches?: boolean | UsersCountOutputTypeCountCorrectedMatchesArgs
+  recordedMatchEvents?: boolean | UsersCountOutputTypeCountRecordedMatchEventsArgs
+  updatedMatchEvents?: boolean | UsersCountOutputTypeCountUpdatedMatchEventsArgs
   uploadedMedia?: boolean | UsersCountOutputTypeCountUploadedMediaArgs
   uploadedPlayerDocuments?: boolean | UsersCountOutputTypeCountUploadedPlayerDocumentsArgs
   reviewedPlayerDocuments?: boolean | UsersCountOutputTypeCountReviewedPlayerDocumentsArgs
@@ -1813,6 +3190,55 @@ export type UsersCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types
  */
 export type UsersCountOutputTypeCountApprovedMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.matchesWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountRefereeMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.matchesWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountSubmittedMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.matchesWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountCorrectedMatchesDirectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.matchesWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountSubmittedMatchResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.match_result_submissionsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountCorrectedMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.match_result_submissionsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountRecordedMatchEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.match_eventsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountUpdatedMatchEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.match_eventsWhereInput
 }
 
 /**
@@ -1866,6 +3292,13 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   authoredNews?: boolean | Prisma.users$authoredNewsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.users$auditLogsArgs<ExtArgs>
   approvedMatches?: boolean | Prisma.users$approvedMatchesArgs<ExtArgs>
+  refereeMatches?: boolean | Prisma.users$refereeMatchesArgs<ExtArgs>
+  submittedMatches?: boolean | Prisma.users$submittedMatchesArgs<ExtArgs>
+  correctedMatchesDirect?: boolean | Prisma.users$correctedMatchesDirectArgs<ExtArgs>
+  submittedMatchResults?: boolean | Prisma.users$submittedMatchResultsArgs<ExtArgs>
+  correctedMatches?: boolean | Prisma.users$correctedMatchesArgs<ExtArgs>
+  recordedMatchEvents?: boolean | Prisma.users$recordedMatchEventsArgs<ExtArgs>
+  updatedMatchEvents?: boolean | Prisma.users$updatedMatchEventsArgs<ExtArgs>
   uploadedMedia?: boolean | Prisma.users$uploadedMediaArgs<ExtArgs>
   uploadedPlayerDocuments?: boolean | Prisma.users$uploadedPlayerDocumentsArgs<ExtArgs>
   reviewedPlayerDocuments?: boolean | Prisma.users$reviewedPlayerDocumentsArgs<ExtArgs>
@@ -1915,6 +3348,13 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   authoredNews?: boolean | Prisma.users$authoredNewsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.users$auditLogsArgs<ExtArgs>
   approvedMatches?: boolean | Prisma.users$approvedMatchesArgs<ExtArgs>
+  refereeMatches?: boolean | Prisma.users$refereeMatchesArgs<ExtArgs>
+  submittedMatches?: boolean | Prisma.users$submittedMatchesArgs<ExtArgs>
+  correctedMatchesDirect?: boolean | Prisma.users$correctedMatchesDirectArgs<ExtArgs>
+  submittedMatchResults?: boolean | Prisma.users$submittedMatchResultsArgs<ExtArgs>
+  correctedMatches?: boolean | Prisma.users$correctedMatchesArgs<ExtArgs>
+  recordedMatchEvents?: boolean | Prisma.users$recordedMatchEventsArgs<ExtArgs>
+  updatedMatchEvents?: boolean | Prisma.users$updatedMatchEventsArgs<ExtArgs>
   uploadedMedia?: boolean | Prisma.users$uploadedMediaArgs<ExtArgs>
   uploadedPlayerDocuments?: boolean | Prisma.users$uploadedPlayerDocumentsArgs<ExtArgs>
   reviewedPlayerDocuments?: boolean | Prisma.users$reviewedPlayerDocumentsArgs<ExtArgs>
@@ -1934,6 +3374,13 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     authoredNews: Prisma.$newsPayload<ExtArgs>[]
     auditLogs: Prisma.$audit_logsPayload<ExtArgs>[]
     approvedMatches: Prisma.$matchesPayload<ExtArgs>[]
+    refereeMatches: Prisma.$matchesPayload<ExtArgs>[]
+    submittedMatches: Prisma.$matchesPayload<ExtArgs>[]
+    correctedMatchesDirect: Prisma.$matchesPayload<ExtArgs>[]
+    submittedMatchResults: Prisma.$match_result_submissionsPayload<ExtArgs>[]
+    correctedMatches: Prisma.$match_result_submissionsPayload<ExtArgs>[]
+    recordedMatchEvents: Prisma.$match_eventsPayload<ExtArgs>[]
+    updatedMatchEvents: Prisma.$match_eventsPayload<ExtArgs>[]
     uploadedMedia: Prisma.$match_mediaPayload<ExtArgs>[]
     uploadedPlayerDocuments: Prisma.$player_documentsPayload<ExtArgs>[]
     reviewedPlayerDocuments: Prisma.$player_documentsPayload<ExtArgs>[]
@@ -2349,6 +3796,13 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   authoredNews<T extends Prisma.users$authoredNewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$authoredNewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$newsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.users$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$audit_logsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedMatches<T extends Prisma.users$approvedMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$approvedMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$matchesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refereeMatches<T extends Prisma.users$refereeMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$refereeMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$matchesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  submittedMatches<T extends Prisma.users$submittedMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$submittedMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$matchesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  correctedMatchesDirect<T extends Prisma.users$correctedMatchesDirectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$correctedMatchesDirectArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$matchesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  submittedMatchResults<T extends Prisma.users$submittedMatchResultsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$submittedMatchResultsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_result_submissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  correctedMatches<T extends Prisma.users$correctedMatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$correctedMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_result_submissionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedMatchEvents<T extends Prisma.users$recordedMatchEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$recordedMatchEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedMatchEvents<T extends Prisma.users$updatedMatchEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$updatedMatchEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedMedia<T extends Prisma.users$uploadedMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$uploadedMediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$match_mediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedPlayerDocuments<T extends Prisma.users$uploadedPlayerDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$uploadedPlayerDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$player_documentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedPlayerDocuments<T extends Prisma.users$reviewedPlayerDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$reviewedPlayerDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$player_documentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2915,6 +4369,174 @@ export type users$approvedMatchesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.MatchesScalarFieldEnum | Prisma.MatchesScalarFieldEnum[]
+}
+
+/**
+ * users.refereeMatches
+ */
+export type users$refereeMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the matches
+   */
+  select?: Prisma.matchesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the matches
+   */
+  omit?: Prisma.matchesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.matchesInclude<ExtArgs> | null
+  where?: Prisma.matchesWhereInput
+  orderBy?: Prisma.matchesOrderByWithRelationInput | Prisma.matchesOrderByWithRelationInput[]
+  cursor?: Prisma.matchesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchesScalarFieldEnum | Prisma.MatchesScalarFieldEnum[]
+}
+
+/**
+ * users.submittedMatches
+ */
+export type users$submittedMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the matches
+   */
+  select?: Prisma.matchesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the matches
+   */
+  omit?: Prisma.matchesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.matchesInclude<ExtArgs> | null
+  where?: Prisma.matchesWhereInput
+  orderBy?: Prisma.matchesOrderByWithRelationInput | Prisma.matchesOrderByWithRelationInput[]
+  cursor?: Prisma.matchesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchesScalarFieldEnum | Prisma.MatchesScalarFieldEnum[]
+}
+
+/**
+ * users.correctedMatchesDirect
+ */
+export type users$correctedMatchesDirectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the matches
+   */
+  select?: Prisma.matchesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the matches
+   */
+  omit?: Prisma.matchesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.matchesInclude<ExtArgs> | null
+  where?: Prisma.matchesWhereInput
+  orderBy?: Prisma.matchesOrderByWithRelationInput | Prisma.matchesOrderByWithRelationInput[]
+  cursor?: Prisma.matchesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MatchesScalarFieldEnum | Prisma.MatchesScalarFieldEnum[]
+}
+
+/**
+ * users.submittedMatchResults
+ */
+export type users$submittedMatchResultsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the match_result_submissions
+   */
+  select?: Prisma.match_result_submissionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the match_result_submissions
+   */
+  omit?: Prisma.match_result_submissionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.match_result_submissionsInclude<ExtArgs> | null
+  where?: Prisma.match_result_submissionsWhereInput
+  orderBy?: Prisma.match_result_submissionsOrderByWithRelationInput | Prisma.match_result_submissionsOrderByWithRelationInput[]
+  cursor?: Prisma.match_result_submissionsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Match_result_submissionsScalarFieldEnum | Prisma.Match_result_submissionsScalarFieldEnum[]
+}
+
+/**
+ * users.correctedMatches
+ */
+export type users$correctedMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the match_result_submissions
+   */
+  select?: Prisma.match_result_submissionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the match_result_submissions
+   */
+  omit?: Prisma.match_result_submissionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.match_result_submissionsInclude<ExtArgs> | null
+  where?: Prisma.match_result_submissionsWhereInput
+  orderBy?: Prisma.match_result_submissionsOrderByWithRelationInput | Prisma.match_result_submissionsOrderByWithRelationInput[]
+  cursor?: Prisma.match_result_submissionsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Match_result_submissionsScalarFieldEnum | Prisma.Match_result_submissionsScalarFieldEnum[]
+}
+
+/**
+ * users.recordedMatchEvents
+ */
+export type users$recordedMatchEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the match_events
+   */
+  select?: Prisma.match_eventsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the match_events
+   */
+  omit?: Prisma.match_eventsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.match_eventsInclude<ExtArgs> | null
+  where?: Prisma.match_eventsWhereInput
+  orderBy?: Prisma.match_eventsOrderByWithRelationInput | Prisma.match_eventsOrderByWithRelationInput[]
+  cursor?: Prisma.match_eventsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Match_eventsScalarFieldEnum | Prisma.Match_eventsScalarFieldEnum[]
+}
+
+/**
+ * users.updatedMatchEvents
+ */
+export type users$updatedMatchEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the match_events
+   */
+  select?: Prisma.match_eventsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the match_events
+   */
+  omit?: Prisma.match_eventsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.match_eventsInclude<ExtArgs> | null
+  where?: Prisma.match_eventsWhereInput
+  orderBy?: Prisma.match_eventsOrderByWithRelationInput | Prisma.match_eventsOrderByWithRelationInput[]
+  cursor?: Prisma.match_eventsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Match_eventsScalarFieldEnum | Prisma.Match_eventsScalarFieldEnum[]
 }
 
 /**

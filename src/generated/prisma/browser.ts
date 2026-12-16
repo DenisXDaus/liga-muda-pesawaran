@@ -88,6 +88,11 @@ export type competition_players = Prisma.competition_playersModel
  */
 export type matches = Prisma.matchesModel
 /**
+ * Model match_result_submissions
+ * 
+ */
+export type match_result_submissions = Prisma.match_result_submissionsModel
+/**
  * Model match_players
  * 
  */

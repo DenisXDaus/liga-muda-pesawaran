@@ -94,6 +94,10 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
                   <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-slate-100 pt-4 text-xs text-slate-500">
                     <span>Musim {competition.season.name}</span><span aria-hidden="true">·</span><span>{competition.approvedClubCount} klub disetujui</span>
                   </div>
+                  <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-[#1672bd]">
+                    <Link className="hover:underline" href={`/standings/${competition.id}`}>Klasemen</Link>
+                    <Link className="hover:underline" href={`/stats/${competition.id}`}>Top Skor</Link>
+                  </div>
                 </article>
               ))}
             </div>
@@ -105,7 +109,15 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading eyebrow="PERSAINGAN DI LAPANGAN" title="Klasemen sementara" description="Poin dihitung dari pertandingan yang telah disetujui Admin." />
-            {data.standings && <p className="max-w-xs text-sm font-medium text-slate-500 sm:text-right">{data.standings.competitionName}<span className="block text-xs">{data.standings.ageCategoryName} · {data.standings.seasonName}</span></p>}
+            {data.standings && (
+              <div className="max-w-xs text-sm font-medium text-slate-500 sm:text-right">
+                <p>{data.standings.competitionName}<span className="block text-xs">{data.standings.ageCategoryName} · {data.standings.seasonName}</span></p>
+                <div className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-[#1672bd] sm:justify-end">
+                  <Link className="hover:underline" href={`/standings/${data.standings.competitionId}`}>Klasemen penuh</Link>
+                  <Link className="hover:underline" href={`/stats/${data.standings.competitionId}`}>Top skor</Link>
+                </div>
+              </div>
+            )}
           </div>
           {data.standings?.rows.length ? <StandingsTable rows={data.standings.rows} /> : <EmptyState icon="chart" title="Klasemen belum tersedia" message="Klasemen akan muncul setelah ada kompetisi aktif dan hasil pertandingan yang disetujui." />}
         </div>
@@ -113,7 +125,12 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
 
       <section className="bg-[#f4f7fb] py-14 sm:py-18 lg:py-20" id="jadwal">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="IKUTI PERKEMBANGAN" title="Jadwal & hasil" description="Jadwal mendatang dan hasil yang telah disahkan oleh Admin." />
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading eyebrow="IKUTI PERKEMBANGAN" title="Jadwal & hasil" description="Jadwal mendatang dan hasil yang telah disahkan oleh Admin." />
+            <Link className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-[#145b98] transition hover:border-sky-300" href="/matches">
+              Lihat semua jadwal <ArrowIcon />
+            </Link>
+          </div>
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <MatchList title="Pertandingan mendatang" subtitle="Jadwal resmi berikutnya" matches={data.upcomingMatches.map((match) => ({ ...match, kind: "upcoming" as const }))} />
             <ResultList matches={data.recentResults} />
@@ -159,25 +176,25 @@ function StandingsTable({ rows }: { rows: NonNullable<PublicHomeData["standings"
   return <div className="mt-7">
     <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
       <table className="w-full border-collapse text-left text-sm">
-        <thead className="bg-[#f6f9fc] text-xs font-semibold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-4">Pos</th><th className="px-5 py-4">Klub</th><th className="px-4 py-4 text-center">Main</th><th className="px-4 py-4 text-center">M</th><th className="px-4 py-4 text-center">S</th><th className="px-4 py-4 text-center">K</th><th className="px-5 py-4 text-right">Poin</th></tr></thead>
-        <tbody className="divide-y divide-slate-100">{rows.map((row) => <tr className="text-slate-700" key={row.id}><td className="px-5 py-4 font-semibold text-slate-500">{String(row.position).padStart(2, "0")}</td><td className="px-5 py-4 font-semibold text-[#10223c]">{row.clubName}</td><td className="px-4 py-4 text-center">{row.played}</td><td className="px-4 py-4 text-center">{row.won}</td><td className="px-4 py-4 text-center">{row.drawn}</td><td className="px-4 py-4 text-center">{row.lost}</td><td className="px-5 py-4 text-right font-bold text-[#145b98]">{row.points}</td></tr>)}</tbody>
+        <thead className="bg-[#f6f9fc] text-xs font-semibold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-4">Pos</th><th className="px-5 py-4">Klub</th><th className="px-3 py-4 text-center">P</th><th className="px-3 py-4 text-center">W</th><th className="px-3 py-4 text-center">D</th><th className="px-3 py-4 text-center">L</th><th className="px-3 py-4 text-center">GF</th><th className="px-3 py-4 text-center">GA</th><th className="px-3 py-4 text-center">GD</th><th className="px-5 py-4 text-right">Pts</th></tr></thead>
+        <tbody className="divide-y divide-slate-100">{rows.map((row) => <tr className="text-slate-700" key={row.id}><td className="px-5 py-4 font-semibold text-slate-500">{String(row.position).padStart(2, "0")}</td><td className="px-5 py-4 font-semibold text-[#10223c]">{row.clubName}</td><td className="px-3 py-4 text-center">{row.played}</td><td className="px-3 py-4 text-center">{row.won}</td><td className="px-3 py-4 text-center">{row.drawn}</td><td className="px-3 py-4 text-center">{row.lost}</td><td className="px-3 py-4 text-center">{row.goalsFor}</td><td className="px-3 py-4 text-center">{row.goalsAgainst}</td><td className="px-3 py-4 text-center">{row.goalDifference}</td><td className="px-5 py-4 text-right font-bold text-[#145b98]">{row.points}</td></tr>)}</tbody>
       </table>
-      <p className="border-t border-slate-100 px-5 py-3 text-[10px] text-slate-500">M: menang · S: seri · K: kalah</p>
+      <p className="border-t border-slate-100 px-5 py-3 text-[10px] text-slate-500">P: main · W: menang · D: seri · L: kalah · GF: gol memasukkan · GA: gol kemasukan · GD: selisih gol · Pts: poin</p>
     </div>
-    <ol className="space-y-3 md:hidden">{rows.map((row) => <li className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" key={row.id}><div className="flex items-center gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#145b98]">{String(row.position).padStart(2, "0")}</span><span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#10223c]">{row.clubName}</span><span className="text-sm font-bold text-[#145b98]">{row.points} poin</span></div><div className="mt-3 grid grid-cols-4 gap-2 border-t border-slate-100 pt-3 text-center">{[["Main",row.played],["M",row.won],["S",row.drawn],["K",row.lost]].map(([label,count])=><div key={label}><p className="text-[10px] text-slate-500">{label}</p><p className="mt-1 text-xs font-semibold text-slate-800">{count}</p></div>)}</div></li>)}</ol>
+    <ol className="space-y-3 md:hidden">{rows.map((row) => <li className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" key={row.id}><div className="flex items-center gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#145b98]">{String(row.position).padStart(2, "0")}</span><span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#10223c]">{row.clubName}</span><span className="text-sm font-bold text-[#145b98]">{row.points} pts</span></div><div className="mt-3 grid grid-cols-5 gap-2 border-t border-slate-100 pt-3 text-center">{[["P",row.played],["W",row.won],["D",row.drawn],["L",row.lost],["GD",row.goalDifference]].map(([label,count])=><div key={label}><p className="text-[10px] text-slate-500">{label}</p><p className="mt-1 text-xs font-semibold text-slate-800">{count}</p></div>)}</div></li>)}</ol>
   </div>;
 }
 
 type UpcomingMatch = PublicHomeData["upcomingMatches"][number];
 function MatchList({ title, subtitle, matches }: { title: string; subtitle: string; matches: Array<UpcomingMatch & { kind: "upcoming" }> }) {
   return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div className="flex items-start justify-between gap-3"><div><h3 className="text-base font-semibold text-[#10223c]">{title}</h3><p className="mt-1 text-xs text-slate-500">{subtitle}</p></div><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-[#1672bd]"><CalendarIcon /></span></div>
-    {matches.length ? <ul className="mt-4 divide-y divide-slate-100">{matches.map((match) => <li className="py-4 first:pt-1 last:pb-1" key={match.id}><div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-medium text-slate-500"><span>{match.competition.name} · {match.competition.ageCategory.name}</span><time dateTime={match.kickoffAt.toISOString()}>{formatDateTime(match.kickoffAt)}</time></div><div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm"><span className="truncate font-semibold text-[#10223c]">{match.homeEntry.club.name}</span><span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold tracking-wide text-slate-500">VS</span><span className="truncate text-right font-semibold text-[#10223c]">{match.awayEntry.club.name}</span></div>{match.venue && <p className="mt-2 truncate text-[10px] text-slate-500">{match.venue}</p>}</li>)}</ul> : <EmptyInline message="Belum ada jadwal pertandingan mendatang." />}
+    {matches.length ? <ul className="mt-4 divide-y divide-slate-100">{matches.map((match) => <li className="py-4 first:pt-1 last:pb-1" key={match.id}><Link className="block rounded-xl transition hover:bg-slate-50/70" href={`/matches/${match.id}`}><div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-medium text-slate-500"><span>{match.competition.name} · {match.competition.ageCategory.name}</span><time dateTime={match.kickoffAt.toISOString()}>{formatDateTime(match.kickoffAt)}</time></div><div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm"><span className="truncate font-semibold text-[#10223c]">{match.homeEntry.club.name}</span><span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold tracking-wide text-slate-500">VS</span><span className="truncate text-right font-semibold text-[#10223c]">{match.awayEntry.club.name}</span></div>{match.venue && <p className="mt-2 truncate text-[10px] text-slate-500">{match.venue}</p>}</Link></li>)}</ul> : <EmptyInline message="Belum ada jadwal pertandingan mendatang." />}
   </section>;
 }
 
 function ResultList({ matches }: { matches: PublicHomeData["recentResults"] }) {
   return <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><div className="flex items-start justify-between gap-3"><div><h3 className="text-base font-semibold text-[#10223c]">Hasil pertandingan</h3><p className="mt-1 text-xs text-slate-500">Hasil yang sudah disetujui Admin</p></div><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><CheckIcon /></span></div>
-    {matches.length ? <ul className="mt-4 divide-y divide-slate-100">{matches.map((match) => <li className="py-4 first:pt-1 last:pb-1" key={match.id}><div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-medium text-slate-500"><span>{match.competition.name} · {match.competition.ageCategory.name}</span><time dateTime={match.kickoffAt.toISOString()}>{formatDate(match.kickoffAt)}</time></div><div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm"><span className="truncate font-semibold text-[#10223c]">{match.homeEntry.club.name}</span><span className="rounded-lg bg-[#eaf3fc] px-3 py-1.5 text-sm font-black tabular-nums text-[#145b98]">{match.homeScore} : {match.awayScore}</span><span className="truncate text-right font-semibold text-[#10223c]">{match.awayEntry.club.name}</span></div><p className="mt-2 text-right text-[9px] font-bold tracking-[0.14em] text-emerald-700">RESMI</p></li>)}</ul> : <EmptyInline message="Belum ada hasil pertandingan yang disetujui." />}
+    {matches.length ? <ul className="mt-4 divide-y divide-slate-100">{matches.map((match) => <li className="py-4 first:pt-1 last:pb-1" key={match.id}><Link className="block rounded-xl transition hover:bg-slate-50/70" href={`/matches/${match.id}`}><div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-medium text-slate-500"><span>{match.competition.name} · {match.competition.ageCategory.name}</span><time dateTime={match.kickoffAt.toISOString()}>{formatDate(match.kickoffAt)}</time></div><div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm"><span className="truncate font-semibold text-[#10223c]">{match.homeEntry.club.name}</span><span className="rounded-lg bg-[#eaf3fc] px-3 py-1.5 text-sm font-black tabular-nums text-[#145b98]">{match.homeScore} : {match.awayScore}</span><span className="truncate text-right font-semibold text-[#10223c]">{match.awayEntry.club.name}</span></div><p className="mt-2 text-right text-[9px] font-bold tracking-[0.14em] text-emerald-700">RESMI</p></Link></li>)}</ul> : <EmptyInline message="Belum ada hasil pertandingan yang disetujui." />}
   </section>;
 }
 

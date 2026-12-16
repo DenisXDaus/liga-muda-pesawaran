@@ -11,6 +11,7 @@ enum UserRole {
   ADMIN
   COACH
   PLAYER
+  REFEREE
 }
 
 enum SeasonStatus {
@@ -49,6 +50,11 @@ enum CompetitionPlayerStatus {
 }
 
 enum MatchStatus {
+  UPCOMING
+  LIVE
+  HALFTIME
+  FINISHED_PENDING_REVIEW
+  FINISHED
   SCHEDULED
   IN_PROGRESS
   PENDING_APPROVAL
@@ -65,6 +71,7 @@ enum MatchEventType {
   SUBSTITUTION
   PENALTY_SCORED
   PENALTY_MISSED
+  PENALTY_GOAL
 }
 
 enum NewsStatus {
@@ -115,15 +122,22 @@ model users {
 
   coachProfile            coach_profiles?
   playerProfile           player_profiles?
-  createdInvitations      player_invitations[]   @relation("InvitationCreator")
-  authoredNews            news[]                 @relation("NewsAuthor")
+  createdInvitations      player_invitations[]       @relation("InvitationCreator")
+  authoredNews            news[]                     @relation("NewsAuthor")
   auditLogs               audit_logs[]
-  approvedMatches         matches[]              @relation("MatchApprover")
-  uploadedMedia           match_media[]          @relation("MediaUploader")
-  uploadedPlayerDocuments player_documents[]     @relation("PlayerDocumentUploader")
-  reviewedPlayerDocuments player_documents[]     @relation("PlayerDocumentAdminReviewer")
-  checkedPlayerDocuments  player_documents[]     @relation("PlayerDocumentCoachChecker")
-  createdAdjustments      standing_adjustments[] @relation("AdjustmentCreator")
+  approvedMatches         matches[]                  @relation("MatchApprover")
+  refereeMatches          matches[]                  @relation("MatchReferee")
+  submittedMatches        matches[]                  @relation("MatchResultUser")
+  correctedMatchesDirect  matches[]                  @relation("MatchCorrector")
+  submittedMatchResults   match_result_submissions[] @relation("MatchResultSubmitter")
+  correctedMatches        match_result_submissions[] @relation("MatchResultCorrector")
+  recordedMatchEvents     match_events[]             @relation("MatchEventRecorder")
+  updatedMatchEvents      match_events[]             @relation("MatchEventUpdater")
+  uploadedMedia           match_media[]              @relation("MediaUploader")
+  uploadedPlayerDocuments player_documents[]         @relation("PlayerDocumentUploader")
+  reviewedPlayerDocuments player_documents[]         @relation("PlayerDocumentAdminReviewer")
+  checkedPlayerDocuments  player_documents[]         @relation("PlayerDocumentCoachChecker")
+  createdAdjustments      standing_adjustments[]     @relation("AdjustmentCreator")
 }
 
 model coach_profiles {
@@ -247,6 +261,7 @@ model clubs {
   assignments coach_assignments[]
   players     player_profiles[]
   entries     competition_clubs[]
+  matchEvents match_events[]      @relation("MatchEventClub")
 }
 
 model age_categories {
@@ -379,6 +394,7 @@ model competition_players {
 
 model matches {
   id                    String      @id @default(uuid()) @db.Uuid
+  code                  String?     @unique
   competitionId         String      @db.Uuid
   homeCompetitionClubId String      @db.Uuid
   awayCompetitionClubId String      @db.Uuid
@@ -388,25 +404,58 @@ model matches {
   leg                   Int         @default(1)
   homeScore             Int?
   awayScore             Int?
-  status                MatchStatus @default(SCHEDULED)
+  status                MatchStatus @default(UPCOMING)
+  refereeId             String?     @db.Uuid
+  resultSubmittedAt     DateTime?
+  resultSubmittedBy     String?     @db.Uuid
   approvedBy            String?     @db.Uuid
   approvedAt            DateTime?
+  correctionReason      String?     @db.Text
+  correctedAt           DateTime?
+  correctedBy           String?     @db.Uuid
   createdAt             DateTime    @default(now())
   updatedAt             DateTime    @updatedAt
 
-  competition competitions      @relation(fields: [competitionId], references: [id], onDelete: Restrict)
-  homeEntry   competition_clubs @relation("HomeEntry", fields: [homeCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
-  awayEntry   competition_clubs @relation("AwayEntry", fields: [awayCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
-  approver    users?            @relation("MatchApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
-  players     match_players[]
-  events      match_events[]
-  mvp         match_mvps?
-  media       match_media[]
+  competition       competitions               @relation(fields: [competitionId], references: [id], onDelete: Restrict)
+  homeEntry         competition_clubs          @relation("HomeEntry", fields: [homeCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
+  awayEntry         competition_clubs          @relation("AwayEntry", fields: [awayCompetitionClubId, competitionId], references: [id, competitionId], onDelete: Restrict)
+  referee           users?                     @relation("MatchReferee", fields: [refereeId], references: [id], onDelete: Restrict)
+  resultSubmitter   users?                     @relation("MatchResultUser", fields: [resultSubmittedBy], references: [id], onDelete: SetNull)
+  approver          users?                     @relation("MatchApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
+  corrector         users?                     @relation("MatchCorrector", fields: [correctedBy], references: [id], onDelete: SetNull)
+  players           match_players[]
+  events            match_events[]
+  resultSubmissions match_result_submissions[]
+  mvp               match_mvps?
+  media             match_media[]
 
   @@unique([id, competitionId])
   @@unique([competitionId, round, leg, homeCompetitionClubId, awayCompetitionClubId])
   @@index([competitionId, kickoffAt])
   @@index([status, kickoffAt])
+  @@index([refereeId, kickoffAt])
+}
+
+model match_result_submissions {
+  id                 String    @id @default(uuid()) @db.Uuid
+  matchId            String    @db.Uuid
+  submittedBy        String    @db.Uuid
+  submittedAt        DateTime  @default(now())
+  homeScore          Int
+  awayScore          Int
+  correctionReason   String?   @db.Text
+  correctedAt        DateTime?
+  correctedBy        String?   @db.Uuid
+  correctedHomeScore Int?
+  correctedAwayScore Int?
+
+  match     matches @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  submitter users   @relation("MatchResultSubmitter", fields: [submittedBy], references: [id], onDelete: Restrict)
+  corrector users?  @relation("MatchResultCorrector", fields: [correctedBy], references: [id], onDelete: Restrict)
+
+  @@unique([matchId])
+  @@index([submittedBy, submittedAt])
+  @@index([correctedBy, correctedAt])
 }
 
 model match_players {
@@ -439,6 +488,7 @@ model match_events {
   id                   String         @id @default(uuid()) @db.Uuid
   matchId              String         @db.Uuid
   competitionId        String         @db.Uuid
+  clubId               String?        @db.Uuid
   playerMatchId        String?        @db.Uuid
   relatedPlayerMatchId String?        @db.Uuid
   assistMatchPlayerId  String?        @db.Uuid
@@ -446,14 +496,22 @@ model match_events {
   minute               Int
   addedTime            Int            @default(0)
   notes                String?
+  recordedBy           String?        @db.Uuid
+  updatedBy            String?        @db.Uuid
   createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  deletedAt            DateTime?
 
   match         matches        @relation(fields: [matchId, competitionId], references: [id, competitionId], onDelete: Cascade)
+  club          clubs?         @relation("MatchEventClub", fields: [clubId], references: [id], onDelete: Restrict)
+  recorder      users?         @relation("MatchEventRecorder", fields: [recordedBy], references: [id], onDelete: SetNull)
+  updater       users?         @relation("MatchEventUpdater", fields: [updatedBy], references: [id], onDelete: SetNull)
   player        match_players? @relation("EventPlayer", fields: [playerMatchId, matchId, competitionId], references: [id, matchId, competitionId], onDelete: Restrict)
   relatedPlayer match_players? @relation("EventRelatedPlayer", fields: [relatedPlayerMatchId, matchId, competitionId], references: [id, matchId, competitionId], onDelete: Restrict)
   assistPlayer  match_players? @relation("EventAssistPlayer", fields: [assistMatchPlayerId, matchId, competitionId], references: [id, matchId, competitionId], onDelete: Restrict)
 
   @@index([matchId, eventType, minute])
+  @@index([matchId, deletedAt, minute])
   @@index([playerMatchId])
   @@index([relatedPlayerMatchId])
   @@index([assistMatchPlayerId])

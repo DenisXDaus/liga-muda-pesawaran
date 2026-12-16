@@ -411,6 +411,7 @@ export const ModelName = {
   competition_clubs: 'competition_clubs',
   competition_players: 'competition_players',
   matches: 'matches',
+  match_result_submissions: 'match_result_submissions',
   match_players: 'match_players',
   match_events: 'match_events',
   match_mvps: 'match_mvps',
@@ -434,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "coach_profiles" | "coach_assignments" | "player_profiles" | "player_documents" | "player_invitations" | "clubs" | "age_categories" | "coach_assignment_age_categories" | "seasons" | "competitions" | "competition_clubs" | "competition_players" | "matches" | "match_players" | "match_events" | "match_mvps" | "standings" | "standing_adjustments" | "news" | "match_media" | "audit_logs"
+    modelProps: "users" | "coach_profiles" | "coach_assignments" | "player_profiles" | "player_documents" | "player_invitations" | "clubs" | "age_categories" | "coach_assignment_age_categories" | "seasons" | "competitions" | "competition_clubs" | "competition_players" | "matches" | "match_result_submissions" | "match_players" | "match_events" | "match_mvps" | "standings" | "standing_adjustments" | "news" | "match_media" | "audit_logs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1474,6 +1475,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    match_result_submissions: {
+      payload: Prisma.$match_result_submissionsPayload<ExtArgs>
+      fields: Prisma.match_result_submissionsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.match_result_submissionsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.match_result_submissionsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>
+        }
+        findFirst: {
+          args: Prisma.match_result_submissionsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.match_result_submissionsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>
+        }
+        findMany: {
+          args: Prisma.match_result_submissionsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>[]
+        }
+        create: {
+          args: Prisma.match_result_submissionsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>
+        }
+        createMany: {
+          args: Prisma.match_result_submissionsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.match_result_submissionsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>[]
+        }
+        delete: {
+          args: Prisma.match_result_submissionsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>
+        }
+        update: {
+          args: Prisma.match_result_submissionsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>
+        }
+        deleteMany: {
+          args: Prisma.match_result_submissionsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.match_result_submissionsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.match_result_submissionsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>[]
+        }
+        upsert: {
+          args: Prisma.match_result_submissionsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$match_result_submissionsPayload>
+        }
+        aggregate: {
+          args: Prisma.Match_result_submissionsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMatch_result_submissions>
+        }
+        groupBy: {
+          args: Prisma.match_result_submissionsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Match_result_submissionsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.match_result_submissionsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Match_result_submissionsCountAggregateOutputType> | number
+        }
+      }
+    }
     match_players: {
       payload: Prisma.$match_playersPayload<ExtArgs>
       fields: Prisma.match_playersFieldRefs
@@ -2314,6 +2389,7 @@ export type Competition_playersScalarFieldEnum = (typeof Competition_playersScal
 
 export const MatchesScalarFieldEnum = {
   id: 'id',
+  code: 'code',
   competitionId: 'competitionId',
   homeCompetitionClubId: 'homeCompetitionClubId',
   awayCompetitionClubId: 'awayCompetitionClubId',
@@ -2324,13 +2400,36 @@ export const MatchesScalarFieldEnum = {
   homeScore: 'homeScore',
   awayScore: 'awayScore',
   status: 'status',
+  refereeId: 'refereeId',
+  resultSubmittedAt: 'resultSubmittedAt',
+  resultSubmittedBy: 'resultSubmittedBy',
   approvedBy: 'approvedBy',
   approvedAt: 'approvedAt',
+  correctionReason: 'correctionReason',
+  correctedAt: 'correctedAt',
+  correctedBy: 'correctedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type MatchesScalarFieldEnum = (typeof MatchesScalarFieldEnum)[keyof typeof MatchesScalarFieldEnum]
+
+
+export const Match_result_submissionsScalarFieldEnum = {
+  id: 'id',
+  matchId: 'matchId',
+  submittedBy: 'submittedBy',
+  submittedAt: 'submittedAt',
+  homeScore: 'homeScore',
+  awayScore: 'awayScore',
+  correctionReason: 'correctionReason',
+  correctedAt: 'correctedAt',
+  correctedBy: 'correctedBy',
+  correctedHomeScore: 'correctedHomeScore',
+  correctedAwayScore: 'correctedAwayScore'
+} as const
+
+export type Match_result_submissionsScalarFieldEnum = (typeof Match_result_submissionsScalarFieldEnum)[keyof typeof Match_result_submissionsScalarFieldEnum]
 
 
 export const Match_playersScalarFieldEnum = {
@@ -2354,6 +2453,7 @@ export const Match_eventsScalarFieldEnum = {
   id: 'id',
   matchId: 'matchId',
   competitionId: 'competitionId',
+  clubId: 'clubId',
   playerMatchId: 'playerMatchId',
   relatedPlayerMatchId: 'relatedPlayerMatchId',
   assistMatchPlayerId: 'assistMatchPlayerId',
@@ -2361,7 +2461,11 @@ export const Match_eventsScalarFieldEnum = {
   minute: 'minute',
   addedTime: 'addedTime',
   notes: 'notes',
-  createdAt: 'createdAt'
+  recordedBy: 'recordedBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 } as const
 
 export type Match_eventsScalarFieldEnum = (typeof Match_eventsScalarFieldEnum)[keyof typeof Match_eventsScalarFieldEnum]
@@ -2937,6 +3041,7 @@ export type GlobalOmitConfig = {
   competition_clubs?: Prisma.competition_clubsOmit
   competition_players?: Prisma.competition_playersOmit
   matches?: Prisma.matchesOmit
+  match_result_submissions?: Prisma.match_result_submissionsOmit
   match_players?: Prisma.match_playersOmit
   match_events?: Prisma.match_eventsOmit
   match_mvps?: Prisma.match_mvpsOmit

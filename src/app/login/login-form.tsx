@@ -6,17 +6,12 @@ import { useRouter } from "next/navigation";
 import { z } from "zod";
 import PasswordInput from "@/components/ui/password-input";
 import { ValidationPopup } from "@/components/ui/validation-popup";
+import { getDashboardPathForRole } from "@/lib/role-dashboard";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Masukkan alamat email yang valid.").max(254),
   password: z.string().min(1, "Kata sandi wajib diisi.").max(128),
 });
-
-const dashboardByRole = {
-  ADMIN: "/admin",
-  COACH: "/coach",
-  PLAYER: "/player",
-} as const;
 
 export default function LoginForm() {
   const router = useRouter();
@@ -64,11 +59,7 @@ export default function LoginForm() {
       }
 
       const session = await getSession();
-      const role = session?.user?.role;
-      const destination =
-        role && Object.hasOwn(dashboardByRole, role)
-          ? dashboardByRole[role as keyof typeof dashboardByRole]
-          : null;
+      const destination = getDashboardPathForRole(session?.user?.role);
       if (!destination) {
         reportLoginError();
         return;
