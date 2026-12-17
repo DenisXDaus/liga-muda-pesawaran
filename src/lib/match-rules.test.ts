@@ -11,6 +11,7 @@ import {
   isMatchLineupEditableForCoach,
   isMatchScheduleEditable,
   isMissingMatchStatusEnumValueError,
+  isMissingOfficerOrLineupColumnError,
   isPendingMatchMigrationError,
   isSubmittedMatchStatus,
   shouldPollMatchStatus,
@@ -140,5 +141,17 @@ test("detects pending match/referee migration errors across enums, columns, and 
   );
   assert.equal(isPendingMatchMigrationError({ code: "P2022" }), true);
   assert.equal(isPendingMatchMigrationError({ code: "P2021" }), true);
+  assert.equal(
+    isMissingOfficerOrLineupColumnError(
+      new Error("Unknown field `refereeName` for select statement on model `matches`."),
+    ),
+    true,
+  );
+  assert.equal(
+    isPendingMatchMigrationError(
+      new Error("Unknown field `refereeName` for select statement on model `matches`."),
+    ),
+    true,
+  );
   assert.equal(isPendingMatchMigrationError(new Error("Connection refused")), false);
 });

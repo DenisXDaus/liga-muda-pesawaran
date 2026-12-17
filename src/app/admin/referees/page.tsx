@@ -14,7 +14,13 @@ async function RefereeList() {
   const { referees, migrationRequired } = await getAdminReferees();
   return (
     <div className="space-y-6">
-      <div><p className="text-[10px] font-bold tracking-[0.18em] text-emerald-800">ADMINISTRASI</p><h1 className="mt-1 text-2xl font-semibold text-slate-900">Manajemen Wasit</h1></div>
+      <div>
+        <p className="text-[10px] font-bold tracking-[0.18em] text-emerald-800">ADMINISTRASI</p>
+        <h1 className="mt-1 text-2xl font-semibold text-slate-900">Manajemen Wasit</h1>
+        <p className="mt-1 text-sm text-slate-500">
+          Satu role <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">REFEREE</code> dapat digunakan oleh satu atau beberapa akun operasional. Nama petugas lapangan spesifik ditetapkan pada setiap jadwal pertandingan; bila akun dipakai bersama, audit log mencatat akun yang melakukan aksi dan nama petugas yang ditetapkan (bukan verifikasi identitas fisik individu).
+        </p>
+      </div>
       {migrationRequired && (
         <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="alert">
           {PENDING_MATCH_MIGRATION_MESSAGE} Jalankan <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">pnpm exec prisma migrate deploy</code> untuk mengaktifkan akun Wasit.

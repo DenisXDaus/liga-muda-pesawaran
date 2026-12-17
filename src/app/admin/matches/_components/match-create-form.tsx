@@ -20,7 +20,7 @@ export default function MatchCreateForm({
 }) {
   const [competitionId, setCompetitionId] = useState("");
   const competition = competitions.find((item) => item.id === competitionId);
-  const [state, formAction, pending] = useActionState(createMatchAction, { status: "success" as const, message: "" });
+  const [state, formAction, pending] = useActionState(createMatchAction, { status: "idle" as const, message: "" });
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

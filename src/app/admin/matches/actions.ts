@@ -23,7 +23,7 @@ import {
   validateMatchEventRelationRules,
 } from "@/lib/match-rules";
 import { prisma } from "@/lib/prisma";
-import { generateDoubleRoundRobinFixtures } from "@/lib/schedule-generator";
+import { generateAutoMatchCode, detectScheduleConflicts, generateDoubleRoundRobinFixtures } from "@/lib/schedule-generator";
 import { calculateStandings } from "@/lib/standings-rules";
 import { z } from "zod";
 
@@ -32,11 +32,12 @@ const scheduleSchema = z.object({
   competitionId: z.string().uuid(),
   homeCompetitionClubId: z.string().uuid(),
   awayCompetitionClubId: z.string().uuid(),
-  kickoffAt: z.string().min(1, "Waktu kickoff wajib diisi."),
+  kickoffAt: z.string().min(1, "Tanggal dan jam kickoff wajib diisi."),
   venue: z.string().trim().max(200).nullable(),
   round: z.coerce.number().int().min(1).max(1000).nullable(),
   leg: z.coerce.number().int().min(1).max(2),
   refereeId: z.string().uuid().nullable(),
+  refereeName: z.string().trim().max(120).nullable().optional(),
   code: z.string().trim().max(50).nullable(),
 }).superRefine((value, context) => {
   if (value.homeCompetitionClubId === value.awayCompetitionClubId) {
@@ -55,6 +56,32 @@ const scheduleSchema = z.object({
     });
   }
 });
+
+const bulkScheduleRowSchema = z.object({
+  homeCompetitionClubId: z.string().uuid(),
+  awayCompetitionClubId: z.string().uuid(),
+  round: z.coerce.number().int().min(1).max(1000),
+  leg: z.coerce.number().int().min(1).max(2),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Tanggal wajib format YYYY-MM-DD."),
+  time: z.string().regex(/^\d{2}:\d{2}$/, "Jam wajib format HH:MM."),
+  venue: z.string().trim().max(200).nullable(),
+  refereeId: z.string().uuid().nullable(),
+  refereeName: z.string().trim().max(120).nullable(),
+});
+
+const bulkScheduleSchema = z.object({
+  competitionId: z.string().uuid("Pilih kompetisi yang valid."),
+  rows: z.array(bulkScheduleRowSchema).min(1, "Isi tanggal dan jam minimal untuk satu pertandingan."),
+});
+
+function parseKickoffFromForm(formData: FormData) {
+  const direct = String(formData.get("kickoffAt") ?? "").trim();
+  if (direct) return direct;
+  const date = String(formData.get("date") ?? "").trim();
+  const time = String(formData.get("time") ?? "").trim();
+  if (date && time) return `${date}T${time}:00+07:00`;
+  return "";
+}
 
 const generateScheduleSchema = z.object({
   competitionId: z.string().uuid("Pilih kompetisi yang valid."),
@@ -84,6 +111,9 @@ const adminEventSchema = z.object({
 
 function revalidateMatchPages(matchId?: string, competitionId?: string) {
   revalidatePath("/admin/matches");
+  revalidatePath("/admin/live");
+  revalidatePath("/admin/standings");
+  revalidatePath("/admin/stats");
   revalidatePath("/referee");
   revalidatePath("/coach");
   revalidatePath("/coach/matches");
@@ -167,19 +197,20 @@ async function recomputeCompetitionStandings(
 }
 
 export async function createMatchAction(
-  _state: { status: "error" | "success"; message: string },
+  _state: { status: "idle" | "error" | "success"; message: string },
   formData: FormData,
-) {
+): Promise<{ status: "idle" | "error" | "success"; message: string }> {
   const admin = await requireAdmin();
   const raw = {
     competitionId: formData.get("competitionId"),
     homeCompetitionClubId: formData.get("homeCompetitionClubId"),
     awayCompetitionClubId: formData.get("awayCompetitionClubId"),
-    kickoffAt: formData.get("kickoffAt"),
+    kickoffAt: parseKickoffFromForm(formData),
     venue: formData.get("venue") || null,
     round: formData.get("round") || null,
     leg: formData.get("leg") || "1",
     refereeId: formData.get("refereeId") || null,
+    refereeName: formData.get("refereeName") ? String(formData.get("refereeName")) : null,
     code: formData.get("code") || null,
   };
   const parsed = scheduleSchema.safeParse(raw);
@@ -191,7 +222,16 @@ export async function createMatchAction(
     const match = await prisma.$transaction(async (tx) => {
       const competition = await tx.competitions.findUnique({
         where: { id: parsed.data.competitionId },
-        select: { id: true, name: true, status: true, seasonId: true, ageCategoryId: true },
+        select: {
+          id: true,
+          name: true,
+          status: true,
+          seasonId: true,
+          ageCategoryId: true,
+          season: { select: { year: true } },
+          ageCategory: { select: { code: true, name: true } },
+          _count: { select: { matches: true } },
+        },
       });
       if (!competition) throw new Error("COMPETITION_NOT_FOUND");
       const entries = await tx.competition_clubs.findMany({
@@ -210,20 +250,64 @@ export async function createMatchAction(
         });
         if (!referee) throw new Error("REFEREE_INVALID");
       }
+
+      const kickoffAt = new Date(parsed.data.kickoffAt);
+      const nearbyMatches = await tx.matches.findMany({
+        where: {
+          status: { not: MatchStatus.CANCELLED },
+          kickoffAt: {
+            gte: new Date(kickoffAt.getTime() - 120 * 60 * 1000),
+            lte: new Date(kickoffAt.getTime() + 120 * 60 * 1000),
+          },
+        },
+        select: {
+          id: true,
+          homeCompetitionClubId: true,
+          awayCompetitionClubId: true,
+          kickoffAt: true,
+          refereeId: true,
+          refereeName: true,
+        },
+      });
+      const conflicts = detectScheduleConflicts(
+        {
+          homeCompetitionClubId: parsed.data.homeCompetitionClubId,
+          awayCompetitionClubId: parsed.data.awayCompetitionClubId,
+          kickoffAt,
+          refereeId: parsed.data.refereeId,
+          refereeName: parsed.data.refereeName ?? null,
+        },
+        nearbyMatches,
+      );
+      if (conflicts.length > 0) {
+        throw new Error(`SCHEDULE_CONFLICT:${conflicts[0].message}`);
+      }
+
+      const resolvedCode =
+        parsed.data.code ||
+        generateAutoMatchCode({
+          categoryCodeOrName: competition.ageCategory.code || competition.ageCategory.name,
+          seasonYear: competition.season.year,
+          leg: parsed.data.leg,
+          round: parsed.data.round,
+          sequence: competition._count.matches + 1,
+        });
+
       const created = await tx.matches.create({
         data: {
-          code: parsed.data.code,
+          code: resolvedCode,
           competitionId: competition.id,
           homeCompetitionClubId: parsed.data.homeCompetitionClubId,
           awayCompetitionClubId: parsed.data.awayCompetitionClubId,
-          kickoffAt: new Date(parsed.data.kickoffAt),
+          kickoffAt,
           venue: parsed.data.venue,
           round: parsed.data.round,
           leg: parsed.data.leg,
           refereeId: parsed.data.refereeId,
+          refereeName: parsed.data.refereeName || null,
           status: MatchStatus.UPCOMING,
         },
-        select: { id: true, code: true, competitionId: true, status: true, kickoffAt: true, venue: true },
+        select: { id: true, code: true, competitionId: true, status: true, kickoffAt: true, venue: true, refereeName: true },
       });
       await tx.audit_logs.create({
         data: {
@@ -243,9 +327,12 @@ export async function createMatchAction(
       return created;
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
     revalidateMatchPages(match.id, match.competitionId);
-    return { status: "success" as const, message: "Jadwal pertandingan berhasil dibuat." };
+    return { status: "success" as const, message: `Jadwal pertandingan (${match.code}) berhasil dibuat.` };
   } catch (error) {
     if (error instanceof Error) {
+      if (error.message.startsWith("SCHEDULE_CONFLICT:")) {
+        return { status: "error" as const, message: error.message.slice("SCHEDULE_CONFLICT:".length) };
+      }
       const messages: Record<string, string> = {
         COMPETITION_NOT_FOUND: "Kompetisi tidak ditemukan.",
         CLUB_NOT_APPROVED: "Kedua klub harus terdaftar dan disetujui pada kompetisi.",
@@ -258,6 +345,181 @@ export async function createMatchAction(
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       return { status: "error" as const, message: "Kode pertandingan sudah digunakan atau pasangan klub pada putaran ini ganda." };
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return { status: "error" as const, message: "Jadwal berubah bersamaan. Muat ulang lalu coba lagi." };
+    }
+    throw error;
+  }
+}
+
+export async function bulkScheduleMatchesAction(input: z.input<typeof bulkScheduleSchema>) {
+  const admin = await requireAdmin();
+  const parsed = bulkScheduleSchema.safeParse(input);
+  if (!parsed.success) {
+    return { status: "error" as const, message: parsed.error.issues[0]?.message ?? "Periksa isian jadwal massal." };
+  }
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const competition = await tx.competitions.findUnique({
+        where: { id: parsed.data.competitionId },
+        select: {
+          id: true,
+          name: true,
+          season: { select: { year: true } },
+          ageCategory: { select: { code: true, name: true } },
+          clubs: {
+            where: { status: RegistrationStatus.APPROVED },
+            select: { id: true },
+          },
+          matches: {
+            where: { status: { not: MatchStatus.CANCELLED } },
+            select: {
+              id: true,
+              homeCompetitionClubId: true,
+              awayCompetitionClubId: true,
+              leg: true,
+              round: true,
+              kickoffAt: true,
+              refereeId: true,
+              refereeName: true,
+            },
+          },
+        },
+      });
+      if (!competition) throw new Error("COMPETITION_NOT_FOUND");
+      const approvedIds = new Set(competition.clubs.map((c) => c.id));
+      const existingPairKeys = new Set(
+        competition.matches.map((m) => `${m.homeCompetitionClubId}->${m.awayCompetitionClubId}`),
+      );
+
+      const activeRefereeIds = new Set(
+        (await tx.users.findMany({
+          where: { role: UserRole.REFEREE, isActive: true },
+          select: { id: true },
+        })).map((u) => u.id),
+      );
+
+      const scheduledSlots = competition.matches.map((m) => ({
+        id: m.id,
+        homeCompetitionClubId: m.homeCompetitionClubId,
+        awayCompetitionClubId: m.awayCompetitionClubId,
+        kickoffAt: m.kickoffAt,
+        refereeId: m.refereeId,
+        refereeName: m.refereeName,
+      }));
+
+      let seq = competition.matches.length + 1;
+      const createdIds: string[] = [];
+
+      for (const row of parsed.data.rows) {
+        if (row.homeCompetitionClubId === row.awayCompetitionClubId) {
+          throw new Error("SAME_CLUB_PAIR");
+        }
+        if (!approvedIds.has(row.homeCompetitionClubId) || !approvedIds.has(row.awayCompetitionClubId)) {
+          throw new Error("CLUB_NOT_APPROVED");
+        }
+        if (row.refereeId && !activeRefereeIds.has(row.refereeId)) {
+          throw new Error("REFEREE_INVALID");
+        }
+        const pairKey = `${row.homeCompetitionClubId}->${row.awayCompetitionClubId}`;
+        if (existingPairKeys.has(pairKey)) {
+          throw new Error("PAIR_ALREADY_SCHEDULED");
+        }
+
+        const kickoffAt = new Date(`${row.date}T${row.time}:00+07:00`);
+        if (Number.isNaN(kickoffAt.getTime())) throw new Error("INVALID_DATE");
+
+        const conflicts = detectScheduleConflicts(
+          {
+            homeCompetitionClubId: row.homeCompetitionClubId,
+            awayCompetitionClubId: row.awayCompetitionClubId,
+            kickoffAt,
+            refereeId: row.refereeId,
+            refereeName: row.refereeName,
+          },
+          scheduledSlots,
+        );
+        if (conflicts.length > 0) {
+          throw new Error(`SCHEDULE_CONFLICT:${conflicts[0].message}`);
+        }
+
+        const code = generateAutoMatchCode({
+          categoryCodeOrName: competition.ageCategory.code || competition.ageCategory.name,
+          seasonYear: competition.season.year,
+          leg: row.leg,
+          round: row.round,
+          sequence: seq++,
+        });
+
+        const created = await tx.matches.create({
+          data: {
+            code,
+            competitionId: competition.id,
+            homeCompetitionClubId: row.homeCompetitionClubId,
+            awayCompetitionClubId: row.awayCompetitionClubId,
+            kickoffAt,
+            venue: row.venue,
+            round: row.round,
+            leg: row.leg,
+            refereeId: row.refereeId,
+            refereeName: row.refereeName,
+            status: MatchStatus.UPCOMING,
+          },
+          select: { id: true },
+        });
+        createdIds.push(created.id);
+        existingPairKeys.add(pairKey);
+        scheduledSlots.push({
+          id: created.id,
+          homeCompetitionClubId: row.homeCompetitionClubId,
+          awayCompetitionClubId: row.awayCompetitionClubId,
+          kickoffAt,
+          refereeId: row.refereeId,
+          refereeName: row.refereeName,
+        });
+      }
+
+      await tx.audit_logs.create({
+        data: {
+          actorId: admin.id,
+          action: "BULK_SCHEDULE_MATCHES",
+          entityType: "competition",
+          entityId: competition.id,
+          beforeData: { existingMatches: competition.matches.length },
+          afterData: { createdCount: createdIds.length, matchIds: createdIds },
+        },
+      });
+
+      return { competitionId: competition.id, createdCount: createdIds.length };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 15000 });
+
+    revalidateMatchPages(undefined, result.competitionId);
+    return {
+      status: "success" as const,
+      message: `${result.createdCount} jadwal pertandingan berhasil disimpan tanpa konflik.`,
+    };
+  } catch (error) {
+    if (error instanceof Error) {
+      if (error.message.startsWith("SCHEDULE_CONFLICT:")) {
+        return { status: "error" as const, message: error.message.slice("SCHEDULE_CONFLICT:".length) };
+      }
+      const messages: Record<string, string> = {
+        COMPETITION_NOT_FOUND: "Kompetisi tidak ditemukan.",
+        SAME_CLUB_PAIR: "Klub kandang dan tandang tidak boleh sama.",
+        CLUB_NOT_APPROVED: "Semua klub harus berstatus Disetujui pada kompetisi.",
+        REFEREE_INVALID: "Akun Wasit tidak aktif atau tidak memiliki role REFEREE.",
+        PAIR_ALREADY_SCHEDULED: "Salah satu pasangan kandang-tandang sudah pernah dijadwalkan. Muat ulang halaman.",
+        INVALID_DATE: "Format tanggal atau jam pada salah satu baris tidak valid.",
+      };
+      if (messages[error.message]) return { status: "error" as const, message: messages[error.message] };
+    }
+    if (isPendingMatchMigrationError(error)) {
+      return { status: "error" as const, message: PENDING_MATCH_MIGRATION_MESSAGE };
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return { status: "error" as const, message: "Terjadi duplikasi kode pertandingan atau pasangan klub." };
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
       return { status: "error" as const, message: "Jadwal berubah bersamaan. Muat ulang lalu coba lagi." };
@@ -400,11 +662,12 @@ export async function updateMatchScheduleAction(
     competitionId: formData.get("competitionId"),
     homeCompetitionClubId: formData.get("homeCompetitionClubId"),
     awayCompetitionClubId: formData.get("awayCompetitionClubId"),
-    kickoffAt: formData.get("kickoffAt"),
+    kickoffAt: parseKickoffFromForm(formData),
     venue: formData.get("venue") || null,
     round: formData.get("round") || null,
     leg: formData.get("leg") || "1",
     refereeId: formData.get("refereeId") || null,
+    refereeName: formData.get("refereeName") ? String(formData.get("refereeName")) : null,
     code: formData.get("code") || null,
   };
   const parsed = scheduleSchema.safeParse(raw);
@@ -453,17 +716,51 @@ export async function updateMatchScheduleAction(
         });
         if (!referee) throw new Error("REFEREE_INVALID");
       }
+      const kickoffAt = new Date(parsed.data.kickoffAt);
+      const nearbyMatches = await tx.matches.findMany({
+        where: {
+          id: { not: matchId },
+          status: { not: MatchStatus.CANCELLED },
+          kickoffAt: {
+            gte: new Date(kickoffAt.getTime() - 120 * 60 * 1000),
+            lte: new Date(kickoffAt.getTime() + 120 * 60 * 1000),
+          },
+        },
+        select: {
+          id: true,
+          homeCompetitionClubId: true,
+          awayCompetitionClubId: true,
+          kickoffAt: true,
+          refereeId: true,
+          refereeName: true,
+        },
+      });
+      const conflicts = detectScheduleConflicts(
+        {
+          id: matchId,
+          homeCompetitionClubId: parsed.data.homeCompetitionClubId,
+          awayCompetitionClubId: parsed.data.awayCompetitionClubId,
+          kickoffAt,
+          refereeId: parsed.data.refereeId,
+          refereeName: parsed.data.refereeName ?? null,
+        },
+        nearbyMatches,
+      );
+      if (conflicts.length > 0) {
+        throw new Error(`SCHEDULE_CONFLICT:${conflicts[0].message}`);
+      }
       const after = await tx.matches.update({
         where: { id: matchId },
         data: {
           code: parsed.data.code,
           homeCompetitionClubId: parsed.data.homeCompetitionClubId,
           awayCompetitionClubId: parsed.data.awayCompetitionClubId,
-          kickoffAt: new Date(parsed.data.kickoffAt),
+          kickoffAt,
           venue: parsed.data.venue,
           round: parsed.data.round,
           leg: parsed.data.leg,
           refereeId: parsed.data.refereeId,
+          refereeName: parsed.data.refereeName || null,
         },
         select: {
           id: true,
@@ -477,6 +774,7 @@ export async function updateMatchScheduleAction(
           round: true,
           leg: true,
           refereeId: true,
+          refereeName: true,
         },
       });
       await tx.audit_logs.create({
@@ -492,6 +790,9 @@ export async function updateMatchScheduleAction(
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   } catch (error) {
     if (error instanceof Error) {
+      if (error.message.startsWith("SCHEDULE_CONFLICT:")) {
+        return { status: "error" as const, message: error.message.slice("SCHEDULE_CONFLICT:".length) };
+      }
       const messages: Record<string, string> = {
         MATCH_NOT_FOUND: "Pertandingan tidak ditemukan.",
         MATCH_HISTORY_LOCKED: "Jadwal tidak dapat diubah setelah pertandingan LIVE, hasil dikirim, atau selesai.",
@@ -991,6 +1292,7 @@ export async function setMatchLineupAction(
   competitionClubId: string,
   isStarter: boolean,
   appeared: boolean,
+  options?: { isCaptain?: boolean; jerseyNumberSnapshot?: number | null; positionSnapshot?: string | null },
 ) {
   const admin = await requireAdmin();
   if (
@@ -1033,13 +1335,31 @@ export async function setMatchLineupAction(
           id: true,
           competitionClubId: true,
           clubId: true,
-          playerProfile: { select: { position: true } },
+          jerseyNumber: true,
+          playerProfile: { select: { position: true, jerseyNumber: true } },
         },
       });
       if (!registration) throw new Error("PLAYER_NOT_APPROVED");
       const before = await tx.match_players.findUnique({
         where: { matchId_competitionPlayerId: { matchId, competitionPlayerId } },
       });
+      const resolvedCaptain = options?.isCaptain ?? before?.isCaptain ?? false;
+      const resolvedJersey =
+        options?.jerseyNumberSnapshot !== undefined
+          ? options.jerseyNumberSnapshot
+          : (before?.jerseyNumberSnapshot ?? registration.jerseyNumber ?? registration.playerProfile.jerseyNumber);
+      const resolvedPosition =
+        options?.positionSnapshot !== undefined
+          ? (options.positionSnapshot?.trim() || null)
+          : (before?.positionSnapshot ?? registration.playerProfile.position);
+
+      if (resolvedCaptain) {
+        await tx.match_players.updateMany({
+          where: { matchId, competitionClubId, isCaptain: true, NOT: { competitionPlayerId } },
+          data: { isCaptain: false },
+        });
+      }
+
       const after = await tx.match_players.upsert({
         where: { matchId_competitionPlayerId: { matchId, competitionPlayerId } },
         create: {
@@ -1048,10 +1368,18 @@ export async function setMatchLineupAction(
           competitionClubId: registration.competitionClubId,
           competitionPlayerId,
           isStarter,
+          isCaptain: resolvedCaptain,
           appeared,
-          positionSnapshot: registration.playerProfile.position,
+          jerseyNumberSnapshot: resolvedJersey,
+          positionSnapshot: resolvedPosition,
         },
-        update: { isStarter, appeared },
+        update: {
+          isStarter,
+          isCaptain: resolvedCaptain,
+          appeared,
+          jerseyNumberSnapshot: resolvedJersey,
+          positionSnapshot: resolvedPosition,
+        },
       });
       await tx.audit_logs.create({
         data: {

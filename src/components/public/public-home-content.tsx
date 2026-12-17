@@ -61,6 +61,56 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
         <p className="mt-2 text-right text-[10px] text-slate-500">Ringkasan berdasarkan data yang tersedia di sistem.</p>
       </section>
 
+      {data.liveMatches.length > 0 && (
+        <section className="bg-rose-50/70 py-10 sm:py-12" id="live">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-white">
+                  <span className="size-1.5 animate-pulse rounded-full bg-white" />
+                  LIVE SEKARANG
+                </span>
+                <h2 className="text-lg font-semibold text-[#10223c] sm:text-xl">Pertandingan sedang berlangsung</h2>
+              </div>
+              <Link className="text-xs font-semibold text-rose-700 hover:underline" href="/matches">
+                Lihat semua pertandingan →
+              </Link>
+            </div>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {data.liveMatches.map((match) => (
+                <Link
+                  className="block rounded-2xl border border-rose-200 bg-white p-5 shadow-sm transition hover:border-rose-300 hover:shadow-md"
+                  href={`/matches/${match.id}`}
+                  key={match.id}
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
+                    <span>{match.competition.name} · {match.competition.ageCategory.name}</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                      <span className="size-1.5 animate-pulse rounded-full bg-rose-600" />
+                      {match.status === "HALFTIME" ? "HT" : "LIVE"}
+                    </span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <ClubLogo logoUrl={match.homeEntry.club.logoUrl} name={match.homeEntry.club.name} size="sm" />
+                      <span className="truncate text-sm font-semibold text-[#10223c]">{match.homeEntry.club.name}</span>
+                    </div>
+                    <span className="rounded-xl bg-[#08172c] px-3.5 py-2 text-base font-black tabular-nums text-white">
+                      {match.homeScore ?? 0} : {match.awayScore ?? 0}
+                    </span>
+                    <div className="flex min-w-0 items-center justify-end gap-2.5">
+                      <span className="truncate text-right text-sm font-semibold text-[#10223c]">{match.awayEntry.club.name}</span>
+                      <ClubLogo logoUrl={match.awayEntry.club.logoUrl} name={match.awayEntry.club.name} size="sm" />
+                    </div>
+                  </div>
+                  {match.venue && <p className="mt-3 text-[11px] text-slate-500">{match.venue}</p>}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="bg-white py-14 sm:py-18 lg:py-20" id="kategori">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="KELOMPOK UMUR" title="Kategori usia" description="Kategori aktif dengan rentang umur yang telah ditetapkan Admin." />
@@ -120,6 +170,42 @@ export default function PublicHomeContent({ data }: { data: PublicHomeData }) {
             )}
           </div>
           {data.standings?.rows.length ? <StandingsTable rows={data.standings.rows} /> : <EmptyState icon="chart" title="Klasemen belum tersedia" message="Klasemen akan muncul setelah ada kompetisi aktif dan hasil pertandingan yang disetujui." />}
+
+          {data.topScorers && (
+            <div className="mt-10 rounded-2xl border border-slate-200 bg-[#f8fbff] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.16em] text-[#1672bd]">STATISTIK RESMI</p>
+                  <h3 className="mt-1 text-lg font-semibold text-[#10223c]">Top Skor · {data.topScorers.competitionName}</h3>
+                </div>
+                <Link className="text-xs font-semibold text-[#1672bd] hover:underline" href={`/stats/${data.topScorers.competitionId}`}>
+                  Lihat statistik lengkap →
+                </Link>
+              </div>
+              {data.topScorers.rows.length > 0 ? (
+                <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {data.topScorers.rows.map((scorer, idx) => (
+                    <li className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm" key={scorer.playerId}>
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#145b98]">
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-[#10223c]">{scorer.name}</p>
+                        <p className="truncate text-[11px] text-slate-500">{scorer.clubName}</p>
+                      </div>
+                      <span className="shrink-0 rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-800">
+                        {scorer.goals} gol
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="mt-4 rounded-xl bg-white px-4 py-4 text-center text-xs text-slate-500">
+                  Belum ada pencetak gol dari pertandingan yang disetujui Admin.
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -176,12 +262,12 @@ function StandingsTable({ rows }: { rows: NonNullable<PublicHomeData["standings"
   return <div className="mt-7">
     <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
       <table className="w-full border-collapse text-left text-sm">
-        <thead className="bg-[#f6f9fc] text-xs font-semibold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-4">Pos</th><th className="px-5 py-4">Klub</th><th className="px-3 py-4 text-center">P</th><th className="px-3 py-4 text-center">W</th><th className="px-3 py-4 text-center">D</th><th className="px-3 py-4 text-center">L</th><th className="px-3 py-4 text-center">GF</th><th className="px-3 py-4 text-center">GA</th><th className="px-3 py-4 text-center">GD</th><th className="px-5 py-4 text-right">Pts</th></tr></thead>
-        <tbody className="divide-y divide-slate-100">{rows.map((row) => <tr className="text-slate-700" key={row.id}><td className="px-5 py-4 font-semibold text-slate-500">{String(row.position).padStart(2, "0")}</td><td className="px-5 py-4 font-semibold text-[#10223c]">{row.clubName}</td><td className="px-3 py-4 text-center">{row.played}</td><td className="px-3 py-4 text-center">{row.won}</td><td className="px-3 py-4 text-center">{row.drawn}</td><td className="px-3 py-4 text-center">{row.lost}</td><td className="px-3 py-4 text-center">{row.goalsFor}</td><td className="px-3 py-4 text-center">{row.goalsAgainst}</td><td className="px-3 py-4 text-center">{row.goalDifference}</td><td className="px-5 py-4 text-right font-bold text-[#145b98]">{row.points}</td></tr>)}</tbody>
+        <thead className="bg-[#f6f9fc] text-xs font-semibold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-4">Pos</th><th className="px-5 py-4">Klub</th><th className="px-3 py-4 text-center">Main</th><th className="px-3 py-4 text-center">M</th><th className="px-3 py-4 text-center">S</th><th className="px-3 py-4 text-center">K</th><th className="px-3 py-4 text-center">GM</th><th className="px-3 py-4 text-center">GK</th><th className="px-3 py-4 text-center">SG</th><th className="px-5 py-4 text-right">Poin</th></tr></thead>
+        <tbody className="divide-y divide-slate-100">{rows.map((row) => <tr className="text-slate-700" key={row.id}><td className="px-5 py-4 font-semibold text-slate-500">{String(row.position).padStart(2, "0")}</td><td className="px-5 py-4 font-semibold text-[#10223c]"><div className="flex items-center gap-3"><ClubLogo logoUrl={row.logoUrl} name={row.clubName} size="sm" /><span>{row.clubName}</span></div></td><td className="px-3 py-4 text-center">{row.played}</td><td className="px-3 py-4 text-center">{row.won}</td><td className="px-3 py-4 text-center">{row.drawn}</td><td className="px-3 py-4 text-center">{row.lost}</td><td className="px-3 py-4 text-center">{row.goalsFor}</td><td className="px-3 py-4 text-center">{row.goalsAgainst}</td><td className="px-3 py-4 text-center">{row.goalDifference}</td><td className="px-5 py-4 text-right font-bold text-[#145b98]">{row.points}</td></tr>)}</tbody>
       </table>
-      <p className="border-t border-slate-100 px-5 py-3 text-[10px] text-slate-500">P: main · W: menang · D: seri · L: kalah · GF: gol memasukkan · GA: gol kemasukan · GD: selisih gol · Pts: poin</p>
+      <p className="border-t border-slate-100 px-5 py-3 text-[10px] text-slate-500">Main: bermain · M: menang · S: seri · K: kalah · GM: gol memasukkan · GK: gol kemasukan · SG: selisih gol · Poin: total poin resmi</p>
     </div>
-    <ol className="space-y-3 md:hidden">{rows.map((row) => <li className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" key={row.id}><div className="flex items-center gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#145b98]">{String(row.position).padStart(2, "0")}</span><span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#10223c]">{row.clubName}</span><span className="text-sm font-bold text-[#145b98]">{row.points} pts</span></div><div className="mt-3 grid grid-cols-5 gap-2 border-t border-slate-100 pt-3 text-center">{[["P",row.played],["W",row.won],["D",row.drawn],["L",row.lost],["GD",row.goalDifference]].map(([label,count])=><div key={label}><p className="text-[10px] text-slate-500">{label}</p><p className="mt-1 text-xs font-semibold text-slate-800">{count}</p></div>)}</div></li>)}</ol>
+    <ol className="space-y-3 md:hidden">{rows.map((row) => <li className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" key={row.id}><div className="flex items-center gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#145b98]">{String(row.position).padStart(2, "0")}</span><span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#10223c]">{row.clubName}</span><span className="text-sm font-bold text-[#145b98]">{row.points} Poin</span></div><div className="mt-3 grid grid-cols-5 gap-2 border-t border-slate-100 pt-3 text-center">{[["Main",row.played],["M",row.won],["S",row.drawn],["K",row.lost],["SG",row.goalDifference]].map(([label,count])=><div key={label}><p className="text-[10px] text-slate-500">{label}</p><p className="mt-1 text-xs font-semibold text-slate-800">{count}</p></div>)}</div></li>)}</ol>
   </div>;
 }
 
@@ -212,16 +298,18 @@ function formatDate(value: Date) { return new Intl.DateTimeFormat("id-ID", { dat
 function formatDateTime(value: Date) { return new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" }).format(value); }
 function getInitials(name: string) { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase(); }
 
-function ClubLogo({ logoUrl, name }: { logoUrl: string | null; name: string }) {
+function ClubLogo({ logoUrl, name, size = "md" }: { logoUrl: string | null; name: string; size?: "sm" | "md" }) {
   let safeLogoUrl: string | null = null;
   try {
     const url = logoUrl ? new URL(logoUrl) : null;
     if (url && (url.protocol === "http:" || url.protocol === "https:")) safeLogoUrl = url.toString();
   } catch { /* Invalid legacy URLs fall back to initials. */ }
-  return <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#e9f4ff] text-sm font-black text-[#145b98]">{safeLogoUrl ? <>
+  const dimClass = size === "sm" ? "size-8 rounded-lg text-[10px]" : "size-12 rounded-xl text-sm";
+  const px = size === "sm" ? 32 : 48;
+  return <span aria-hidden="true" className={`flex shrink-0 items-center justify-center overflow-hidden bg-[#e9f4ff] font-black text-[#145b98] ${dimClass}`}>{safeLogoUrl ? <>
     {/* Legacy URLs and Cloudinary images are displayed without Next image optimization. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img alt="" className="h-full w-full bg-white object-contain p-1" height={48} loading="lazy" referrerPolicy="no-referrer" src={safeLogoUrl} width={48} />
+    <img alt="" className="h-full w-full bg-white object-contain p-1" height={px} loading="lazy" referrerPolicy="no-referrer" src={safeLogoUrl} width={px} />
   </> : getInitials(name)}</span>;
 }
 

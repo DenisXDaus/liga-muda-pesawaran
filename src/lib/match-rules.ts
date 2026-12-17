@@ -191,20 +191,32 @@ export function shouldPollMatchStatus(status: MatchStatus) {
 }
 
 export const PENDING_MATCH_MIGRATION_MESSAGE =
-  "Migration database modul Pertandingan & Wasit (20261216000000_match_live_and_referee dan 20261216000001_match_status_default) belum diterapkan ke database.";
+  "Migration database modul Pertandingan & Wasit terbaru (termasuk 20261216000000, 20261216000001, dan 20261217000000) belum sepenuhnya diterapkan ke database.";
 
 export function isMissingMatchStatusEnumValueError(error: unknown) {
   return error instanceof Error &&
     /invalid input value for enum "MatchStatus"/i.test(error.message);
 }
 
+export function isMissingOfficerOrLineupColumnError(error: unknown) {
+  if (typeof error === "object" && error !== null && "code" in error) {
+    const code = (error as { code?: unknown }).code;
+    if (code === "P2022") return true;
+  }
+  if (!(error instanceof Error)) return false;
+  return /unknown field\s+`?(refereeName|isCaptain|jerseyNumberSnapshot)`?/i.test(error.message) ||
+    /column\s+.*(referee_name|is_captain|jersey_number_snapshot).*\s+does not exist/i.test(error.message);
+}
+
 export function isPendingMatchMigrationError(error: unknown) {
+  if (isMissingOfficerOrLineupColumnError(error)) return true;
   if (typeof error === "object" && error !== null && "code" in error) {
     const code = (error as { code?: unknown }).code;
     if (code === "P2021" || code === "P2022") return true;
   }
   if (!(error instanceof Error)) return false;
   return /invalid input value for enum "(MatchStatus|UserRole|MatchEventType)"/i.test(error.message) ||
+    /unknown field\s+`?(refereeName|isCaptain|jerseyNumberSnapshot|code|deletedAt|resultSubmittedAt)`?/i.test(error.message) ||
     /column\s+.+\s+does not exist/i.test(error.message) ||
     /relation\s+"match_result_submissions"\s+does not exist/i.test(error.message);
 }

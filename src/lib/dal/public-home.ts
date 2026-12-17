@@ -7,6 +7,7 @@ import {
   RegistrationStatus,
 } from "@/generated/prisma/enums";
 import { isAssignableAgeCategory } from "@/lib/coach-age-category-rules";
+import { getCompetitionPlayerStats } from "@/lib/dal/matches";
 import { isMissingMatchStatusEnumValueError } from "@/lib/match-rules";
 import { prisma } from "@/lib/prisma";
 import { calculateStandings } from "@/lib/standings-rules";
@@ -56,6 +57,40 @@ function loadPublicMatchSections(now: Date, includeExtendedMatchStatuses: boolea
     prisma.matches.findMany({
       where: {
         ...(includeExtendedMatchStatuses
+          ? {
+              OR: [
+                { status: MatchStatus.LIVE },
+                { status: MatchStatus.HALFTIME },
+                { status: MatchStatus.IN_PROGRESS },
+              ],
+            }
+          : { status: MatchStatus.IN_PROGRESS }),
+        competition: {
+          status: CompetitionStatus.ACTIVE,
+        },
+      },
+      orderBy: [{ kickoffAt: "asc" }, { id: "asc" }],
+      take: 4,
+      select: {
+        id: true,
+        status: true,
+        kickoffAt: true,
+        venue: true,
+        homeScore: true,
+        awayScore: true,
+        homeEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
+        awayEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
+        competition: {
+          select: {
+            name: true,
+            ageCategory: { select: { name: true } },
+          },
+        },
+      },
+    }),
+    prisma.matches.findMany({
+      where: {
+        ...(includeExtendedMatchStatuses
           ? { OR: [{ status: MatchStatus.SCHEDULED }, { status: MatchStatus.UPCOMING }] }
           : { status: MatchStatus.SCHEDULED }),
         kickoffAt: { gte: now },
@@ -69,8 +104,8 @@ function loadPublicMatchSections(now: Date, includeExtendedMatchStatuses: boolea
         id: true,
         kickoffAt: true,
         venue: true,
-        homeEntry: { select: { club: { select: { name: true } } } },
-        awayEntry: { select: { club: { select: { name: true } } } },
+        homeEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
+        awayEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
         competition: {
           select: {
             name: true,
@@ -95,8 +130,8 @@ function loadPublicMatchSections(now: Date, includeExtendedMatchStatuses: boolea
         kickoffAt: true,
         homeScore: true,
         awayScore: true,
-        homeEntry: { select: { club: { select: { name: true } } } },
-        awayEntry: { select: { club: { select: { name: true } } } },
+        homeEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
+        awayEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
         competition: {
           select: {
             name: true,
@@ -161,7 +196,7 @@ export async function getPublicHomeData() {
     competitions,
     clubs,
     news,
-    [matchCount, upcomingMatches, recentResults, activeCompetition],
+    [matchCount, liveMatches, upcomingMatches, recentResults, activeCompetition],
   ] = await Promise.all([
     prisma.competitions.count({ where: { status: CompetitionStatus.ACTIVE } }),
     prisma.clubs.count({ where: { isActive: true } }),
@@ -210,6 +245,12 @@ export async function getPublicHomeData() {
   const standings = activeCompetition
     ? buildApprovedStandings(activeCompetition)
     : [];
+  const topScorersData = activeCompetition
+    ? await getCompetitionPlayerStats(activeCompetition.id)
+    : null;
+  const topScorers = topScorersData
+    ? topScorersData.rows.filter((row) => row.goals > 0).slice(0, 5)
+    : [];
 
   return {
     stats: {
@@ -224,8 +265,17 @@ export async function getPublicHomeData() {
       approvedClubCount: entries.length,
     })),
     clubs,
+    liveMatches,
     upcomingMatches,
     recentResults,
+    topScorers: activeCompetition
+      ? {
+          competitionId: activeCompetition.id,
+          competitionName: activeCompetition.name,
+          ageCategoryName: activeCompetition.ageCategory.name,
+          rows: topScorers,
+        }
+      : null,
     news: news.map(({ body, ...item }) => ({
       ...item,
       excerpt: createExcerpt(body),

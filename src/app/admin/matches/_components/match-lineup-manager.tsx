@@ -24,7 +24,10 @@ export type LineupEntry = {
   competitionPlayerId: string;
   competitionClubId: string;
   isStarter: boolean;
+  isCaptain: boolean;
   appeared: boolean;
+  jerseyNumberSnapshot: number | null;
+  positionSnapshot: string | null;
   competitionPlayer: {
     jerseyNumber: number | null;
     playerProfile: {
@@ -97,6 +100,9 @@ function ClubLineupColumn({
   const [feedback, setFeedback] = useState("");
   const [selectedPlayerId, setSelectedPlayerId] = useState("");
   const [isStarter, setIsStarter] = useState(true);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editJersey, setEditJersey] = useState("");
+  const [editPosition, setEditPosition] = useState("");
 
   const inLineupIds = new Set(lineup.map((item) => item.competitionPlayerId));
   const availableToAdd = eligiblePlayers.filter((p) => !inLineupIds.has(p.id));
@@ -191,65 +197,165 @@ function ClubLineupColumn({
       ) : (
         <ul className="mt-3 divide-y divide-slate-200/70 rounded-xl border border-slate-200 bg-white">
           {lineup.map((entry) => {
-            const jersey = entry.competitionPlayer.jerseyNumber ?? entry.competitionPlayer.playerProfile.jerseyNumber;
+            const jersey =
+              entry.jerseyNumberSnapshot ??
+              entry.competitionPlayer.jerseyNumber ??
+              entry.competitionPlayer.playerProfile.jerseyNumber;
+            const position = entry.positionSnapshot ?? entry.competitionPlayer.playerProfile.position;
+            const isEditing = editingId === entry.id;
             return (
-              <li className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-xs" key={entry.id}>
-                <div className="min-w-0">
-                  <p className="truncate font-semibold text-slate-900">
-                    {jersey ? `#${jersey} ` : ""}
-                    {entry.competitionPlayer.playerProfile.fullName}
-                  </p>
-                  <p className="text-[11px] text-slate-500">
-                    {entry.isStarter ? "Starter" : "Cadangan"}
-                    {entry.appeared ? " · Tampil" : " · Tidak tampil"}
-                    {entry.competitionPlayer.playerProfile.position ? ` · ${entry.competitionPlayer.playerProfile.position}` : ""}
-                  </p>
+              <li className="space-y-2 px-3 py-2.5 text-xs" key={entry.id}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="flex items-center gap-1.5 truncate font-semibold text-slate-900">
+                      <span>
+                        {jersey ? `#${jersey} ` : ""}
+                        {entry.competitionPlayer.playerProfile.fullName}
+                      </span>
+                      {entry.isCaptain && (
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+                          C
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {entry.isStarter ? "Starter" : "Cadangan"}
+                      {entry.appeared ? " · Tampil" : " · Tidak tampil"}
+                      {position ? ` · ${position}` : ""}
+                    </p>
+                  </div>
+                  {editable && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        disabled={pending}
+                        onClick={() => {
+                          if (isEditing) {
+                            setEditingId(null);
+                          } else {
+                            setEditingId(entry.id);
+                            setEditJersey(jersey !== null && jersey !== undefined ? String(jersey) : "");
+                            setEditPosition(position ?? "");
+                          }
+                        }}
+                        type="button"
+                      >
+                        {isEditing ? "Tutup" : "No/Posisi"}
+                      </button>
+                      <button
+                        className={`rounded-lg border px-2 py-1 text-[11px] font-semibold disabled:opacity-50 ${
+                          entry.isCaptain
+                            ? "border-amber-300 bg-amber-50 text-amber-900"
+                            : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                        }`}
+                        disabled={pending}
+                        onClick={() =>
+                          run(() =>
+                            setMatchLineupAction(
+                              matchId,
+                              entry.competitionPlayerId,
+                              competitionClubId,
+                              entry.isStarter,
+                              entry.appeared,
+                              { isCaptain: !entry.isCaptain },
+                            ),
+                          )
+                        }
+                        type="button"
+                      >
+                        {entry.isCaptain ? "Lepas Kapten" : "Kapten"}
+                      </button>
+                      <button
+                        className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        disabled={pending}
+                        onClick={() =>
+                          run(() =>
+                            setMatchLineupAction(
+                              matchId,
+                              entry.competitionPlayerId,
+                              competitionClubId,
+                              !entry.isStarter,
+                              entry.appeared,
+                            ),
+                          )
+                        }
+                        type="button"
+                      >
+                        {entry.isStarter ? "Cadangan" : "Starter"}
+                      </button>
+                      <button
+                        className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        disabled={pending}
+                        onClick={() =>
+                          run(() =>
+                            setMatchLineupAction(
+                              matchId,
+                              entry.competitionPlayerId,
+                              competitionClubId,
+                              entry.isStarter,
+                              !entry.appeared,
+                            ),
+                          )
+                        }
+                        type="button"
+                      >
+                        {entry.appeared ? "Absen" : "Tampil"}
+                      </button>
+                      <button
+                        className="rounded-lg border border-rose-200 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                        disabled={pending}
+                        onClick={() => run(() => removeMatchLineupPlayerAction(matchId, entry.id))}
+                        type="button"
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  )}
                 </div>
-                {editable && (
-                  <div className="flex items-center gap-1.5">
+                {editable && isEditing && (
+                  <div className="flex flex-wrap items-center gap-2 rounded-lg bg-slate-50 p-2">
+                    <input
+                      aria-label="Nomor punggung"
+                      className="min-h-8 w-24 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                      max={99}
+                      min={1}
+                      onChange={(e) => setEditJersey(e.target.value)}
+                      placeholder="No (1-99)"
+                      type="number"
+                      value={editJersey}
+                    />
+                    <input
+                      aria-label="Posisi"
+                      className="min-h-8 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                      maxLength={40}
+                      onChange={(e) => setEditPosition(e.target.value)}
+                      placeholder="Posisi (contoh: GK, CB, MF, FW)"
+                      value={editPosition}
+                    />
                     <button
-                      className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                      className="min-h-8 rounded-lg bg-[#123d2e] px-3 text-[11px] font-semibold text-white disabled:opacity-50"
                       disabled={pending}
                       onClick={() =>
-                        run(() =>
-                          setMatchLineupAction(
-                            matchId,
-                            entry.competitionPlayerId,
-                            competitionClubId,
-                            !entry.isStarter,
-                            entry.appeared,
-                          ),
+                        run(
+                          () =>
+                            setMatchLineupAction(
+                              matchId,
+                              entry.competitionPlayerId,
+                              competitionClubId,
+                              entry.isStarter,
+                              entry.appeared,
+                              {
+                                isCaptain: entry.isCaptain,
+                                jerseyNumberSnapshot: editJersey.trim() ? Number(editJersey) : null,
+                                positionSnapshot: editPosition.trim() || null,
+                              },
+                            ),
+                          () => setEditingId(null),
                         )
                       }
                       type="button"
                     >
-                      {entry.isStarter ? "Jadi Cadangan" : "Jadi Starter"}
-                    </button>
-                    <button
-                      className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                      disabled={pending}
-                      onClick={() =>
-                        run(() =>
-                          setMatchLineupAction(
-                            matchId,
-                            entry.competitionPlayerId,
-                            competitionClubId,
-                            entry.isStarter,
-                            !entry.appeared,
-                          ),
-                        )
-                      }
-                      type="button"
-                    >
-                      {entry.appeared ? "Tandai Absen" : "Tandai Tampil"}
-                    </button>
-                    <button
-                      className="rounded-lg border border-rose-200 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
-                      disabled={pending}
-                      onClick={() => run(() => removeMatchLineupPlayerAction(matchId, entry.id))}
-                      type="button"
-                    >
-                      Hapus
+                      Simpan
                     </button>
                   </div>
                 )}

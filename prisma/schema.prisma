@@ -406,6 +406,7 @@ model matches {
   awayScore             Int?
   status                MatchStatus @default(UPCOMING)
   refereeId             String?     @db.Uuid
+  refereeName           String?
   resultSubmittedAt     DateTime?
   resultSubmittedBy     String?     @db.Uuid
   approvedBy            String?     @db.Uuid
@@ -463,11 +464,13 @@ model match_players {
   matchId             String   @db.Uuid
   competitionId       String   @db.Uuid
   competitionClubId   String   @db.Uuid
-  competitionPlayerId String   @db.Uuid
-  isStarter           Boolean  @default(false)
-  appeared            Boolean  @default(false)
-  minutesPlayed       Int      @default(0)
-  positionSnapshot    String?
+  competitionPlayerId  String   @db.Uuid
+  isStarter            Boolean  @default(false)
+  isCaptain            Boolean  @default(false)
+  appeared             Boolean  @default(false)
+  minutesPlayed        Int      @default(0)
+  jerseyNumberSnapshot Int?
+  positionSnapshot     String?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 

@@ -23,6 +23,7 @@ export default function MatchScheduleEditForm({
     round: number | null;
     leg: number;
     refereeId: string | null;
+    refereeName: string | null;
   };
   approvedClubs: ClubEntryOption[];
   referees: RefereeOption[];
@@ -122,8 +123,8 @@ export default function MatchScheduleEditForm({
           </select>
         </label>
       </div>
-      <label className="text-sm font-medium text-slate-700 md:col-span-2">
-        Wasit yang ditugaskan
+      <label className="text-sm font-medium text-slate-700">
+        Akun login Wasit
         <select
           className="mt-2 min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm"
           defaultValue={match.refereeId ?? ""}
@@ -136,6 +137,16 @@ export default function MatchScheduleEditForm({
             </option>
           ))}
         </select>
+      </label>
+      <label className="text-sm font-medium text-slate-700">
+        Nama petugas operasional Wasit
+        <input
+          className="mt-2 min-h-11 w-full rounded-xl border border-slate-200 px-3 text-sm"
+          defaultValue={match.refereeName ?? ""}
+          maxLength={120}
+          name="refereeName"
+          placeholder="Nama petugas yang memimpin di lapangan"
+        />
       </label>
       {state.message && (
         <p

@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import AdminHeader from "@/components/admin/admin-header";
 import AdminSidebar from "@/components/admin/admin-sidebar";
+import { resolveAdminSection } from "@/components/admin/admin-shell";
 
 type AdminRouteChromeProps = {
   name: string | null | undefined;
@@ -14,34 +16,24 @@ export default function AdminRouteChrome({
   email,
 }: AdminRouteChromeProps) {
   const pathname = usePathname();
-  const activeSection =
-    pathname === "/admin"
-      ? "overview"
-      : pathname === "/admin/clubs" || pathname.startsWith("/admin/clubs/")
-        ? "clubs"
-        : pathname === "/admin/coaches" || pathname.startsWith("/admin/coaches/")
-          ? "coaches"
-          : pathname === "/admin/referees" || pathname.startsWith("/admin/referees/")
-            ? "referees"
-          : pathname === "/admin/players" || pathname.startsWith("/admin/players/")
-            ? "players"
-            : pathname === "/admin/age-categories" || pathname.startsWith("/admin/age-categories/")
-              ? "ageCategories"
-              : pathname === "/admin/seasons" || pathname.startsWith("/admin/seasons/")
-                ? "seasons"
-                : pathname === "/admin/competitions" || pathname.startsWith("/admin/competitions/")
-                  ? "competitions"
-                  : pathname === "/admin/matches" || pathname.startsWith("/admin/matches/")
-                    ? "matches"
-                    : "other";
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const activeSection = resolveAdminSection(pathname);
 
   return (
     <>
-      <AdminSidebar activeSection={activeSection} />
+      <AdminSidebar
+        activeSection={activeSection}
+        collapsed={collapsed}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+        onToggleCollapse={() => setCollapsed((prev) => !prev)}
+      />
       <AdminHeader
         activeSection={activeSection}
-        name={name}
         email={email}
+        name={name}
+        onOpenMobile={() => setMobileOpen(true)}
       />
     </>
   );

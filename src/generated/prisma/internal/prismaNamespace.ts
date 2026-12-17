@@ -2401,6 +2401,7 @@ export const MatchesScalarFieldEnum = {
   awayScore: 'awayScore',
   status: 'status',
   refereeId: 'refereeId',
+  refereeName: 'refereeName',
   resultSubmittedAt: 'resultSubmittedAt',
   resultSubmittedBy: 'resultSubmittedBy',
   approvedBy: 'approvedBy',
@@ -2439,8 +2440,10 @@ export const Match_playersScalarFieldEnum = {
   competitionClubId: 'competitionClubId',
   competitionPlayerId: 'competitionPlayerId',
   isStarter: 'isStarter',
+  isCaptain: 'isCaptain',
   appeared: 'appeared',
   minutesPlayed: 'minutesPlayed',
+  jerseyNumberSnapshot: 'jerseyNumberSnapshot',
   positionSnapshot: 'positionSnapshot',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

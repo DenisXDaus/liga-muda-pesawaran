@@ -1,29 +1,39 @@
 "use client";
 
 import { signOut } from "next-auth/react";
-
-type ActiveSection = "overview" | "clubs" | "coaches" | "referees" | "players" | "ageCategories" | "seasons" | "competitions" | "matches" | "other";
+import type { AdminActiveSection } from "@/components/admin/admin-sidebar";
 
 type AdminHeaderProps = {
-  activeSection: ActiveSection;
+  activeSection: AdminActiveSection;
   name: string | null | undefined;
   email: string | null | undefined;
+  onOpenMobile?: () => void;
+};
+
+const pageTitleBySection: Record<AdminActiveSection, string> = {
+  overview: "Overview",
+  clubs: "Manajemen Klub",
+  coaches: "Manajemen Coach",
+  referees: "Manajemen Wasit",
+  players: "Manajemen Pemain",
+  ageCategories: "Kategori Usia",
+  seasons: "Manajemen Musim",
+  competitions: "Kompetisi",
+  registrations: "Verifikasi Pendaftaran",
+  matches: "Jadwal & Pertandingan",
+  live: "Live Match Center",
+  standings: "Klasemen Resmi",
+  stats: "Statistik Pemain",
+  other: "Panel Admin",
 };
 
 export default function AdminHeader({
   activeSection,
   name,
   email,
+  onOpenMobile,
 }: AdminHeaderProps) {
-  const pageTitle =
-    activeSection === "clubs" ? "Manajemen Klub" :
-      activeSection === "coaches" ? "Manajemen Coach" :
-        activeSection === "referees" ? "Manajemen Wasit" :
-        activeSection === "players" ? "Manajemen Pemain" :
-          activeSection === "competitions" ? "Manajemen Kompetisi" :
-            activeSection === "seasons" ? "Manajemen Musim" :
-              activeSection === "matches" ? "Jadwal & Pertandingan" : "Overview";
-  const resolvedPageTitle = activeSection === "ageCategories" ? "Manajemen Kategori Usia" : pageTitle;
+  const resolvedPageTitle = pageTitleBySection[activeSection] ?? "Panel Admin";
   const displayName = name?.trim() || "Admin";
   const initials = displayName
     .split(/\s+/)
@@ -33,14 +43,28 @@ export default function AdminHeader({
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-10 flex min-h-[76px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-5 py-3 backdrop-blur sm:px-8 lg:px-10">
-      <div className="min-w-0">
-        <p className="text-[10px] font-bold tracking-[0.18em] text-emerald-800">
-          LIGA MUDA PESAWARAN
-        </p>
-        <h1 className="mt-1 truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
-          {resolvedPageTitle}
-        </h1>
+    <header className="sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur sm:px-8 lg:px-10">
+      <div className="flex min-w-0 items-center gap-3">
+        {onOpenMobile && (
+          <button
+            aria-label="Buka menu navigasi"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 lg:hidden"
+            onClick={onOpenMobile}
+            type="button"
+          >
+            <svg aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        )}
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold tracking-[0.18em] text-emerald-800">
+            LIGA MUDA PESAWARAN
+          </p>
+          <h1 className="mt-1 truncate text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
+            {resolvedPageTitle}
+          </h1>
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-3 sm:gap-4">

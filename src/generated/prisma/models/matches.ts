@@ -54,6 +54,7 @@ export type MatchesMinAggregateOutputType = {
   awayScore: number | null
   status: $Enums.MatchStatus | null
   refereeId: string | null
+  refereeName: string | null
   resultSubmittedAt: Date | null
   resultSubmittedBy: string | null
   approvedBy: string | null
@@ -79,6 +80,7 @@ export type MatchesMaxAggregateOutputType = {
   awayScore: number | null
   status: $Enums.MatchStatus | null
   refereeId: string | null
+  refereeName: string | null
   resultSubmittedAt: Date | null
   resultSubmittedBy: string | null
   approvedBy: string | null
@@ -104,6 +106,7 @@ export type MatchesCountAggregateOutputType = {
   awayScore: number
   status: number
   refereeId: number
+  refereeName: number
   resultSubmittedAt: number
   resultSubmittedBy: number
   approvedBy: number
@@ -145,6 +148,7 @@ export type MatchesMinAggregateInputType = {
   awayScore?: true
   status?: true
   refereeId?: true
+  refereeName?: true
   resultSubmittedAt?: true
   resultSubmittedBy?: true
   approvedBy?: true
@@ -170,6 +174,7 @@ export type MatchesMaxAggregateInputType = {
   awayScore?: true
   status?: true
   refereeId?: true
+  refereeName?: true
   resultSubmittedAt?: true
   resultSubmittedBy?: true
   approvedBy?: true
@@ -195,6 +200,7 @@ export type MatchesCountAggregateInputType = {
   awayScore?: true
   status?: true
   refereeId?: true
+  refereeName?: true
   resultSubmittedAt?: true
   resultSubmittedBy?: true
   approvedBy?: true
@@ -307,6 +313,7 @@ export type MatchesGroupByOutputType = {
   awayScore: number | null
   status: $Enums.MatchStatus
   refereeId: string | null
+  refereeName: string | null
   resultSubmittedAt: Date | null
   resultSubmittedBy: string | null
   approvedBy: string | null
@@ -355,6 +362,7 @@ export type matchesWhereInput = {
   awayScore?: Prisma.IntNullableFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusFilter<"matches"> | $Enums.MatchStatus
   refereeId?: Prisma.UuidNullableFilter<"matches"> | string | null
+  refereeName?: Prisma.StringNullableFilter<"matches"> | string | null
   resultSubmittedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
   resultSubmittedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
@@ -392,6 +400,7 @@ export type matchesOrderByWithRelationInput = {
   awayScore?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   refereeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refereeName?: Prisma.SortOrderInput | Prisma.SortOrder
   resultSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resultSubmittedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -434,6 +443,7 @@ export type matchesWhereUniqueInput = Prisma.AtLeast<{
   awayScore?: Prisma.IntNullableFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusFilter<"matches"> | $Enums.MatchStatus
   refereeId?: Prisma.UuidNullableFilter<"matches"> | string | null
+  refereeName?: Prisma.StringNullableFilter<"matches"> | string | null
   resultSubmittedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
   resultSubmittedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
@@ -471,6 +481,7 @@ export type matchesOrderByWithAggregationInput = {
   awayScore?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   refereeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  refereeName?: Prisma.SortOrderInput | Prisma.SortOrder
   resultSubmittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   resultSubmittedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   approvedBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -504,6 +515,7 @@ export type matchesScalarWhereWithAggregatesInput = {
   awayScore?: Prisma.IntNullableWithAggregatesFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusWithAggregatesFilter<"matches"> | $Enums.MatchStatus
   refereeId?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
+  refereeName?: Prisma.StringNullableWithAggregatesFilter<"matches"> | string | null
   resultSubmittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"matches"> | Date | string | null
   resultSubmittedBy?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableWithAggregatesFilter<"matches"> | string | null
@@ -525,6 +537,7 @@ export type matchesCreateInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -559,6 +572,7 @@ export type matchesUncheckedCreateInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -585,6 +599,7 @@ export type matchesUpdateInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -619,6 +634,7 @@ export type matchesUncheckedUpdateInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -649,6 +665,7 @@ export type matchesCreateManyInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -670,6 +687,7 @@ export type matchesUpdateManyMutationInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -692,6 +710,7 @@ export type matchesUncheckedUpdateManyInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -740,6 +759,7 @@ export type matchesCountOrderByAggregateInput = {
   awayScore?: Prisma.SortOrder
   status?: Prisma.SortOrder
   refereeId?: Prisma.SortOrder
+  refereeName?: Prisma.SortOrder
   resultSubmittedAt?: Prisma.SortOrder
   resultSubmittedBy?: Prisma.SortOrder
   approvedBy?: Prisma.SortOrder
@@ -772,6 +792,7 @@ export type matchesMaxOrderByAggregateInput = {
   awayScore?: Prisma.SortOrder
   status?: Prisma.SortOrder
   refereeId?: Prisma.SortOrder
+  refereeName?: Prisma.SortOrder
   resultSubmittedAt?: Prisma.SortOrder
   resultSubmittedBy?: Prisma.SortOrder
   approvedBy?: Prisma.SortOrder
@@ -797,6 +818,7 @@ export type matchesMinOrderByAggregateInput = {
   awayScore?: Prisma.SortOrder
   status?: Prisma.SortOrder
   refereeId?: Prisma.SortOrder
+  refereeName?: Prisma.SortOrder
   resultSubmittedAt?: Prisma.SortOrder
   resultSubmittedBy?: Prisma.SortOrder
   approvedBy?: Prisma.SortOrder
@@ -1198,6 +1220,7 @@ export type matchesCreateWithoutApproverInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1231,6 +1254,7 @@ export type matchesUncheckedCreateWithoutApproverInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedAt?: Date | string | null
@@ -1266,6 +1290,7 @@ export type matchesCreateWithoutRefereeInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1298,6 +1323,7 @@ export type matchesUncheckedCreateWithoutRefereeInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -1334,6 +1360,7 @@ export type matchesCreateWithoutResultSubmitterInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1367,6 +1394,7 @@ export type matchesUncheckedCreateWithoutResultSubmitterInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
@@ -1402,6 +1430,7 @@ export type matchesCreateWithoutCorrectorInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1435,6 +1464,7 @@ export type matchesUncheckedCreateWithoutCorrectorInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -1493,6 +1523,7 @@ export type matchesScalarWhereInput = {
   awayScore?: Prisma.IntNullableFilter<"matches"> | number | null
   status?: Prisma.EnumMatchStatusFilter<"matches"> | $Enums.MatchStatus
   refereeId?: Prisma.UuidNullableFilter<"matches"> | string | null
+  refereeName?: Prisma.StringNullableFilter<"matches"> | string | null
   resultSubmittedAt?: Prisma.DateTimeNullableFilter<"matches"> | Date | string | null
   resultSubmittedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
   approvedBy?: Prisma.UuidNullableFilter<"matches"> | string | null
@@ -1562,6 +1593,7 @@ export type matchesCreateWithoutCompetitionInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1594,6 +1626,7 @@ export type matchesUncheckedCreateWithoutCompetitionInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -1646,6 +1679,7 @@ export type matchesCreateWithoutHomeEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1677,6 +1711,7 @@ export type matchesUncheckedCreateWithoutHomeEntryInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -1713,6 +1748,7 @@ export type matchesCreateWithoutAwayEntryInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1744,6 +1780,7 @@ export type matchesUncheckedCreateWithoutAwayEntryInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -1812,6 +1849,7 @@ export type matchesCreateWithoutResultSubmissionsInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1845,6 +1883,7 @@ export type matchesUncheckedCreateWithoutResultSubmissionsInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -1886,6 +1925,7 @@ export type matchesUpdateWithoutResultSubmissionsInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1919,6 +1959,7 @@ export type matchesUncheckedUpdateWithoutResultSubmissionsInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1944,6 +1985,7 @@ export type matchesCreateWithoutPlayersInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -1977,6 +2019,7 @@ export type matchesUncheckedCreateWithoutPlayersInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2018,6 +2061,7 @@ export type matchesUpdateWithoutPlayersInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2051,6 +2095,7 @@ export type matchesUncheckedUpdateWithoutPlayersInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2076,6 +2121,7 @@ export type matchesCreateWithoutEventsInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -2109,6 +2155,7 @@ export type matchesUncheckedCreateWithoutEventsInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2150,6 +2197,7 @@ export type matchesUpdateWithoutEventsInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2183,6 +2231,7 @@ export type matchesUncheckedUpdateWithoutEventsInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2208,6 +2257,7 @@ export type matchesCreateWithoutMvpInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -2241,6 +2291,7 @@ export type matchesUncheckedCreateWithoutMvpInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2282,6 +2333,7 @@ export type matchesUpdateWithoutMvpInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2315,6 +2367,7 @@ export type matchesUncheckedUpdateWithoutMvpInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2340,6 +2393,7 @@ export type matchesCreateWithoutMediaInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedAt?: Date | string | null
   correctionReason?: string | null
@@ -2373,6 +2427,7 @@ export type matchesUncheckedCreateWithoutMediaInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2414,6 +2469,7 @@ export type matchesUpdateWithoutMediaInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2447,6 +2503,7 @@ export type matchesUncheckedUpdateWithoutMediaInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2476,6 +2533,7 @@ export type matchesCreateManyApproverInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedAt?: Date | string | null
@@ -2499,6 +2557,7 @@ export type matchesCreateManyRefereeInput = {
   homeScore?: number | null
   awayScore?: number | null
   status?: $Enums.MatchStatus
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2524,6 +2583,7 @@ export type matchesCreateManyResultSubmitterInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   approvedBy?: string | null
   approvedAt?: Date | string | null
@@ -2548,6 +2608,7 @@ export type matchesCreateManyCorrectorInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2568,6 +2629,7 @@ export type matchesUpdateWithoutApproverInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2601,6 +2663,7 @@ export type matchesUncheckedUpdateWithoutApproverInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2630,6 +2693,7 @@ export type matchesUncheckedUpdateManyWithoutApproverInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2650,6 +2714,7 @@ export type matchesUpdateWithoutRefereeInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2682,6 +2747,7 @@ export type matchesUncheckedUpdateWithoutRefereeInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2711,6 +2777,7 @@ export type matchesUncheckedUpdateManyWithoutRefereeInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2732,6 +2799,7 @@ export type matchesUpdateWithoutResultSubmitterInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2765,6 +2833,7 @@ export type matchesUncheckedUpdateWithoutResultSubmitterInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2794,6 +2863,7 @@ export type matchesUncheckedUpdateManyWithoutResultSubmitterInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2814,6 +2884,7 @@ export type matchesUpdateWithoutCorrectorInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2847,6 +2918,7 @@ export type matchesUncheckedUpdateWithoutCorrectorInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2876,6 +2948,7 @@ export type matchesUncheckedUpdateManyWithoutCorrectorInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2899,6 +2972,7 @@ export type matchesCreateManyCompetitionInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -2920,6 +2994,7 @@ export type matchesUpdateWithoutCompetitionInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2952,6 +3027,7 @@ export type matchesUncheckedUpdateWithoutCompetitionInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2981,6 +3057,7 @@ export type matchesUncheckedUpdateManyWithoutCompetitionInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3004,6 +3081,7 @@ export type matchesCreateManyHomeEntryInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -3027,6 +3105,7 @@ export type matchesCreateManyAwayEntryInput = {
   awayScore?: number | null
   status?: $Enums.MatchStatus
   refereeId?: string | null
+  refereeName?: string | null
   resultSubmittedAt?: Date | string | null
   resultSubmittedBy?: string | null
   approvedBy?: string | null
@@ -3048,6 +3127,7 @@ export type matchesUpdateWithoutHomeEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3079,6 +3159,7 @@ export type matchesUncheckedUpdateWithoutHomeEntryInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3107,6 +3188,7 @@ export type matchesUncheckedUpdateManyWithoutHomeEntryInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3128,6 +3210,7 @@ export type matchesUpdateWithoutAwayEntryInput = {
   homeScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   correctionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3159,6 +3242,7 @@ export type matchesUncheckedUpdateWithoutAwayEntryInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3187,6 +3271,7 @@ export type matchesUncheckedUpdateManyWithoutAwayEntryInput = {
   awayScore?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumMatchStatusFieldUpdateOperationsInput | $Enums.MatchStatus
   refereeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refereeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resultSubmittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   resultSubmittedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3270,6 +3355,7 @@ export type matchesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   awayScore?: boolean
   status?: boolean
   refereeId?: boolean
+  refereeName?: boolean
   resultSubmittedAt?: boolean
   resultSubmittedBy?: boolean
   approvedBy?: boolean
@@ -3308,6 +3394,7 @@ export type matchesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   awayScore?: boolean
   status?: boolean
   refereeId?: boolean
+  refereeName?: boolean
   resultSubmittedAt?: boolean
   resultSubmittedBy?: boolean
   approvedBy?: boolean
@@ -3340,6 +3427,7 @@ export type matchesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   awayScore?: boolean
   status?: boolean
   refereeId?: boolean
+  refereeName?: boolean
   resultSubmittedAt?: boolean
   resultSubmittedBy?: boolean
   approvedBy?: boolean
@@ -3372,6 +3460,7 @@ export type matchesSelectScalar = {
   awayScore?: boolean
   status?: boolean
   refereeId?: boolean
+  refereeName?: boolean
   resultSubmittedAt?: boolean
   resultSubmittedBy?: boolean
   approvedBy?: boolean
@@ -3383,7 +3472,7 @@ export type matchesSelectScalar = {
   updatedAt?: boolean
 }
 
-export type matchesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "competitionId" | "homeCompetitionClubId" | "awayCompetitionClubId" | "kickoffAt" | "venue" | "round" | "leg" | "homeScore" | "awayScore" | "status" | "refereeId" | "resultSubmittedAt" | "resultSubmittedBy" | "approvedBy" | "approvedAt" | "correctionReason" | "correctedAt" | "correctedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["matches"]>
+export type matchesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "competitionId" | "homeCompetitionClubId" | "awayCompetitionClubId" | "kickoffAt" | "venue" | "round" | "leg" | "homeScore" | "awayScore" | "status" | "refereeId" | "refereeName" | "resultSubmittedAt" | "resultSubmittedBy" | "approvedBy" | "approvedAt" | "correctionReason" | "correctedAt" | "correctedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["matches"]>
 export type matchesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   competition?: boolean | Prisma.competitionsDefaultArgs<ExtArgs>
   homeEntry?: boolean | Prisma.competition_clubsDefaultArgs<ExtArgs>
@@ -3448,6 +3537,7 @@ export type $matchesPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     awayScore: number | null
     status: $Enums.MatchStatus
     refereeId: string | null
+    refereeName: string | null
     resultSubmittedAt: Date | null
     resultSubmittedBy: string | null
     approvedBy: string | null
@@ -3905,6 +3995,7 @@ export interface matchesFieldRefs {
   readonly awayScore: Prisma.FieldRef<"matches", 'Int'>
   readonly status: Prisma.FieldRef<"matches", 'MatchStatus'>
   readonly refereeId: Prisma.FieldRef<"matches", 'String'>
+  readonly refereeName: Prisma.FieldRef<"matches", 'String'>
   readonly resultSubmittedAt: Prisma.FieldRef<"matches", 'DateTime'>
   readonly resultSubmittedBy: Prisma.FieldRef<"matches", 'String'>
   readonly approvedBy: Prisma.FieldRef<"matches", 'String'>

@@ -47,17 +47,23 @@ async function PlayerStatsContent({ params }: { params: Promise<{ competitionId:
         {(topScorer || topAssist) && (
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {topScorer && (
-              <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-sky-800">TOP SKOR SEMENTARA</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">{topScorer.name}</p>
-                <p className="text-xs text-slate-600">{topScorer.clubName} · {topScorer.goals} gol</p>
+              <div className="flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 p-4">
+                <PlayerAvatar name={topScorer.name} photoUrl={topScorer.photoUrl} />
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.16em] text-sky-800">TOP SKOR SEMENTARA</p>
+                  <p className="mt-0.5 text-lg font-bold text-slate-900">{topScorer.name}</p>
+                  <p className="text-xs text-slate-600">{topScorer.clubName} · {topScorer.goals} gol</p>
+                </div>
               </div>
             )}
             {topAssist && (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-800">TOP ASSIST SEMENTARA</p>
-                <p className="mt-1 text-lg font-bold text-slate-900">{topAssist.name}</p>
-                <p className="text-xs text-slate-600">{topAssist.clubName} · {topAssist.assists} assist</p>
+              <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+                <PlayerAvatar name={topAssist.name} photoUrl={topAssist.photoUrl} />
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.16em] text-emerald-800">TOP ASSIST SEMENTARA</p>
+                  <p className="mt-0.5 text-lg font-bold text-slate-900">{topAssist.name}</p>
+                  <p className="text-xs text-slate-600">{topAssist.clubName} · {topAssist.assists} assist</p>
+                </div>
               </div>
             )}
           </div>
@@ -84,7 +90,12 @@ async function PlayerStatsContent({ params }: { params: Promise<{ competitionId:
               <tbody className="divide-y divide-slate-100">
                 {data.rows.map((row) => (
                   <tr key={row.playerId}>
-                    <td className="px-3 py-4 font-semibold text-slate-900">{row.name}</td>
+                    <td className="px-3 py-4 font-semibold text-slate-900">
+                      <div className="flex items-center gap-2.5">
+                        <PlayerAvatar name={row.name} photoUrl={row.photoUrl} size="sm" />
+                        <span>{row.name}</span>
+                      </div>
+                    </td>
                     <td className="px-3 py-4 text-slate-600">{row.clubName}</td>
                     <td className="px-3 py-4 text-center">{row.appearances}</td>
                     <td className="px-3 py-4 text-center font-bold text-sky-800">{row.goals}</td>
@@ -102,5 +113,44 @@ async function PlayerStatsContent({ params }: { params: Promise<{ competitionId:
         </p>
       </section>
     </main>
+  );
+}
+
+function PlayerAvatar({
+  name,
+  photoUrl,
+  size = "md",
+}: {
+  name: string;
+  photoUrl: string | null;
+  size?: "sm" | "md";
+}) {
+  let safeUrl: string | null = null;
+  try {
+    const parsed = photoUrl ? new URL(photoUrl) : null;
+    if (parsed && (parsed.protocol === "http:" || parsed.protocol === "https:")) {
+      safeUrl = parsed.toString();
+    }
+  } catch {
+    safeUrl = null;
+  }
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+  const dim = size === "sm" ? "size-8 text-[10px]" : "size-11 text-xs";
+
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 font-bold text-slate-700 ${dim}`}>
+      {safeUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img alt={name} className="h-full w-full object-cover" loading="lazy" referrerPolicy="no-referrer" src={safeUrl} />
+      ) : (
+        initials
+      )}
+    </span>
   );
 }

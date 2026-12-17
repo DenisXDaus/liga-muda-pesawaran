@@ -69,7 +69,11 @@ async function MatchDetail({ params }: { params: Promise<{ id: string }> }) {
             <p className="mt-2 text-sm text-slate-500">
               {formatDate(match.kickoffAt)}
               {match.venue ? ` · ${match.venue}` : ""}
-              {match.referee ? ` · Wasit: ${match.referee.fullName}` : " · Belum ada Wasit"}
+              {match.refereeName
+                ? ` · Petugas Wasit: ${match.refereeName}${match.referee ? ` (Akun: ${match.referee.fullName})` : ""}`
+                : match.referee
+                  ? ` · Wasit: ${match.referee.fullName}`
+                  : " · Belum ada Wasit"}
             </p>
           </div>
           <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
@@ -160,7 +164,7 @@ async function MatchDetail({ params }: { params: Promise<{ id: string }> }) {
         />
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" id="edit-jadwal">
         <h2 className="mb-4 text-lg font-semibold text-slate-900">Ubah jadwal & penugasan Wasit</h2>
         <MatchScheduleEditForm
           approvedClubs={approvedClubs}
@@ -176,6 +180,7 @@ async function MatchDetail({ params }: { params: Promise<{ id: string }> }) {
             round: match.round,
             leg: match.leg,
             refereeId: match.refereeId,
+            refereeName: match.refereeName,
           }}
           referees={referees}
         />

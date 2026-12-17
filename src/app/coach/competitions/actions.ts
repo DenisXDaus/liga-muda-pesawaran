@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { CompetitionPlayerStatus, RegistrationStatus, UserRole } from "@/generated/prisma/enums";
 import { getActiveCoachAgeScopes } from "@/lib/coach-age-categories";
+import { MIN_CLUB_ACTIVE_PLAYERS } from "@/lib/club-readiness";
 import { isAssignableAgeCategory } from "@/lib/coach-age-category-rules";
 import { getPlayerRegistrationMissingData } from "@/lib/competition-registration";
 import { getPlayerAgeForCompetition, isCompetitionRegistrationOpen } from "@/lib/competition-rules";
@@ -80,6 +81,12 @@ export async function submitCompetitionRegistrationAction(
         throw new Error("CLUB_REGISTRATION_INVALID");
       }
       if (!clubEntry) {
+        const activeClubPlayers = await tx.player_profiles.count({
+          where: { clubId: club.id, isActive: true },
+        });
+        if (activeClubPlayers < MIN_CLUB_ACTIVE_PLAYERS) {
+          throw new Error(`CLUB_MIN_PLAYERS:${activeClubPlayers}`);
+        }
         clubEntry = await tx.competition_clubs.create({
           data: { competitionId: competition.id, clubId: club.id, status: RegistrationStatus.PENDING },
           select: { id: true, status: true },
@@ -95,6 +102,12 @@ export async function submitCompetitionRegistrationAction(
           },
         });
       } else if (clubEntry.status === RegistrationStatus.REJECTED || clubEntry.status === RegistrationStatus.WITHDRAWN) {
+        const activeClubPlayers = await tx.player_profiles.count({
+          where: { clubId: club.id, isActive: true },
+        });
+        if (activeClubPlayers < MIN_CLUB_ACTIVE_PLAYERS) {
+          throw new Error(`CLUB_MIN_PLAYERS:${activeClubPlayers}`);
+        }
         await tx.competition_clubs.update({
           where: { id: clubEntry.id },
           data: { status: RegistrationStatus.PENDING, rejectionReason: null, reviewedAt: null, reviewedBy: null },
@@ -257,6 +270,13 @@ export async function submitCompetitionRegistrationAction(
         PLAYER_NOT_IN_CLUB: "Pemain tidak berasal dari klub penugasan aktif.",
       };
       if (messages[error.message]) return { status: "error", message: messages[error.message] };
+      if (error.message.startsWith("CLUB_MIN_PLAYERS:")) {
+        const count = error.message.split(":")[1] ?? "0";
+        return {
+          status: "error",
+          message: `Klub harus memiliki minimal ${MIN_CLUB_ACTIVE_PLAYERS} pemain aktif di Manajemen Pemain untuk mendaftar kompetisi (saat ini ${count} pemain aktif).`,
+        };
+      }
       if (error.message.startsWith("PLAYER_INCOMPLETE:")) {
         return { status: "error", message: `Biodata atau dokumen ${error.message.split(":")[1]} belum lengkap.` };
       }

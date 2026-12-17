@@ -52,6 +52,7 @@ async function requireEditableMatch(tx: Prisma.TransactionClient, matchId: strin
       id: true,
       competitionId: true,
       refereeId: true,
+      refereeName: true,
       status: true,
       resultSubmittedAt: true,
       homeEntry: { select: { id: true, clubId: true } },
@@ -179,6 +180,7 @@ export async function setRefereeMatchStatusAction(matchId: string, nextStatus: M
           id: true,
           competitionId: true,
           refereeId: true,
+          refereeName: true,
           status: true,
           homeScore: true,
           awayScore: true,
@@ -208,6 +210,7 @@ export async function setRefereeMatchStatusAction(matchId: string, nextStatus: M
           beforeData: { status: match.status, homeScore: match.homeScore, awayScore: match.awayScore },
           afterData: {
             status: nextStatus,
+            refereeName: match.refereeName,
             ...(initializeScore ? { homeScore: match.homeScore ?? 0, awayScore: match.awayScore ?? 0 } : {}),
           },
         },
@@ -273,6 +276,7 @@ export async function addMatchEventAction(matchId: string, input: z.input<typeof
           beforeData: Prisma.DbNull,
           afterData: {
             matchId,
+            refereeName: match.refereeName,
             eventType: parsed.data.eventType,
             clubId: parsed.data.clubId,
             minute: parsed.data.minute,
@@ -337,7 +341,7 @@ export async function updateMatchEventAction(matchId: string, eventId: string, i
           entityType: "match_event",
           entityId: eventId,
           beforeData: before,
-          afterData: { ...parsed.data, ...validatedRefs, ...score },
+          afterData: { ...parsed.data, ...validatedRefs, refereeName: match.refereeName, ...score },
         },
       });
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
@@ -371,7 +375,7 @@ export async function deleteMatchEventAction(matchId: string, eventId: string) {
           entityType: "match_event",
           entityId: eventId,
           beforeData: before,
-          afterData: { deleted: true, ...score },
+          afterData: { deleted: true, refereeName: match.refereeName, ...score },
         },
       });
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
@@ -396,6 +400,7 @@ export async function submitMatchResultAction(matchId: string) {
           id: true,
           competitionId: true,
           refereeId: true,
+          refereeName: true,
           status: true,
           resultSubmittedAt: true,
           homeScore: true,
@@ -442,6 +447,7 @@ export async function submitMatchResultAction(matchId: string) {
             homeScore: score.homeScore,
             awayScore: score.awayScore,
             submittedBy: referee.id,
+            refereeName: match.refereeName,
           },
         },
       });

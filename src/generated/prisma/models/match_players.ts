@@ -28,10 +28,12 @@ export type AggregateMatch_players = {
 
 export type Match_playersAvgAggregateOutputType = {
   minutesPlayed: number | null
+  jerseyNumberSnapshot: number | null
 }
 
 export type Match_playersSumAggregateOutputType = {
   minutesPlayed: number | null
+  jerseyNumberSnapshot: number | null
 }
 
 export type Match_playersMinAggregateOutputType = {
@@ -41,8 +43,10 @@ export type Match_playersMinAggregateOutputType = {
   competitionClubId: string | null
   competitionPlayerId: string | null
   isStarter: boolean | null
+  isCaptain: boolean | null
   appeared: boolean | null
   minutesPlayed: number | null
+  jerseyNumberSnapshot: number | null
   positionSnapshot: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,8 +59,10 @@ export type Match_playersMaxAggregateOutputType = {
   competitionClubId: string | null
   competitionPlayerId: string | null
   isStarter: boolean | null
+  isCaptain: boolean | null
   appeared: boolean | null
   minutesPlayed: number | null
+  jerseyNumberSnapshot: number | null
   positionSnapshot: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -69,8 +75,10 @@ export type Match_playersCountAggregateOutputType = {
   competitionClubId: number
   competitionPlayerId: number
   isStarter: number
+  isCaptain: number
   appeared: number
   minutesPlayed: number
+  jerseyNumberSnapshot: number
   positionSnapshot: number
   createdAt: number
   updatedAt: number
@@ -80,10 +88,12 @@ export type Match_playersCountAggregateOutputType = {
 
 export type Match_playersAvgAggregateInputType = {
   minutesPlayed?: true
+  jerseyNumberSnapshot?: true
 }
 
 export type Match_playersSumAggregateInputType = {
   minutesPlayed?: true
+  jerseyNumberSnapshot?: true
 }
 
 export type Match_playersMinAggregateInputType = {
@@ -93,8 +103,10 @@ export type Match_playersMinAggregateInputType = {
   competitionClubId?: true
   competitionPlayerId?: true
   isStarter?: true
+  isCaptain?: true
   appeared?: true
   minutesPlayed?: true
+  jerseyNumberSnapshot?: true
   positionSnapshot?: true
   createdAt?: true
   updatedAt?: true
@@ -107,8 +119,10 @@ export type Match_playersMaxAggregateInputType = {
   competitionClubId?: true
   competitionPlayerId?: true
   isStarter?: true
+  isCaptain?: true
   appeared?: true
   minutesPlayed?: true
+  jerseyNumberSnapshot?: true
   positionSnapshot?: true
   createdAt?: true
   updatedAt?: true
@@ -121,8 +135,10 @@ export type Match_playersCountAggregateInputType = {
   competitionClubId?: true
   competitionPlayerId?: true
   isStarter?: true
+  isCaptain?: true
   appeared?: true
   minutesPlayed?: true
+  jerseyNumberSnapshot?: true
   positionSnapshot?: true
   createdAt?: true
   updatedAt?: true
@@ -222,8 +238,10 @@ export type Match_playersGroupByOutputType = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter: boolean
+  isCaptain: boolean
   appeared: boolean
   minutesPlayed: number
+  jerseyNumberSnapshot: number | null
   positionSnapshot: string | null
   createdAt: Date
   updatedAt: Date
@@ -259,8 +277,10 @@ export type match_playersWhereInput = {
   competitionClubId?: Prisma.UuidFilter<"match_players"> | string
   competitionPlayerId?: Prisma.UuidFilter<"match_players"> | string
   isStarter?: Prisma.BoolFilter<"match_players"> | boolean
+  isCaptain?: Prisma.BoolFilter<"match_players"> | boolean
   appeared?: Prisma.BoolFilter<"match_players"> | boolean
   minutesPlayed?: Prisma.IntFilter<"match_players"> | number
+  jerseyNumberSnapshot?: Prisma.IntNullableFilter<"match_players"> | number | null
   positionSnapshot?: Prisma.StringNullableFilter<"match_players"> | string | null
   createdAt?: Prisma.DateTimeFilter<"match_players"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"match_players"> | Date | string
@@ -279,8 +299,10 @@ export type match_playersOrderByWithRelationInput = {
   competitionClubId?: Prisma.SortOrder
   competitionPlayerId?: Prisma.SortOrder
   isStarter?: Prisma.SortOrder
+  isCaptain?: Prisma.SortOrder
   appeared?: Prisma.SortOrder
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   positionSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -305,8 +327,10 @@ export type match_playersWhereUniqueInput = Prisma.AtLeast<{
   competitionClubId?: Prisma.UuidFilter<"match_players"> | string
   competitionPlayerId?: Prisma.UuidFilter<"match_players"> | string
   isStarter?: Prisma.BoolFilter<"match_players"> | boolean
+  isCaptain?: Prisma.BoolFilter<"match_players"> | boolean
   appeared?: Prisma.BoolFilter<"match_players"> | boolean
   minutesPlayed?: Prisma.IntFilter<"match_players"> | number
+  jerseyNumberSnapshot?: Prisma.IntNullableFilter<"match_players"> | number | null
   positionSnapshot?: Prisma.StringNullableFilter<"match_players"> | string | null
   createdAt?: Prisma.DateTimeFilter<"match_players"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"match_players"> | Date | string
@@ -325,8 +349,10 @@ export type match_playersOrderByWithAggregationInput = {
   competitionClubId?: Prisma.SortOrder
   competitionPlayerId?: Prisma.SortOrder
   isStarter?: Prisma.SortOrder
+  isCaptain?: Prisma.SortOrder
   appeared?: Prisma.SortOrder
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   positionSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -347,8 +373,10 @@ export type match_playersScalarWhereWithAggregatesInput = {
   competitionClubId?: Prisma.UuidWithAggregatesFilter<"match_players"> | string
   competitionPlayerId?: Prisma.UuidWithAggregatesFilter<"match_players"> | string
   isStarter?: Prisma.BoolWithAggregatesFilter<"match_players"> | boolean
+  isCaptain?: Prisma.BoolWithAggregatesFilter<"match_players"> | boolean
   appeared?: Prisma.BoolWithAggregatesFilter<"match_players"> | boolean
   minutesPlayed?: Prisma.IntWithAggregatesFilter<"match_players"> | number
+  jerseyNumberSnapshot?: Prisma.IntNullableWithAggregatesFilter<"match_players"> | number | null
   positionSnapshot?: Prisma.StringNullableWithAggregatesFilter<"match_players"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"match_players"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"match_players"> | Date | string
@@ -357,8 +385,10 @@ export type match_playersScalarWhereWithAggregatesInput = {
 export type match_playersCreateInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -377,8 +407,10 @@ export type match_playersUncheckedCreateInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -391,8 +423,10 @@ export type match_playersUncheckedCreateInput = {
 export type match_playersUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,8 +445,10 @@ export type match_playersUncheckedUpdateInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -429,8 +465,10 @@ export type match_playersCreateManyInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -439,8 +477,10 @@ export type match_playersCreateManyInput = {
 export type match_playersUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -453,8 +493,10 @@ export type match_playersUncheckedUpdateManyInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -493,8 +535,10 @@ export type match_playersCountOrderByAggregateInput = {
   competitionClubId?: Prisma.SortOrder
   competitionPlayerId?: Prisma.SortOrder
   isStarter?: Prisma.SortOrder
+  isCaptain?: Prisma.SortOrder
   appeared?: Prisma.SortOrder
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrder
   positionSnapshot?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -502,6 +546,7 @@ export type match_playersCountOrderByAggregateInput = {
 
 export type match_playersAvgOrderByAggregateInput = {
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrder
 }
 
 export type match_playersMaxOrderByAggregateInput = {
@@ -511,8 +556,10 @@ export type match_playersMaxOrderByAggregateInput = {
   competitionClubId?: Prisma.SortOrder
   competitionPlayerId?: Prisma.SortOrder
   isStarter?: Prisma.SortOrder
+  isCaptain?: Prisma.SortOrder
   appeared?: Prisma.SortOrder
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrder
   positionSnapshot?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -525,8 +572,10 @@ export type match_playersMinOrderByAggregateInput = {
   competitionClubId?: Prisma.SortOrder
   competitionPlayerId?: Prisma.SortOrder
   isStarter?: Prisma.SortOrder
+  isCaptain?: Prisma.SortOrder
   appeared?: Prisma.SortOrder
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrder
   positionSnapshot?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -534,6 +583,7 @@ export type match_playersMinOrderByAggregateInput = {
 
 export type match_playersSumOrderByAggregateInput = {
   minutesPlayed?: Prisma.SortOrder
+  jerseyNumberSnapshot?: Prisma.SortOrder
 }
 
 export type Match_playersNullableScalarRelationFilter = {
@@ -695,8 +745,10 @@ export type match_playersUpdateOneRequiredWithoutMvpNestedInput = {
 export type match_playersCreateWithoutCompetitionPlayerInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -711,8 +763,10 @@ export type match_playersUncheckedCreateWithoutCompetitionPlayerInput = {
   id?: string
   matchId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -758,8 +812,10 @@ export type match_playersScalarWhereInput = {
   competitionClubId?: Prisma.UuidFilter<"match_players"> | string
   competitionPlayerId?: Prisma.UuidFilter<"match_players"> | string
   isStarter?: Prisma.BoolFilter<"match_players"> | boolean
+  isCaptain?: Prisma.BoolFilter<"match_players"> | boolean
   appeared?: Prisma.BoolFilter<"match_players"> | boolean
   minutesPlayed?: Prisma.IntFilter<"match_players"> | number
+  jerseyNumberSnapshot?: Prisma.IntNullableFilter<"match_players"> | number | null
   positionSnapshot?: Prisma.StringNullableFilter<"match_players"> | string | null
   createdAt?: Prisma.DateTimeFilter<"match_players"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"match_players"> | Date | string
@@ -768,8 +824,10 @@ export type match_playersScalarWhereInput = {
 export type match_playersCreateWithoutMatchInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -785,8 +843,10 @@ export type match_playersUncheckedCreateWithoutMatchInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -825,8 +885,10 @@ export type match_playersUpdateManyWithWhereWithoutMatchInput = {
 export type match_playersCreateWithoutEventsAsPlayerInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -844,8 +906,10 @@ export type match_playersUncheckedCreateWithoutEventsAsPlayerInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -862,8 +926,10 @@ export type match_playersCreateOrConnectWithoutEventsAsPlayerInput = {
 export type match_playersCreateWithoutEventsAsRelatedInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -881,8 +947,10 @@ export type match_playersUncheckedCreateWithoutEventsAsRelatedInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -899,8 +967,10 @@ export type match_playersCreateOrConnectWithoutEventsAsRelatedInput = {
 export type match_playersCreateWithoutEventsAsAssistInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -918,8 +988,10 @@ export type match_playersUncheckedCreateWithoutEventsAsAssistInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -947,8 +1019,10 @@ export type match_playersUpdateToOneWithWhereWithoutEventsAsPlayerInput = {
 export type match_playersUpdateWithoutEventsAsPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -966,8 +1040,10 @@ export type match_playersUncheckedUpdateWithoutEventsAsPlayerInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -990,8 +1066,10 @@ export type match_playersUpdateToOneWithWhereWithoutEventsAsRelatedInput = {
 export type match_playersUpdateWithoutEventsAsRelatedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1009,8 +1087,10 @@ export type match_playersUncheckedUpdateWithoutEventsAsRelatedInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1033,8 +1113,10 @@ export type match_playersUpdateToOneWithWhereWithoutEventsAsAssistInput = {
 export type match_playersUpdateWithoutEventsAsAssistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1052,8 +1134,10 @@ export type match_playersUncheckedUpdateWithoutEventsAsAssistInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1065,8 +1149,10 @@ export type match_playersUncheckedUpdateWithoutEventsAsAssistInput = {
 export type match_playersCreateWithoutMvpInput = {
   id?: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1084,8 +1170,10 @@ export type match_playersUncheckedCreateWithoutMvpInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1113,8 +1201,10 @@ export type match_playersUpdateToOneWithWhereWithoutMvpInput = {
 export type match_playersUpdateWithoutMvpInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1132,8 +1222,10 @@ export type match_playersUncheckedUpdateWithoutMvpInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1146,8 +1238,10 @@ export type match_playersCreateManyCompetitionPlayerInput = {
   id?: string
   matchId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1156,8 +1250,10 @@ export type match_playersCreateManyCompetitionPlayerInput = {
 export type match_playersUpdateWithoutCompetitionPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1172,8 +1268,10 @@ export type match_playersUncheckedUpdateWithoutCompetitionPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1187,8 +1285,10 @@ export type match_playersUncheckedUpdateManyWithoutCompetitionPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   matchId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1199,8 +1299,10 @@ export type match_playersCreateManyMatchInput = {
   competitionClubId: string
   competitionPlayerId: string
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: number
+  jerseyNumberSnapshot?: number | null
   positionSnapshot?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1209,8 +1311,10 @@ export type match_playersCreateManyMatchInput = {
 export type match_playersUpdateWithoutMatchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1226,8 +1330,10 @@ export type match_playersUncheckedUpdateWithoutMatchInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1242,8 +1348,10 @@ export type match_playersUncheckedUpdateManyWithoutMatchInput = {
   competitionClubId?: Prisma.StringFieldUpdateOperationsInput | string
   competitionPlayerId?: Prisma.StringFieldUpdateOperationsInput | string
   isStarter?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isCaptain?: Prisma.BoolFieldUpdateOperationsInput | boolean
   appeared?: Prisma.BoolFieldUpdateOperationsInput | boolean
   minutesPlayed?: Prisma.IntFieldUpdateOperationsInput | number
+  jerseyNumberSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   positionSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1305,8 +1413,10 @@ export type match_playersSelect<ExtArgs extends runtime.Types.Extensions.Interna
   competitionClubId?: boolean
   competitionPlayerId?: boolean
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: boolean
+  jerseyNumberSnapshot?: boolean
   positionSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1326,8 +1436,10 @@ export type match_playersSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   competitionClubId?: boolean
   competitionPlayerId?: boolean
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: boolean
+  jerseyNumberSnapshot?: boolean
   positionSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1342,8 +1454,10 @@ export type match_playersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   competitionClubId?: boolean
   competitionPlayerId?: boolean
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: boolean
+  jerseyNumberSnapshot?: boolean
   positionSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1358,14 +1472,16 @@ export type match_playersSelectScalar = {
   competitionClubId?: boolean
   competitionPlayerId?: boolean
   isStarter?: boolean
+  isCaptain?: boolean
   appeared?: boolean
   minutesPlayed?: boolean
+  jerseyNumberSnapshot?: boolean
   positionSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type match_playersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "competitionId" | "competitionClubId" | "competitionPlayerId" | "isStarter" | "appeared" | "minutesPlayed" | "positionSnapshot" | "createdAt" | "updatedAt", ExtArgs["result"]["match_players"]>
+export type match_playersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "matchId" | "competitionId" | "competitionClubId" | "competitionPlayerId" | "isStarter" | "isCaptain" | "appeared" | "minutesPlayed" | "jerseyNumberSnapshot" | "positionSnapshot" | "createdAt" | "updatedAt", ExtArgs["result"]["match_players"]>
 export type match_playersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   match?: boolean | Prisma.matchesDefaultArgs<ExtArgs>
   competitionPlayer?: boolean | Prisma.competition_playersDefaultArgs<ExtArgs>
@@ -1401,8 +1517,10 @@ export type $match_playersPayload<ExtArgs extends runtime.Types.Extensions.Inter
     competitionClubId: string
     competitionPlayerId: string
     isStarter: boolean
+    isCaptain: boolean
     appeared: boolean
     minutesPlayed: number
+    jerseyNumberSnapshot: number | null
     positionSnapshot: string | null
     createdAt: Date
     updatedAt: Date
@@ -1841,8 +1959,10 @@ export interface match_playersFieldRefs {
   readonly competitionClubId: Prisma.FieldRef<"match_players", 'String'>
   readonly competitionPlayerId: Prisma.FieldRef<"match_players", 'String'>
   readonly isStarter: Prisma.FieldRef<"match_players", 'Boolean'>
+  readonly isCaptain: Prisma.FieldRef<"match_players", 'Boolean'>
   readonly appeared: Prisma.FieldRef<"match_players", 'Boolean'>
   readonly minutesPlayed: Prisma.FieldRef<"match_players", 'Int'>
+  readonly jerseyNumberSnapshot: Prisma.FieldRef<"match_players", 'Int'>
   readonly positionSnapshot: Prisma.FieldRef<"match_players", 'String'>
   readonly createdAt: Prisma.FieldRef<"match_players", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"match_players", 'DateTime'>

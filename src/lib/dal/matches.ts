@@ -11,7 +11,11 @@ import {
 } from "@/generated/prisma/enums";
 import { requireRole } from "@/lib/auth";
 import { getActiveCoachAgeScopes } from "@/lib/coach-age-categories";
-import { isMissingMatchStatusEnumValueError, isPendingMatchMigrationError } from "@/lib/match-rules";
+import {
+  isMissingMatchStatusEnumValueError,
+  isMissingOfficerOrLineupColumnError,
+  isPendingMatchMigrationError,
+} from "@/lib/match-rules";
 import { prisma } from "@/lib/prisma";
 import { calculateStandings } from "@/lib/standings-rules";
 
@@ -22,7 +26,7 @@ const publicCompetitionStatuses: CompetitionStatus[] = [
   CompetitionStatus.COMPLETED,
 ];
 
-const matchDetailSelect = {
+const matchDetailBaseSelect = {
   id: true,
   code: true,
   competitionId: true,
@@ -51,26 +55,6 @@ const matchDetailSelect = {
   },
   homeEntry: { select: { id: true, clubId: true, club: { select: { id: true, name: true, logoUrl: true } } } },
   awayEntry: { select: { id: true, clubId: true, club: { select: { id: true, name: true, logoUrl: true } } } },
-  players: {
-    orderBy: [{ isStarter: "desc" as const }, { competitionPlayer: { playerProfile: { fullName: "asc" as const } } }],
-    select: {
-      id: true,
-      isStarter: true,
-      appeared: true,
-      minutesPlayed: true,
-      positionSnapshot: true,
-      competitionPlayerId: true,
-      competitionClubId: true,
-      competitionPlayer: {
-        select: {
-          id: true,
-          clubId: true,
-          jerseyNumber: true,
-          playerProfile: { select: { id: true, fullName: true, photoUrl: true, position: true, jerseyNumber: true } },
-        },
-      },
-    },
-  },
   events: {
     where: { deletedAt: null },
     orderBy: [{ minute: "asc" as const }, { addedTime: "asc" as const }, { createdAt: "asc" as const }],
@@ -110,6 +94,74 @@ const matchDetailSelect = {
   },
 };
 
+const matchDetailSelect = {
+  ...matchDetailBaseSelect,
+  refereeName: true,
+  players: {
+    orderBy: [{ isStarter: "desc" as const }, { competitionPlayer: { playerProfile: { fullName: "asc" as const } } }],
+    select: {
+      id: true,
+      isStarter: true,
+      isCaptain: true,
+      appeared: true,
+      minutesPlayed: true,
+      jerseyNumberSnapshot: true,
+      positionSnapshot: true,
+      competitionPlayerId: true,
+      competitionClubId: true,
+      competitionPlayer: {
+        select: {
+          id: true,
+          clubId: true,
+          jerseyNumber: true,
+          playerProfile: { select: { id: true, fullName: true, photoUrl: true, position: true, jerseyNumber: true } },
+        },
+      },
+    },
+  },
+};
+
+const matchDetailLegacySelect = {
+  ...matchDetailBaseSelect,
+  players: {
+    orderBy: [{ isStarter: "desc" as const }, { competitionPlayer: { playerProfile: { fullName: "asc" as const } } }],
+    select: {
+      id: true,
+      isStarter: true,
+      appeared: true,
+      minutesPlayed: true,
+      positionSnapshot: true,
+      competitionPlayerId: true,
+      competitionClubId: true,
+      competitionPlayer: {
+        select: {
+          id: true,
+          clubId: true,
+          jerseyNumber: true,
+          playerProfile: { select: { id: true, fullName: true, photoUrl: true, position: true, jerseyNumber: true } },
+        },
+      },
+    },
+  },
+};
+
+function normalizeLegacyMatchDetail<
+  T extends { players: readonly object[] },
+>(match: T): Omit<T, "players"> & {
+  refereeName: string | null;
+  players: Array<T["players"][number] & { isCaptain: boolean; jerseyNumberSnapshot: number | null }>;
+} {
+  return {
+    ...match,
+    refereeName: null,
+    players: match.players.map((player) => ({
+      ...(player as T["players"][number]),
+      isCaptain: false,
+      jerseyNumberSnapshot: null,
+    })),
+  };
+}
+
 export async function getAdminReferees() {
   await requireRole(UserRole.ADMIN);
   try {
@@ -127,19 +179,36 @@ export async function getAdminReferees() {
   }
 }
 
-export async function getAdminMatches(search?: string, status?: MatchStatus | "ALL", competitionId?: string) {
+export async function getAdminMatches(
+  search?: string,
+  status?: MatchStatus | "ALL",
+  competitionId?: string,
+  seasonId?: string,
+  ageCategoryId?: string,
+) {
   await requireRole(UserRole.ADMIN);
   const query = search?.trim().slice(0, 100) ?? "";
   const validCompetitionId = competitionId && idSchema.safeParse(competitionId).success ? competitionId : undefined;
+  const validSeasonId = seasonId && idSchema.safeParse(seasonId).success ? seasonId : undefined;
+  const validAgeCategoryId = ageCategoryId && idSchema.safeParse(ageCategoryId).success ? ageCategoryId : undefined;
   try {
     const matches = await prisma.matches.findMany({
       where: {
         ...(validCompetitionId ? { competitionId: validCompetitionId } : {}),
+        ...(validSeasonId || validAgeCategoryId
+          ? {
+              competition: {
+                ...(validSeasonId ? { seasonId: validSeasonId } : {}),
+                ...(validAgeCategoryId ? { ageCategoryId: validAgeCategoryId } : {}),
+              },
+            }
+          : {}),
         ...(status && status !== "ALL" ? { status } : {}),
         ...(query ? {
           OR: [
             { code: { contains: query, mode: "insensitive" } },
             { venue: { contains: query, mode: "insensitive" } },
+            { refereeName: { contains: query, mode: "insensitive" } },
             { homeEntry: { club: { name: { contains: query, mode: "insensitive" } } } },
             { awayEntry: { club: { name: { contains: query, mode: "insensitive" } } } },
           ],
@@ -156,6 +225,7 @@ export async function getAdminMatches(search?: string, status?: MatchStatus | "A
         homeScore: true,
         awayScore: true,
         status: true,
+        refereeName: true,
         competition: {
           select: {
             id: true,
@@ -171,6 +241,64 @@ export async function getAdminMatches(search?: string, status?: MatchStatus | "A
     });
     return { matches, migrationRequired: false };
   } catch (error) {
+    if (isMissingOfficerOrLineupColumnError(error)) {
+      try {
+        const legacyMatches = await prisma.matches.findMany({
+          where: {
+            ...(validCompetitionId ? { competitionId: validCompetitionId } : {}),
+            ...(validSeasonId || validAgeCategoryId
+              ? {
+                  competition: {
+                    ...(validSeasonId ? { seasonId: validSeasonId } : {}),
+                    ...(validAgeCategoryId ? { ageCategoryId: validAgeCategoryId } : {}),
+                  },
+                }
+              : {}),
+            ...(status && status !== "ALL" ? { status } : {}),
+            ...(query ? {
+              OR: [
+                { code: { contains: query, mode: "insensitive" } },
+                { venue: { contains: query, mode: "insensitive" } },
+                { homeEntry: { club: { name: { contains: query, mode: "insensitive" } } } },
+                { awayEntry: { club: { name: { contains: query, mode: "insensitive" } } } },
+              ],
+            } : {}),
+          },
+          orderBy: [{ kickoffAt: "desc" }, { id: "asc" }],
+          select: {
+            id: true,
+            code: true,
+            kickoffAt: true,
+            venue: true,
+            round: true,
+            leg: true,
+            homeScore: true,
+            awayScore: true,
+            status: true,
+            competition: {
+              select: {
+                id: true,
+                name: true,
+                season: { select: { id: true, name: true, year: true } },
+                ageCategory: { select: { id: true, name: true } },
+              },
+            },
+            homeEntry: { select: { club: { select: { id: true, name: true, logoUrl: true } } } },
+            awayEntry: { select: { club: { select: { id: true, name: true, logoUrl: true } } } },
+            referee: { select: { id: true, fullName: true } },
+          },
+        });
+        return {
+          matches: legacyMatches.map((m) => ({ ...m, refereeName: null as string | null })),
+          migrationRequired: true,
+        };
+      } catch (legacyError) {
+        if (isPendingMatchMigrationError(legacyError)) {
+          return { matches: [], migrationRequired: true };
+        }
+        throw legacyError;
+      }
+    }
     if (isPendingMatchMigrationError(error)) {
       return { matches: [], migrationRequired: true };
     }
@@ -180,33 +308,48 @@ export async function getAdminMatches(search?: string, status?: MatchStatus | "A
 
 export async function getMatchFormOptions() {
   await requireRole(UserRole.ADMIN);
-  const competitions = await prisma.competitions.findMany({
-    where: { status: { in: [CompetitionStatus.REGISTRATION, CompetitionStatus.ACTIVE] } },
-    orderBy: [{ season: { year: "desc" } }, { name: "asc" }],
-    select: {
-      id: true,
-      name: true,
-      matchSystem: true,
-      season: { select: { id: true, name: true } },
-      ageCategory: { select: { id: true, name: true, code: true } },
-      _count: { select: { matches: true } },
-      clubs: {
-        where: { status: RegistrationStatus.APPROVED },
-        orderBy: { club: { name: "asc" } },
-        select: { id: true, club: { select: { id: true, name: true } } },
+  const [competitions, seasons, ageCategories] = await Promise.all([
+    prisma.competitions.findMany({
+      where: { status: { in: [CompetitionStatus.REGISTRATION, CompetitionStatus.ACTIVE] } },
+      orderBy: [{ season: { year: "desc" } }, { name: "asc" }],
+      select: {
+        id: true,
+        name: true,
+        matchSystem: true,
+        season: { select: { id: true, name: true, year: true } },
+        ageCategory: { select: { id: true, name: true, code: true } },
+        _count: { select: { matches: true } },
+        clubs: {
+          where: { status: RegistrationStatus.APPROVED },
+          orderBy: { club: { name: "asc" } },
+          select: { id: true, club: { select: { id: true, name: true, logoUrl: true } } },
+        },
+        matches: {
+          where: { status: { not: MatchStatus.CANCELLED } },
+          select: { homeCompetitionClubId: true, awayCompetitionClubId: true, leg: true, round: true },
+        },
       },
-    },
-  });
+    }),
+    prisma.seasons.findMany({
+      orderBy: [{ year: "desc" }, { name: "asc" }],
+      select: { id: true, name: true, year: true },
+    }),
+    prisma.age_categories.findMany({
+      where: { isActive: true },
+      orderBy: [{ minAge: "asc" }, { name: "asc" }],
+      select: { id: true, name: true, code: true },
+    }),
+  ]);
   try {
     const referees = await prisma.users.findMany({
       where: { role: UserRole.REFEREE, isActive: true },
       orderBy: { fullName: "asc" },
       select: { id: true, fullName: true, email: true },
     });
-    return { competitions, referees, migrationRequired: false };
+    return { competitions, seasons, ageCategories, referees, migrationRequired: false };
   } catch (error) {
     if (isPendingMatchMigrationError(error)) {
-      return { competitions, referees: [], migrationRequired: true };
+      return { competitions, seasons, ageCategories, referees: [], migrationRequired: true };
     }
     throw error;
   }
@@ -277,25 +420,38 @@ export async function getAdminMatchDetail(matchId: string) {
   await requireRole(UserRole.ADMIN);
   if (!idSchema.safeParse(matchId).success) return null;
   try {
+    const submissionsSelect = {
+      resultSubmissions: {
+        select: {
+          id: true,
+          submittedAt: true,
+          homeScore: true,
+          awayScore: true,
+          correctionReason: true,
+          correctedAt: true,
+          correctedHomeScore: true,
+          correctedAwayScore: true,
+          submitter: { select: { fullName: true } },
+          corrector: { select: { fullName: true } },
+        },
+      },
+    };
     const match = await prisma.matches.findUnique({
       where: { id: matchId },
       select: {
         ...matchDetailSelect,
-        resultSubmissions: {
-          select: {
-            id: true,
-            submittedAt: true,
-            homeScore: true,
-            awayScore: true,
-            correctionReason: true,
-            correctedAt: true,
-            correctedHomeScore: true,
-            correctedAwayScore: true,
-            submitter: { select: { fullName: true } },
-            corrector: { select: { fullName: true } },
-          },
-        },
+        ...submissionsSelect,
       },
+    }).catch(async (error) => {
+      if (!isMissingOfficerOrLineupColumnError(error)) throw error;
+      const legacy = await prisma.matches.findUnique({
+        where: { id: matchId },
+        select: {
+          ...matchDetailLegacySelect,
+          ...submissionsSelect,
+        },
+      });
+      return legacy ? normalizeLegacyMatchDetail(legacy) : null;
     });
     if (!match) return null;
 
@@ -361,6 +517,13 @@ export async function getRefereeMatchDetail(matchId: string) {
     return await prisma.matches.findFirst({
       where: { id: matchId, refereeId: referee.id },
       select: matchDetailSelect,
+    }).catch(async (error) => {
+      if (!isMissingOfficerOrLineupColumnError(error)) throw error;
+      const legacy = await prisma.matches.findFirst({
+        where: { id: matchId, refereeId: referee.id },
+        select: matchDetailLegacySelect,
+      });
+      return legacy ? normalizeLegacyMatchDetail(legacy) : null;
     });
   } catch (error) {
     if (isPendingMatchMigrationError(error)) return null;
@@ -377,6 +540,16 @@ export async function getPublicMatchDetail(matchId: string) {
         competition: { status: { in: publicCompetitionStatuses } },
       },
       select: matchDetailSelect,
+    }).catch(async (error) => {
+      if (!isMissingOfficerOrLineupColumnError(error)) throw error;
+      const legacy = await prisma.matches.findFirst({
+        where: {
+          id: matchId,
+          competition: { status: { in: publicCompetitionStatuses } },
+        },
+        select: matchDetailLegacySelect,
+      });
+      return legacy ? normalizeLegacyMatchDetail(legacy) : null;
     });
   } catch (error) {
     if (isPendingMatchMigrationError(error)) return null;
@@ -398,10 +571,30 @@ export async function getRefereeMatches() {
         homeScore: true,
         awayScore: true,
         status: true,
+        refereeName: true,
         competition: { select: { name: true, ageCategory: { select: { name: true } } } },
         homeEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
         awayEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
       },
+    }).catch(async (error) => {
+      if (!isMissingOfficerOrLineupColumnError(error)) throw error;
+      const legacy = await prisma.matches.findMany({
+        where: { refereeId: referee.id },
+        orderBy: [{ kickoffAt: "desc" }, { id: "asc" }],
+        select: {
+          id: true,
+          code: true,
+          kickoffAt: true,
+          venue: true,
+          homeScore: true,
+          awayScore: true,
+          status: true,
+          competition: { select: { name: true, ageCategory: { select: { name: true } } } },
+          homeEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
+          awayEntry: { select: { club: { select: { name: true, logoUrl: true } } } },
+        },
+      });
+      return legacy.map((m) => ({ ...m, refereeName: null as string | null }));
     });
   } catch (error) {
     if (isPendingMatchMigrationError(error)) return [];
@@ -466,16 +659,24 @@ export async function getCoachMatchDetail(matchId: string) {
   const categoryIds = scopes[0].ageCategories.flatMap((c) => (c.id ? [c.id] : []));
 
   try {
+    const coachMatchWhere = {
+      id: matchId,
+      ...(categoryIds.length ? { competition: { ageCategoryId: { in: categoryIds } } } : {}),
+      OR: [
+        { homeEntry: { clubId } },
+        { awayEntry: { clubId } },
+      ],
+    };
     const match = await prisma.matches.findFirst({
-      where: {
-        id: matchId,
-        ...(categoryIds.length ? { competition: { ageCategoryId: { in: categoryIds } } } : {}),
-        OR: [
-          { homeEntry: { clubId } },
-          { awayEntry: { clubId } },
-        ],
-      },
+      where: coachMatchWhere,
       select: matchDetailSelect,
+    }).catch(async (error) => {
+      if (!isMissingOfficerOrLineupColumnError(error)) throw error;
+      const legacy = await prisma.matches.findFirst({
+        where: coachMatchWhere,
+        select: matchDetailLegacySelect,
+      });
+      return legacy ? normalizeLegacyMatchDetail(legacy) : null;
     });
     if (!match) return null;
 

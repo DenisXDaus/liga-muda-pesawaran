@@ -40,6 +40,7 @@ async function MatchDetail({ params }: { params: Promise<{ id: string }> }) {
             <p className="mt-2 text-sm text-slate-500">
               {formatDate(match.kickoffAt)}
               {match.venue ? ` · ${match.venue}` : ""}
+              {match.refereeName ? ` · Petugas Wasit: ${match.refereeName}` : ""}
             </p>
           </div>
           <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
@@ -77,13 +78,17 @@ async function MatchDetail({ params }: { params: Promise<{ id: string }> }) {
             players={match.players.map((player) => ({
               id: player.id,
               isStarter: player.isStarter,
+              isCaptain: player.isCaptain,
               competitionClubId: player.competitionClubId,
+              jerseyNumberSnapshot: player.jerseyNumberSnapshot,
+              positionSnapshot: player.positionSnapshot,
               competitionPlayer: {
                 clubId: player.competitionPlayer.clubId,
                 jerseyNumber: player.competitionPlayer.jerseyNumber,
                 playerProfile: {
                   fullName: player.competitionPlayer.playerProfile.fullName,
                   jerseyNumber: player.competitionPlayer.playerProfile.jerseyNumber,
+                  position: player.competitionPlayer.playerProfile.position,
                 },
               },
             }))}

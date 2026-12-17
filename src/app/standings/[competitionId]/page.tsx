@@ -55,14 +55,14 @@ async function StandingsContent({ params }: { params: Promise<{ competitionId: s
                 <tr>
                   <th className="px-3 py-3">Pos</th>
                   <th className="px-3 py-3">Klub</th>
-                  <th className="px-3 py-3 text-center">P</th>
-                  <th className="px-3 py-3 text-center">W</th>
-                  <th className="px-3 py-3 text-center">D</th>
-                  <th className="px-3 py-3 text-center">L</th>
-                  <th className="px-3 py-3 text-center">GF</th>
-                  <th className="px-3 py-3 text-center">GA</th>
-                  <th className="px-3 py-3 text-center">GD</th>
-                  <th className="px-3 py-3 text-right">Pts</th>
+                  <th className="px-3 py-3 text-center">Main</th>
+                  <th className="px-3 py-3 text-center">M</th>
+                  <th className="px-3 py-3 text-center">S</th>
+                  <th className="px-3 py-3 text-center">K</th>
+                  <th className="px-3 py-3 text-center">GM</th>
+                  <th className="px-3 py-3 text-center">GK</th>
+                  <th className="px-3 py-3 text-center">SG</th>
+                  <th className="px-3 py-3 text-right">Poin</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -98,7 +98,7 @@ async function StandingsContent({ params }: { params: Promise<{ competitionId: s
         )}
 
         <p className="mt-4 text-xs leading-5 text-slate-500">
-          Klasemen hanya menghitung hasil pertandingan yang telah disetujui Admin (Menang = {data.competition.winPoints}, Seri = {data.competition.drawPoints}, Kalah = {data.competition.lossPoints}). Urutan tie-break resmi: Poin{hasAdjustments ? " (termasuk penyesuaian klasemen)" : ""}, Selisih Gol (GD), Gol Memasukkan (GF), lalu Nama Klub.
+          Klasemen hanya menghitung hasil pertandingan yang telah disetujui Admin (Menang = {data.competition.winPoints}, Seri = {data.competition.drawPoints}, Kalah = {data.competition.lossPoints}). Main: bermain · M: menang · S: seri · K: kalah · GM: gol memasukkan · GK: gol kemasukan · SG: selisih gol. Urutan tie-break resmi: Poin{hasAdjustments ? " (termasuk penyesuaian klasemen)" : ""}, Selisih Gol (SG), Gol Memasukkan (GM), lalu Nama Klub.
         </p>
       </section>
     </main>

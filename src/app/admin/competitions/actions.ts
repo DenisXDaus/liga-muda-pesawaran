@@ -11,6 +11,7 @@ import {
   UserRole,
 } from "@/generated/prisma/enums";
 import { requireRole } from "@/lib/auth";
+import { MIN_CLUB_ACTIVE_PLAYERS } from "@/lib/club-readiness";
 import { getPlayerAgeForCompetition, isCompetitionRegistrationOpen, isPlayerWithinAgeCategory } from "@/lib/competition-rules";
 import { isAssignableAgeCategory } from "@/lib/coach-age-category-rules";
 import { getPlayerRegistrationMissingData } from "@/lib/competition-registration";
@@ -426,6 +427,12 @@ export async function createCompetitionClubAction(
       if (!isAssignableAgeCategory(competition.ageCategory)) throw new Error("AGE_CATEGORY_INVALID");
       const club = await tx.clubs.findFirst({ where: { id: clubId.data, isActive: true }, select: { id: true, name: true } });
       if (!club) throw new Error("CLUB_NOT_AVAILABLE");
+      const activePlayerCount = await tx.player_profiles.count({
+        where: { clubId: club.id, isActive: true },
+      });
+      if (activePlayerCount < MIN_CLUB_ACTIVE_PLAYERS) {
+        throw new Error(`CLUB_MIN_PLAYERS:${activePlayerCount}`);
+      }
       const entry = await tx.competition_clubs.create({
         data: { competitionId, clubId: club.id, status: RegistrationStatus.PENDING },
         select: { id: true, clubId: true, status: true, registeredAt: true },
@@ -439,6 +446,13 @@ export async function createCompetitionClubAction(
     if (error instanceof Error && error.message === "CLUB_REGISTRATION_CLOSED") return { message: "Pendaftaran klub belum dibuka atau musim sudah ditutup.", error: true };
     if (error instanceof Error && error.message === "AGE_CATEGORY_INVALID") return { message: "Kategori kompetisi tidak aktif atau tidak valid.", error: true };
     if (error instanceof Error && error.message === "CLUB_NOT_AVAILABLE") return { message: "Klub tidak ditemukan atau sedang nonaktif.", error: true };
+    if (error instanceof Error && error.message.startsWith("CLUB_MIN_PLAYERS:")) {
+      const count = error.message.split(":")[1] ?? "0";
+      return {
+        message: `Klub belum memenuhi syarat minimal ${MIN_CLUB_ACTIVE_PLAYERS} pemain aktif (saat ini ${count} pemain aktif di Manajemen Pemain).`,
+        error: true,
+      };
+    }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") return { message: "Klub sudah terdaftar pada kompetisi ini. Ubah status entri yang ada jika perlu.", error: true };
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") return { message: "Pendaftaran berubah bersamaan. Muat ulang lalu coba lagi.", error: true };
     throw error;
@@ -463,7 +477,7 @@ export async function setCompetitionClubStatusAction(entryId: string, status: Re
   if (status === RegistrationStatus.REJECTED && reason.length < 3) {
     return { message: "Alasan penolakan pendaftaran klub wajib diisi.", status: "error" as const };
   }
-  let result: "missing" | "unchanged" | "invalid-transition" | "approval-not-allowed" | { competitionId: string };
+  let result: "missing" | "unchanged" | "invalid-transition" | "approval-not-allowed" | "min-players-not-met" | { competitionId: string };
   try {
     result = await prisma.$transaction(async (tx) => {
       const before = await tx.competition_clubs.findUnique({
@@ -493,6 +507,12 @@ export async function setCompetitionClubStatusAction(entryId: string, status: Re
         ) ||
         !isAssignableAgeCategory(before.competition.ageCategory)
       )) return "approval-not-allowed" as const;
+      if (status === RegistrationStatus.APPROVED) {
+        const activePlayerCount = await tx.player_profiles.count({
+          where: { clubId: before.clubId, isActive: true },
+        });
+        if (activePlayerCount < MIN_CLUB_ACTIVE_PLAYERS) return "min-players-not-met" as const;
+      }
       const after = await tx.competition_clubs.update({
         where: { id: entryId },
         data: {
@@ -532,6 +552,7 @@ export async function setCompetitionClubStatusAction(entryId: string, status: Re
   if (result === "unchanged") return { message: "Status pendaftaran tidak berubah.", status: "warning" as const };
   if (result === "invalid-transition") return { message: "Perubahan status ini tidak diizinkan. Gunakan perubahan status yang sesuai agar riwayat tetap konsisten.", status: "error" as const };
   if (result === "approval-not-allowed") return { message: "Klub hanya dapat disetujui saat pendaftaran kompetisi terbuka, klub masih aktif, dan kategori kompetisi valid.", status: "error" as const };
+  if (result === "min-players-not-met") return { message: `Klub belum memenuhi syarat minimal ${MIN_CLUB_ACTIVE_PLAYERS} pemain aktif di Manajemen Pemain sehingga belum dapat disetujui.`, status: "error" as const };
   revalidateCompetitionPages(result.competitionId);
   return { message: `Status pendaftaran berhasil diubah menjadi ${registrationStatusLabel(status)}.` };
 }

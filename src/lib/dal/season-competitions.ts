@@ -121,7 +121,16 @@ export async function getCompetitionById(id: string) {
           rejectionReason: true,
           reviewedAt: true,
           registeredAt: true,
-          club: { select: { id: true, name: true, city: true, isActive: true } },
+          club: {
+            select: {
+              id: true,
+              name: true,
+              logoUrl: true,
+              city: true,
+              isActive: true,
+              _count: { select: { players: { where: { isActive: true } } } },
+            },
+          },
           _count: { select: { players: true, homeMatches: true, awayMatches: true } },
         },
       },
@@ -207,11 +216,22 @@ export async function getCompetitionClubOptions(competitionId: string) {
     where: { competitionId },
     select: { clubId: true },
   });
-  return prisma.clubs.findMany({
+  const clubs = await prisma.clubs.findMany({
     where: { isActive: true, id: { notIn: existing.map(({ clubId }) => clubId) } },
     orderBy: { name: "asc" },
-    select: { id: true, name: true, city: true },
+    select: {
+      id: true,
+      name: true,
+      city: true,
+      _count: { select: { players: { where: { isActive: true } } } },
+    },
   });
+  return clubs.map((club) => ({
+    id: club.id,
+    name: club.name,
+    city: club.city,
+    activePlayerCount: club._count.players,
+  }));
 }
 
 export async function getEligiblePlayersForCompetition(competitionId: string, now = new Date()) {

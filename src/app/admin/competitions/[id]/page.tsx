@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { CompetitionPlayerStatus, CompetitionStatus, RegistrationStatus, SeasonStatus } from "@/generated/prisma/enums";
+import { MIN_CLUB_ACTIVE_PLAYERS } from "@/lib/club-readiness";
 import { isAssignableAgeCategory } from "@/lib/coach-age-category-rules";
 import { isCompetitionRegistrationOpen } from "@/lib/competition-rules";
 import { getPlayerRegistrationMissingData } from "@/lib/competition-registration";
@@ -65,7 +66,33 @@ async function CompetitionDetail({ params, searchParams }: { params: Promise<{ i
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end"><div><h3 className="text-lg font-semibold text-slate-900">Klub peserta</h3><p className="mt-1 text-sm text-slate-500">{approvedClubCount} klub disetujui · {competition.clubs.length} pendaftaran tercatat</p></div></div>
         <div className="mt-4"><AddClubForm clubs={clubOptions} competitionId={id} open={clubRegistrationOpen} /></div>
         {competition.clubs.length === 0 ? <p className="mt-5 rounded-xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">Belum ada klub yang mendaftar pada kompetisi ini.</p> : (
-          <div className="mt-5 space-y-3">{competition.clubs.map((entry) => <article className="grid gap-3 rounded-xl border border-slate-100 p-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,auto)] md:items-center" key={entry.id}><div className="min-w-0"><Link className="font-semibold text-slate-900 hover:text-emerald-800" href={`/admin/clubs/${entry.club.id}`}>{entry.club.name}</Link><p className="mt-1 text-xs text-slate-500">{entry.club.city ?? "Lokasi tidak tersedia"} · didaftarkan {formatDate(entry.registeredAt)} · {entry._count.players} pemain{entry._count.homeMatches + entry._count.awayMatches ? ` · ${entry._count.homeMatches + entry._count.awayMatches} pertandingan` : ""}</p><span className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${entry.status === RegistrationStatus.APPROVED ? "bg-emerald-50 text-emerald-800" : entry.status === RegistrationStatus.REJECTED ? "bg-rose-50 text-rose-700" : entry.status === RegistrationStatus.WITHDRAWN ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-800"}`}>{registrationLabels[entry.status]}</span>{entry.rejectionReason && <p className="mt-2 max-w-xl text-xs leading-5 text-rose-700">Alasan penolakan: {entry.rejectionReason}</p>}</div><CompetitionClubStatus id={entry.id} status={entry.status} /></article>)}</div>
+          <div className="mt-5 space-y-3">{competition.clubs.map((entry) => {
+            const activeClubPlayers = entry.club._count.players;
+            const belowMinimum = activeClubPlayers < MIN_CLUB_ACTIVE_PLAYERS;
+            return (
+              <article className="grid gap-3 rounded-xl border border-slate-100 p-4 md:grid-cols-[minmax(0,1fr)_minmax(12rem,auto)] md:items-center" key={entry.id}>
+                <div className="min-w-0">
+                  <Link className="font-semibold text-slate-900 hover:text-emerald-800" href={`/admin/clubs/${entry.club.id}`}>{entry.club.name}</Link>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {entry.club.city ?? "Lokasi tidak tersedia"} · didaftarkan {formatDate(entry.registeredAt)} · {activeClubPlayers} pemain aktif di klub · {entry._count.players} pemain kompetisi
+                    {entry._count.homeMatches + entry._count.awayMatches ? ` · ${entry._count.homeMatches + entry._count.awayMatches} pertandingan` : ""}
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${entry.status === RegistrationStatus.APPROVED ? "bg-emerald-50 text-emerald-800" : entry.status === RegistrationStatus.REJECTED ? "bg-rose-50 text-rose-700" : entry.status === RegistrationStatus.WITHDRAWN ? "bg-slate-100 text-slate-600" : "bg-amber-50 text-amber-800"}`}>
+                      {registrationLabels[entry.status]}
+                    </span>
+                    {belowMinimum && (
+                      <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900">
+                        Peringatan: pemain aktif klub ({activeClubPlayers}) di bawah batas minimal {MIN_CLUB_ACTIVE_PLAYERS}
+                      </span>
+                    )}
+                  </div>
+                  {entry.rejectionReason && <p className="mt-2 max-w-xl text-xs leading-5 text-rose-700">Alasan penolakan: {entry.rejectionReason}</p>}
+                </div>
+                <CompetitionClubStatus id={entry.id} status={entry.status} />
+              </article>
+            );
+          })}</div>
         )}
       </section>
 

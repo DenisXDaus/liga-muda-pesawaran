@@ -18,13 +18,27 @@ const createPrismaClient = () => {
   return new PrismaClient({ adapter });
 };
 
+const PRISMA_CLIENT_SCHEMA_VERSION = "20261217000000_match_officer_and_lineup_details";
+
 const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createPrismaClient> | undefined;
+  prismaSchemaVersion: string | undefined;
 };
+
+const isStaleDevClient =
+  process.env.NODE_ENV !== "production" &&
+  globalForPrisma.prisma !== undefined &&
+  globalForPrisma.prismaSchemaVersion !== PRISMA_CLIENT_SCHEMA_VERSION;
+
+if (isStaleDevClient) {
+  void globalForPrisma.prisma?.$disconnect().catch(() => {});
+  globalForPrisma.prisma = undefined;
+}
 
 export const prisma =
   globalForPrisma.prisma ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
+  globalForPrisma.prismaSchemaVersion = PRISMA_CLIENT_SCHEMA_VERSION;
 }
